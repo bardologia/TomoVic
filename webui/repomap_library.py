@@ -14,7 +14,7 @@ class RepoMapLibrary:
     """Reads the curated repository-map document from disk.
 
     Attributes:
-        data: Parsed contents of the curated repo-map JSON file.
+        data : Parsed contents of the curated repo-map JSON file.
     """
 
     DATA_FILE = "repomap_data.json"

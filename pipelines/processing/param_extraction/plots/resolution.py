@@ -21,18 +21,18 @@ class ResolutionPlotter(PlotBase):
     """Renders the kz-resolution figures of a fitted parameter run.
 
     Attributes:
-        logger: Logger for the plotting report.
-        fig_dpi: Figure resolution used while rendering.
-        save_dpi: Resolution the PNGs are written at.
+        logger   : Logger for the plotting report.
+        fig_dpi  : Figure resolution used while rendering.
+        save_dpi : Resolution the PNGs are written at.
     """
 
     def __init__(self, logger: Logger, fig_dpi: int = 150, save_dpi: int = 300) -> None:
         """Configures the resolution plotter.
 
         Args:
-            logger: Logger for the plotting report.
-            fig_dpi: Figure resolution used while rendering.
-            save_dpi: Resolution the PNGs are written at.
+            logger   : Logger for the plotting report.
+            fig_dpi  : Figure resolution used while rendering.
+            save_dpi : Resolution the PNGs are written at.
         """
         self.logger   = logger
         self.fig_dpi  = fig_dpi
@@ -42,8 +42,8 @@ class ResolutionPlotter(PlotBase):
         """Marks each candidate secondary pass on the kz axis, coloured by flight.
 
         Args:
-            axes: Axes the rug and its legend entries are drawn on.
-            arrays: Resolution arrays carrying ``pass_labels`` and ``pass_kz`` in rad/m.
+            axes   : Axes the rug and its legend entries are drawn on.
+            arrays : Resolution arrays carrying ``pass_labels`` and ``pass_kz`` in rad/m.
         """
         flights = sorted({str(label).split("_")[0] for label in arrays["pass_labels"]})
         colours = {flight: self.OKABE_ITO[index % len(self.OKABE_ITO)] for index, flight in enumerate(flights)}
@@ -58,8 +58,8 @@ class ResolutionPlotter(PlotBase):
         """Saves the median and IQR of the parametrized-profile pair coherence against kz.
 
         Args:
-            arrays: Resolution arrays carrying ``kz_grid`` in rad/m and the coherence quantiles.
-            out_dir: Directory the figure is written to.
+            arrays  : Resolution arrays carrying ``kz_grid`` in rad/m and the coherence quantiles.
+            out_dir : Directory the figure is written to.
 
         Returns:
             Mapping with the ``resolution_coherence`` figure path.
@@ -82,9 +82,9 @@ class ResolutionPlotter(PlotBase):
         """Saves the phase-CRLB single-pair height error against kz, with the optimum marked.
 
         Args:
-            arrays: Resolution arrays carrying ``kz_grid`` in rad/m and the error quantiles in metres.
-            summary: Resolution summary carrying ``kz_optimum`` in rad/m.
-            out_dir: Directory the figure is written to.
+            arrays  : Resolution arrays carrying ``kz_grid`` in rad/m and the error quantiles in metres.
+            summary : Resolution summary carrying ``kz_optimum`` in rad/m.
+            out_dir : Directory the figure is written to.
 
         Returns:
             Mapping with the ``resolution_height_error`` figure path.
@@ -109,8 +109,8 @@ class ResolutionPlotter(PlotBase):
         """Saves the fraction of pixels whose vertical extent exceeds the height of ambiguity.
 
         Args:
-            arrays: Resolution arrays carrying ``kz_grid`` in rad/m and ``aliased_fraction``.
-            out_dir: Directory the figure is written to.
+            arrays  : Resolution arrays carrying ``kz_grid`` in rad/m and ``aliased_fraction``.
+            out_dir : Directory the figure is written to.
 
         Returns:
             Mapping with the ``resolution_aliasing`` figure path.
@@ -133,8 +133,8 @@ class ResolutionPlotter(PlotBase):
         """Saves histograms of the Gaussian widths, adjacent separations and vertical extents.
 
         Args:
-            table: Active-Gaussian table exposing the pooled sigmas, separations and extents.
-            out_dir: Directory the figures are written to.
+            table   : Active-Gaussian table exposing the pooled sigmas, separations and extents.
+            out_dir : Directory the figures are written to.
 
         Returns:
             Mapping from figure name to the saved PNG path, skipping empty samples.
@@ -163,10 +163,10 @@ class ResolutionPlotter(PlotBase):
         """Renders every resolution figure into a ``resolution`` subdirectory.
 
         Args:
-            arrays: Resolution curve arrays over the kz grid, in rad/m.
-            summary: Resolution summary from the analyzer.
-            table: Active-Gaussian table the curves were derived from.
-            images_dir: Images root the ``resolution`` subdirectory is created under.
+            arrays     : Resolution curve arrays over the kz grid, in rad/m.
+            summary    : Resolution summary from the analyzer.
+            table      : Active-Gaussian table the curves were derived from.
+            images_dir : Images root the ``resolution`` subdirectory is created under.
 
         Returns:
             Mapping from figure name to the saved PNG path.

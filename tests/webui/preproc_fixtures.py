@@ -28,9 +28,9 @@ def write_track_parameters(run_dir: Path, with_geo: bool) -> None:
     """Writes meta/track_parameters.json for a three-track stack.
 
     Args:
-        run_dir: Preprocessing run directory receiving the ``meta`` tree.
-        with_geo: Whether the geocoding fields of a synthetic track are merged
-            into every per-track record.
+        run_dir  : Preprocessing run directory receiving the ``meta`` tree.
+        with_geo : Whether the geocoding fields of a synthetic track are merged
+                   into every per-track record.
     """
     per_track = {"T01": {"ps_az": 0.4}, "T02": {"ps_az": 0.41}, "T03": {"ps_az": 0.42}}
 
@@ -54,20 +54,20 @@ def make_preproc_run(base: Path, group: str = "group", name: str = "run_a", seed
     """Writes one synthetic preprocessing run directory.
 
     Args:
-        base: Root the run tree is created under.
-        group: Intermediate folder between the root and the run; empty for none.
-        name: Run directory name.
-        seed: Seed of the generator filling the tomogram and primary.
-        tomogram: Cube of shape (N_ELEV, N_AZ, N_RG) written as the full
-            tomogram; a random cube when None.
-        with_dem: Whether a DEM (with one NaN pixel) is written.
-        with_geo: Whether the DEM plus geocoding track parameters are written.
-        with_spacing: Whether track parameters without geocoding are written.
-        pass_labels: Pass labels recorded in the layout, or None for a run
-            without a pass labelling.
-        tomogram_tag: Tomogram tag recorded in the layout.
-        with_passes: Whether two complex secondary SLCs and their
-            interferograms against the primary are written.
+        base         : Root the run tree is created under.
+        group        : Intermediate folder between the root and the run; empty for none.
+        name         : Run directory name.
+        seed         : Seed of the generator filling the tomogram and primary.
+        tomogram     : Cube of shape (N_ELEV, N_AZ, N_RG) written as the full
+                       tomogram; a random cube when None.
+        with_dem     : Whether a DEM (with one NaN pixel) is written.
+        with_geo     : Whether the DEM plus geocoding track parameters are written.
+        with_spacing : Whether track parameters without geocoding are written.
+        pass_labels  : Pass labels recorded in the layout, or None for a run
+                       without a pass labelling.
+        tomogram_tag : Tomogram tag recorded in the layout.
+        with_passes  : Whether two complex secondary SLCs and their
+                       interferograms against the primary are written.
 
     Returns:
         Path of the created preprocessing run directory.
@@ -129,13 +129,13 @@ def make_param_run(run_dir: Path, tag: str, k: int = 2, seed: int = 1, parameter
     parametrized tomogram fitted from the raw data.
 
     Args:
-        run_dir: Preprocessing run directory receiving ``params/<tag>``.
-        tag: Name of the parameter run directory.
-        k: Number of Gaussian slots when the parameters are generated.
-        seed: Seed of the generator filling the parameter cube.
-        parameters: Parameter cube of shape (3 * k, N_AZ, N_RG) written as-is
-            when given, interleaved per slot as amplitude, mean in metres and
-            sigma in metres; its slot count overrides ``k``.
+        run_dir    : Preprocessing run directory receiving ``params/<tag>``.
+        tag        : Name of the parameter run directory.
+        k          : Number of Gaussian slots when the parameters are generated.
+        seed       : Seed of the generator filling the parameter cube.
+        parameters : Parameter cube of shape (3 * k, N_AZ, N_RG) written as-is
+                     when given, interleaved per slot as amplitude, mean in metres and
+                     sigma in metres; its slot count overrides ``k``.
 
     Returns:
         Path of the created parameter run directory.
@@ -187,8 +187,8 @@ def open_runs(base: Path, expected: int | None = None) -> tuple[CubeExplorer, li
     """Registers a runs root and returns the explorer and the run ids under it.
 
     Args:
-        base: Directory registered as the runs root.
-        expected: Asserted number of discovered runs when given.
+        base     : Directory registered as the runs root.
+        expected : Asserted number of discovered runs when given.
 
     Returns:
         Tuple of the explorer and the discovered run directory paths, sorted.
@@ -209,8 +209,8 @@ def loaded_run(base: Path, **kwargs) -> tuple[CubeExplorer, str]:
     """Builds one preprocessing run and returns the explorer with it loaded.
 
     Args:
-        base: Parent directory for the generated run.
-        **kwargs: Forwarded to ``make_preproc_run``.
+        base     : Parent directory for the generated run.
+        **kwargs : Forwarded to ``make_preproc_run``.
 
     Returns:
         Tuple of the explorer and the loaded cube id.
@@ -228,11 +228,11 @@ def loaded_param_run(base: Path, tag: str = "params_k2", k: int = 2, parameters:
     """Builds a run with one parameter run and loads both into an explorer.
 
     Args:
-        base: Parent directory for the generated run.
-        tag: Name of the parameter run written under the run.
-        k: Number of Gaussian slots of the generated parameters.
-        parameters: Optional explicit parameter cube of shape (3 * k, N_AZ, N_RG).
-        **kwargs: Forwarded to ``make_preproc_run``.
+        base       : Parent directory for the generated run.
+        tag        : Name of the parameter run written under the run.
+        k          : Number of Gaussian slots of the generated parameters.
+        parameters : Optional explicit parameter cube of shape (3 * k, N_AZ, N_RG).
+        **kwargs   : Forwarded to ``make_preproc_run``.
 
     Returns:
         Tuple of the explorer and the loaded cube id.

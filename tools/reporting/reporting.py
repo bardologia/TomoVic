@@ -20,10 +20,10 @@ class ReportAssets:
     """Builds Markdown image references relative to a report's base directory.
 
     Attributes:
-        base: Directory the report is written to, relative links point from here.
-        embed_images: Inlines existing images as base64 data URIs when True.
-        timestamp: Stamp printed in the report header.
-        MIME: Suffix to MIME type map used when embedding.
+        base         : Directory the report is written to, relative links point from here.
+        embed_images : Inlines existing images as base64 data URIs when True.
+        timestamp    : Stamp printed in the report header.
+        MIME         : Suffix to MIME type map used when embedding.
     """
 
     MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif"}
@@ -32,9 +32,9 @@ class ReportAssets:
         """Initializes the asset helper for one report.
 
         Args:
-            base: Directory relative links are computed against.
-            embed_images: Inlines images as data URIs when True.
-            timestamp: Header stamp; defaults to the current run timestamp.
+            base         : Directory relative links are computed against.
+            embed_images : Inlines images as data URIs when True.
+            timestamp    : Header stamp; defaults to the current run timestamp.
         """
         self.base         = Path(base)
         self.embed_images = embed_images
@@ -61,8 +61,8 @@ class ReportAssets:
         """Returns the Markdown lines for one image or a sequence of them.
 
         Args:
-            label: Alt text used when a single path is given.
-            paths: One path, or an iterable of paths labelled by their stems.
+            label : Alt text used when a single path is given.
+            paths : One path, or an iterable of paths labelled by their stems.
 
         Returns:
             The Markdown lines for the requested images.
@@ -89,11 +89,11 @@ class MetricSectionGrouper:
     """Sorts flat metric names into the report's thematic sections.
 
     Attributes:
-        PER_BIN_PATTERN: Matches per-bin metric suffixes, which are excluded from
-            the scalar table.
-        METRIC_SECTIONS: Section titles paired with the pattern claiming their keys,
-            applied in order so each key lands in its first matching section.
-        LEFTOVER_TITLE: Section holding keys no pattern claimed.
+        PER_BIN_PATTERN : Matches per-bin metric suffixes, which are excluded from
+                          the scalar table.
+        METRIC_SECTIONS : Section titles paired with the pattern claiming their keys,
+                          applied in order so each key lands in its first matching section.
+        LEFTOVER_TITLE  : Section holding keys no pattern claimed.
     """
 
     PER_BIN_PATTERN = re.compile(r"_\d+$")
@@ -123,7 +123,7 @@ class MetricSectionGrouper:
         """Returns the sorted scalar metric names present across records.
 
         Args:
-            records: Objects exposing a metrics mapping.
+            records : Objects exposing a metrics mapping.
 
         Returns:
             Sorted names of the numeric metrics, excluding per-bin entries.
@@ -139,7 +139,7 @@ class MetricSectionGrouper:
         """Partitions metric names into report sections.
 
         Args:
-            keys: Metric names to distribute.
+            keys : Metric names to distribute.
 
         Returns:
             List of (section title, keys) pairs in section order, ending with the

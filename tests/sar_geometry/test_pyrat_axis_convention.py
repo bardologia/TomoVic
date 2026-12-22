@@ -22,7 +22,7 @@ def _geometry_field(meta_dir) -> GeometryField:
     """Loads the dataset GeometryField, skipping the test when it is absent.
 
     Args:
-        meta_dir: Dataset meta directory holding the geometry field file.
+        meta_dir : Dataset meta directory holding the geometry field file.
 
     Returns:
         The loaded GeometryField.
@@ -38,8 +38,8 @@ def _height_axis(config_state_json: dict, n_elevation: int) -> np.ndarray:
     """Builds the tomogram elevation axis in metres.
 
     Args:
-        config_state_json: Preprocessing config state holding the tomogram height range.
-        n_elevation: Number of elevation bins in the tomogram.
+        config_state_json : Preprocessing config state holding the tomogram height range.
+        n_elevation       : Number of elevation bins in the tomogram.
 
     Returns:
         Array of shape (n_elevation,) with heights in metres.
@@ -52,10 +52,10 @@ def _clean_pixels(tomogram: np.ndarray, z: np.ndarray, az: np.ndarray, rg: np.nd
     """Selects tomogram pixels whose profile is single-peaked and bright.
 
     Args:
-        tomogram: Complex tomogram of shape (elevation, azimuth, range).
-        z: Elevation axis in metres, shape (elevation,).
-        az: Azimuth indices to sample.
-        rg: Range indices to sample.
+        tomogram : Complex tomogram of shape (elevation, azimuth, range).
+        z        : Elevation axis in metres, shape (elevation,).
+        az       : Azimuth indices to sample.
+        rg       : Range indices to sample.
 
     Returns:
         Tuple (ys, xs, peak_z) where ys and xs index the retained pixels within the
@@ -86,10 +86,10 @@ def _beamform_peaks(interferograms: np.ndarray, kz_secondary: np.ndarray, z: np.
     """Beamforms the interferogram stack and returns the peak height per pixel.
 
     Args:
-        interferograms: Complex secondary interferograms of shape (tracks, pixels).
-        kz_secondary: Secondary-track kz in rad/m, shape (tracks, pixels).
-        z: Elevation axis in metres, shape (elevation,).
-        sign: Sign applied to the steering phase.
+        interferograms : Complex secondary interferograms of shape (tracks, pixels).
+        kz_secondary   : Secondary-track kz in rad/m, shape (tracks, pixels).
+        z              : Elevation axis in metres, shape (elevation,).
+        sign           : Sign applied to the steering phase.
 
     Returns:
         Peak elevation in metres for every pixel, shape (pixels,).
@@ -111,13 +111,13 @@ def _sampled(meta_dir, config_state_json, tomogram_full, interferograms, convent
     """Beamforms a sampled set of clean pixels and pairs them with the tomogram peaks.
 
     Args:
-        meta_dir: Dataset meta directory holding the geometry field file.
-        config_state_json: Preprocessing config state holding the tomogram height range.
-        tomogram_full: Complex tomogram of shape (elevation, azimuth, range).
-        interferograms: Complex interferogram stack of shape (tracks, azimuth, range).
-        convention: kz convention passed to GeometryField.kz, "slant" or "height".
-        sign: Sign applied to the beamforming steering phase.
-        max_pixels: Upper bound on the number of pixels evaluated.
+        meta_dir          : Dataset meta directory holding the geometry field file.
+        config_state_json : Preprocessing config state holding the tomogram height range.
+        tomogram_full     : Complex tomogram of shape (elevation, azimuth, range).
+        interferograms    : Complex interferogram stack of shape (tracks, azimuth, range).
+        convention        : kz convention passed to GeometryField.kz, "slant" or "height".
+        sign              : Sign applied to the beamforming steering phase.
+        max_pixels        : Upper bound on the number of pixels evaluated.
 
     Returns:
         Tuple (peaks, reference, field, z) with beamformed peak heights in metres,

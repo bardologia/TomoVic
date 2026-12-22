@@ -134,10 +134,10 @@ def _fake_run(root: Path, group: str, run: str, extras: tuple = ()) -> Path:
     """Writes a minimal preprocessing run directory holding data/dataset.json.
 
     Args:
-        root: Runs root receiving ``<group>/<run>``.
-        group: Group directory name.
-        run: Run directory name.
-        extras: Extra run-relative files to create alongside the dataset manifest.
+        root   : Runs root receiving ``<group>/<run>``.
+        group  : Group directory name.
+        run    : Run directory name.
+        extras : Extra run-relative files to create alongside the dataset manifest.
 
     Returns:
         Path of the created run directory.

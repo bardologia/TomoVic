@@ -24,8 +24,8 @@ class CaptureHandler(BaseHTTPRequestHandler):
     """HTTP handler that records every POST it receives.
 
     Attributes:
-        requests: Class-level list of dicts with the path, Title header,
-            Priority header and decoded body of each received request.
+        requests : Class-level list of dicts with the path, Title header,
+                   Priority header and decoded body of each received request.
     """
 
     requests = []
@@ -78,9 +78,9 @@ def _drain(calls: list, count: int, timeout: float = 5.0) -> list:
     """Waits until the list holds at least count entries.
 
     Args:
-        calls: List appended to by the notifier's background delivery thread.
-        count: Number of entries to wait for.
-        timeout: Maximum wait in seconds.
+        calls   : List appended to by the notifier's background delivery thread.
+        count   : Number of entries to wait for.
+        timeout : Maximum wait in seconds.
 
     Returns:
         The same list, however many entries it holds when the wait ends.
@@ -97,11 +97,11 @@ def _record(status: str = "finished", exit_code: int | None = 0, ago_s: float = 
     """Builds a job record as the process manager would report it.
 
     Args:
-        status: Job status string such as running, finished, failed or cancelled.
-        exit_code: Process exit code, or None when unknown.
-        ago_s: Seconds before now at which the job started, which fixes the runtime.
-        stopped: Whether to mark the job as stopped by the user.
-        description: Human-readable job description carried in the push body.
+        status      : Job status string such as running, finished, failed or cancelled.
+        exit_code   : Process exit code, or None when unknown.
+        ago_s       : Seconds before now at which the job started, which fixes the runtime.
+        stopped     : Whether to mark the job as stopped by the user.
+        description : Human-readable job description carried in the push body.
 
     Returns:
         The job record dict.
@@ -304,11 +304,11 @@ def _progress(total: int = 30, done: int = 15, failed: int = 0, eta_s: float | N
     """Builds an experiment progress payload.
 
     Args:
-        total: Total number of experiment units.
-        done: Units finished successfully.
-        failed: Units that failed.
-        eta_s: Estimated seconds remaining, or None when no estimate exists yet.
-        failed_units: Names of the failed units, defaulting to an empty list.
+        total        : Total number of experiment units.
+        done         : Units finished successfully.
+        failed       : Units that failed.
+        eta_s        : Estimated seconds remaining, or None when no estimate exists yet.
+        failed_units : Names of the failed units, defaulting to an empty list.
 
     Returns:
         The progress dict as the process manager attaches it to a job record.
@@ -406,7 +406,7 @@ class StubProcesses:
     """Minimal process manager stand-in serving a fixed list of job records.
 
     Attributes:
-        records: Job records returned, copied, by list_jobs.
+        records : Job records returned, copied, by list_jobs.
     """
 
     def __init__(self) -> None:

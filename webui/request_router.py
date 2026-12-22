@@ -100,22 +100,22 @@ class RequestRouter:
     """Dispatches HTTP exchanges to the sub-router that owns their URL section.
 
     Attributes:
-        logger: Console logger used for warnings and error reports.
-        routers: Sub-routers this router dispatches to.
-        gate: Access gate every same-origin request passes first, None when the console admits every request.
-        sections: Mapping from URL section prefix to its owning sub-router.
+        logger   : Console logger used for warnings and error reports.
+        routers  : Sub-routers this router dispatches to.
+        gate     : Access gate every same-origin request passes first, None when the console admits every request.
+        sections : Mapping from URL section prefix to its owning sub-router.
     """
 
     def __init__(self, logger: WebLogger, routers: list[SubRouter], gate: AccessGate | None = None) -> None:
         """Stores the sub-routers and the access gate and builds the section index.
 
         Args:
-            logger: Console logger for request warnings and router errors.
-            routers: Sub-routers whose declared sections must not overlap.
-            gate: Access gate for a console started with an access key, None for a console that admits every request.
+            logger  : Console logger for request warnings and router errors.
+            routers : Sub-routers whose declared sections must not overlap.
+            gate    : Access gate for a console started with an access key, None for a console that admits every request.
 
         Raises:
-            RouteConflict: If two sub-routers claim the same section.
+            RouteConflict : If two sub-routers claim the same section.
         """
         self.logger   = logger
         self.routers  = list(routers)
@@ -126,7 +126,7 @@ class RequestRouter:
         """Returns the section-to-router index, rejecting duplicate section claims.
 
         Raises:
-            RouteConflict: If two sub-routers claim the same section.
+            RouteConflict : If two sub-routers claim the same section.
         """
         index = {}
 
@@ -202,7 +202,7 @@ class RequestRouter:
         logged and answered with a 500.
 
         Args:
-            handler: The BaseHTTPRequestHandler serving this request.
+            handler : The BaseHTTPRequestHandler serving this request.
         """
         exchange = HttpExchange.of(handler)
 

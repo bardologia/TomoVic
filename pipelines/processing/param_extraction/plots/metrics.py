@@ -26,20 +26,20 @@ class MetricsBarPlotter(PlotBase):
     """Renders the summary and contrast-relation figures of a fitted run.
 
     Attributes:
-        n_gaussians: Number of Gaussian slots, i.e. the largest model order.
-        logger: Logger for skip warnings.
-        fig_dpi: Figure resolution used while rendering.
-        save_dpi: Resolution the PNGs are written at.
+        n_gaussians : Number of Gaussian slots, i.e. the largest model order.
+        logger      : Logger for skip warnings.
+        fig_dpi     : Figure resolution used while rendering.
+        save_dpi    : Resolution the PNGs are written at.
     """
 
     def __init__(self, n_gaussians: int, logger: Logger, fig_dpi: int = 150, save_dpi: int = 300) -> None:
         """Configures the metrics plotter.
 
         Args:
-            n_gaussians: Number of Gaussian slots, i.e. the largest model order.
-            logger: Logger for skip warnings.
-            fig_dpi: Figure resolution used while rendering.
-            save_dpi: Resolution the PNGs are written at.
+            n_gaussians : Number of Gaussian slots, i.e. the largest model order.
+            logger      : Logger for skip warnings.
+            fig_dpi     : Figure resolution used while rendering.
+            save_dpi    : Resolution the PNGs are written at.
         """
         self.n_gaussians = n_gaussians
         self.logger      = logger
@@ -50,8 +50,8 @@ class MetricsBarPlotter(PlotBase):
         """Saves a bar chart of the R-squared percentiles with the mean marked.
 
         Args:
-            summary: Global summary carrying the R-squared percentiles and mean.
-            out_dir: Directory the figure is written to.
+            summary : Global summary carrying the R-squared percentiles and mean.
+            out_dir : Directory the figure is written to.
 
         Returns:
             Mapping with the ``r2_percentiles`` figure path; empty when every percentile
@@ -93,8 +93,8 @@ class MetricsBarPlotter(PlotBase):
         """Saves the share of fitted pixels carrying each active-Gaussian count.
 
         Args:
-            summary: Global summary carrying the per-count fractions and fitted-pixel count.
-            out_dir: Directory the figure is written to.
+            summary : Global summary carrying the per-count fractions and fitted-pixel count.
+            out_dir : Directory the figure is written to.
 
         Returns:
             Mapping with the ``active_count_distribution`` figure path.
@@ -134,8 +134,8 @@ class MetricsBarPlotter(PlotBase):
         """Saves the R-squared percentile and active-count figures.
 
         Args:
-            summary: Global summary from the metrics stage.
-            out_dir: Directory the figures are written to.
+            summary : Global summary from the metrics stage.
+            out_dir : Directory the figures are written to.
 
         Returns:
             Mapping from figure name to the saved PNG path.
@@ -151,9 +151,9 @@ class MetricsBarPlotter(PlotBase):
         """Saves the per-order residual spread, penalty decomposition and win rate.
 
         Args:
-            mse_per_k: Residual MSE of shape (k_max, azimuth, range).
-            per_k_summary: Per-order summary carrying the mean MSE, penalty and win fraction.
-            out_dir: Directory the figures are written to.
+            mse_per_k     : Residual MSE of shape (k_max, azimuth, range).
+            per_k_summary : Per-order summary carrying the mean MSE, penalty and win fraction.
+            out_dir       : Directory the figures are written to.
 
         Returns:
             Mapping with the ``mse_per_k_distribution``, ``penalised_score_decomposition``
@@ -218,9 +218,9 @@ class MetricsBarPlotter(PlotBase):
         """Saves the hexbin density of fit quality against profile contrast.
 
         Args:
-            snr_db_map: Peak-to-floor contrast of shape (azimuth, range), in dB.
-            r2_map: Per-pixel R-squared of the same shape, floored at -1 for plotting.
-            out_dir: Directory the figure is written to.
+            snr_db_map : Peak-to-floor contrast of shape (azimuth, range), in dB.
+            r2_map     : Per-pixel R-squared of the same shape, floored at -1 for plotting.
+            out_dir    : Directory the figure is written to.
 
         Returns:
             Mapping with the ``snr_vs_r2`` figure path; empty when no pixel has both
@@ -255,9 +255,9 @@ class MetricsBarPlotter(PlotBase):
         """Saves the contrast distribution split by selected model order.
 
         Args:
-            snr_db_map: Peak-to-floor contrast of shape (azimuth, range), in dB.
-            best_k_map: Selected model order of the same shape.
-            out_dir: Directory the figure is written to.
+            snr_db_map : Peak-to-floor contrast of shape (azimuth, range), in dB.
+            best_k_map : Selected model order of the same shape.
+            out_dir    : Directory the figure is written to.
 
         Returns:
             Mapping with the ``snr_by_selected_k`` figure path.
@@ -283,9 +283,9 @@ class MetricsBarPlotter(PlotBase):
         """Saves the hexbin density of model-order ambiguity against profile contrast.
 
         Args:
-            snr_db_map: Peak-to-floor contrast of shape (azimuth, range), in dB.
-            rel_margin_map: Relative selection margin of the same shape.
-            out_dir: Directory the figure is written to.
+            snr_db_map     : Peak-to-floor contrast of shape (azimuth, range), in dB.
+            rel_margin_map : Relative selection margin of the same shape.
+            out_dir        : Directory the figure is written to.
 
         Returns:
             Mapping with the ``snr_vs_k_ambiguity`` figure path; empty when no pixel has
@@ -316,12 +316,12 @@ class MetricsBarPlotter(PlotBase):
         """Saves every figure relating profile contrast to fit quality and ambiguity.
 
         Args:
-            snr_db_map: Peak-to-floor contrast of shape (azimuth, range), in dB.
-            r2_map: Per-pixel R-squared of the same shape.
-            best_k_map: Selected model order of the same shape, or None to skip that split.
-            rel_margin_map: Relative selection margin of the same shape, or None to skip.
-            snr_summary: Contrast summary from the metrics stage.
-            out_dir: Directory the figures are written to.
+            snr_db_map     : Peak-to-floor contrast of shape (azimuth, range), in dB.
+            r2_map         : Per-pixel R-squared of the same shape.
+            best_k_map     : Selected model order of the same shape, or None to skip that split.
+            rel_margin_map : Relative selection margin of the same shape, or None to skip.
+            snr_summary    : Contrast summary from the metrics stage.
+            out_dir        : Directory the figures are written to.
 
         Returns:
             Mapping from figure name to the saved PNG path.

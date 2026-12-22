@@ -25,24 +25,24 @@ class StackPlotter(PlotBase):
     """Renders the per-pass overview figures of a preprocessed stack.
 
     Attributes:
-        max_amplitude_clip: Amplitude ceiling applied to the secondary SLCs, in linear units.
-        logger: Logger for the plotting report.
-        fig_dpi: Figure resolution used while rendering.
-        save_dpi: Resolution the PNGs are written at.
-        images_directory: Root directory the figure subdirectories are created under.
-        coherence_estimator: Boxcar coherence estimator used for the coherence figures.
+        max_amplitude_clip  : Amplitude ceiling applied to the secondary SLCs, in linear units.
+        logger              : Logger for the plotting report.
+        fig_dpi             : Figure resolution used while rendering.
+        save_dpi            : Resolution the PNGs are written at.
+        images_directory    : Root directory the figure subdirectories are created under.
+        coherence_estimator : Boxcar coherence estimator used for the coherence figures.
     """
 
     def __init__(self, run_directory: Path, max_amplitude_clip: float, logger: Logger, fig_dpi: int = 150, save_dpi: int = 300, coherence_window: tuple = (7, 7)) -> None:
         """Configures the plotter for one preprocessing run directory.
 
         Args:
-            run_directory: Run directory whose ``images/`` subtree receives the figures.
-            max_amplitude_clip: Amplitude ceiling applied to the secondary SLCs, linear units.
-            logger: Logger for the plotting report.
-            fig_dpi: Figure resolution used while rendering.
-            save_dpi: Resolution the PNGs are written at.
-            coherence_window: Boxcar window as (azimuth, range) in pixels.
+            run_directory      : Run directory whose ``images/`` subtree receives the figures.
+            max_amplitude_clip : Amplitude ceiling applied to the secondary SLCs, linear units.
+            logger             : Logger for the plotting report.
+            fig_dpi            : Figure resolution used while rendering.
+            save_dpi           : Resolution the PNGs are written at.
+            coherence_window   : Boxcar window as (azimuth, range) in pixels.
         """
         self.max_amplitude_clip  = max_amplitude_clip
         self.logger              = logger
@@ -67,7 +67,7 @@ class StackPlotter(PlotBase):
         """Returns the amplitude of a complex array in dB, floored at -240 dB.
 
         Args:
-            data: Complex or real array of shape (azimuth, range).
+            data : Complex or real array of shape (azimuth, range).
 
         Returns:
             Amplitude in dB, same shape as the input.
@@ -79,9 +79,9 @@ class StackPlotter(PlotBase):
         """Saves a grey-scale map of an amplitude field expressed in dB.
 
         Args:
-            amplitude_db: Amplitude in dB of shape (azimuth, range).
-            title: Figure title.
-            out_path: Destination PNG path.
+            amplitude_db : Amplitude in dB of shape (azimuth, range).
+            title        : Figure title.
+            out_path     : Destination PNG path.
 
         Returns:
             The saved figure path.
@@ -103,10 +103,10 @@ class StackPlotter(PlotBase):
         """Saves a grey-scale map of an amplitude field in linear units.
 
         Args:
-            amplitude: Linear amplitude of shape (azimuth, range).
-            title: Figure title.
-            cbar_label: Colourbar label.
-            out_path: Destination PNG path.
+            amplitude  : Linear amplitude of shape (azimuth, range).
+            title      : Figure title.
+            cbar_label : Colourbar label.
+            out_path   : Destination PNG path.
 
         Returns:
             The saved figure path.
@@ -128,9 +128,9 @@ class StackPlotter(PlotBase):
         """Saves a cyclic map of an interferometric phase field.
 
         Args:
-            phase: Wrapped phase of shape (azimuth, range), in radians over [-pi, pi].
-            title: Figure title.
-            out_path: Destination PNG path.
+            phase    : Wrapped phase of shape (azimuth, range), in radians over [-pi, pi].
+            title    : Figure title.
+            out_path : Destination PNG path.
 
         Returns:
             The saved figure path.
@@ -154,10 +154,10 @@ class StackPlotter(PlotBase):
         """Saves the amplitude and flattened-phase figures of one interferogram.
 
         Args:
-            interferogram: Complex interferogram of shape (azimuth, range).
-            title: Title stem shared by both figures.
-            out_dir: Directory the figures are written to.
-            stem: Filename stem shared by both figures.
+            interferogram : Complex interferogram of shape (azimuth, range).
+            title         : Title stem shared by both figures.
+            out_dir       : Directory the figures are written to.
+            stem          : Filename stem shared by both figures.
 
         Returns:
             Mapping with the ``amplitude`` and ``phase`` figure paths.
@@ -175,9 +175,9 @@ class StackPlotter(PlotBase):
         """Saves a grey-scale map of a coherence magnitude field over [0, 1].
 
         Args:
-            magnitude: Coherence magnitude of shape (azimuth, range).
-            title: Figure title.
-            out_path: Destination PNG path.
+            magnitude : Coherence magnitude of shape (azimuth, range).
+            title     : Figure title.
+            out_path  : Destination PNG path.
 
         Returns:
             The saved figure path.
@@ -198,11 +198,11 @@ class StackPlotter(PlotBase):
         """Estimates and saves the coherence magnitude and phase of one pair.
 
         Args:
-            primary_amplitude: Primary SLC amplitude of shape (azimuth, range), linear units.
-            interferogram: Complex flattened interferogram of the same shape.
-            title: Title stem shared by both figures.
-            out_dir: Directory the figures are written to.
-            stem: Filename stem shared by both figures.
+            primary_amplitude : Primary SLC amplitude of shape (azimuth, range), linear units.
+            interferogram     : Complex flattened interferogram of the same shape.
+            title             : Title stem shared by both figures.
+            out_dir           : Directory the figures are written to.
+            stem              : Filename stem shared by both figures.
 
         Returns:
             Mapping with the ``magnitude`` and ``phase`` figure paths.
@@ -218,9 +218,9 @@ class StackPlotter(PlotBase):
         """Saves a terrain-coloured map of the DEM.
 
         Args:
-            dem: Terrain height of shape (azimuth, range), in metres.
-            title: Figure title.
-            out_path: Destination PNG path.
+            dem      : Terrain height of shape (azimuth, range), in metres.
+            title    : Figure title.
+            out_path : Destination PNG path.
 
         Returns:
             The saved figure path.
@@ -243,11 +243,11 @@ class StackPlotter(PlotBase):
         """Renders every overview figure for the stack, streaming the arrays from disk.
 
         Args:
-            primary_path: .npy path of the primary SLC of shape (azimuth, range).
-            secondaries_path: .npy path of the secondary stack of shape (secondaries, azimuth, range).
-            interferograms_path: .npy path of the flattened interferograms of the same shape.
-            dem_path: .npy path of the DEM of shape (azimuth, range), in metres.
-            pass_labels: Pass names, primary first; falls back to positional labels when absent.
+            primary_path        : .npy path of the primary SLC of shape (azimuth, range).
+            secondaries_path    : .npy path of the secondary stack of shape (secondaries, azimuth, range).
+            interferograms_path : .npy path of the flattened interferograms of the same shape.
+            dem_path            : .npy path of the DEM of shape (azimuth, range), in metres.
+            pass_labels         : Pass names, primary first; falls back to positional labels when absent.
 
         Returns:
             Mapping from figure name to the saved PNG path.

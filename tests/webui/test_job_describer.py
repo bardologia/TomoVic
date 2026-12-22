@@ -41,7 +41,7 @@ class KnownScriptPaths:
     """Stand-in project paths answering only which script keys exist.
 
     Attributes:
-        known: Script keys the describer should treat as recognised.
+        known : Script keys the describer should treat as recognised.
     """
 
     def __init__(self, known: set[str]) -> None:
@@ -57,8 +57,8 @@ class StubResolver:
     """Stand-in config resolver returning canned default leaves per script key.
 
     Attributes:
-        leaves_by_key: Resolved config leaves keyed by script key.
-        ok: When false, every resolution fails.
+        leaves_by_key : Resolved config leaves keyed by script key.
+        ok            : When false, every resolution fails.
     """
 
     def __init__(self, leaves_by_key: dict, ok: bool = True) -> None:

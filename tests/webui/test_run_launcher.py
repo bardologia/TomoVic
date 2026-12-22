@@ -30,9 +30,9 @@ class StubResolver:
     """Script config resolver stand-in serving fixed leaves.
 
     Attributes:
-        leaves: Mapping of dotted leaf path to resolved value.
-        ok: Whether resolution succeeds.
-        calls: (script key, interpreter) pairs seen by resolve.
+        leaves : Mapping of dotted leaf path to resolved value.
+        ok     : Whether resolution succeeds.
+        calls  : (script key, interpreter) pairs seen by resolve.
     """
 
     def __init__(self, leaves: dict | None = None, ok: bool = True) -> None:
@@ -53,9 +53,9 @@ class StubProcesses:
     """Process manager stand-in recording launch and enqueue calls.
 
     Attributes:
-        launched: Argument tuples passed to launch.
-        queued: Argument tuples passed to enqueue.
-        ok: Whether the calls report success.
+        launched : Argument tuples passed to launch.
+        queued   : Argument tuples passed to enqueue.
+        ok       : Whether the calls report success.
     """
 
     def __init__(self, ok: bool = True) -> None:

@@ -19,9 +19,9 @@ class BaselineExtractor:
     """Turns per-pass track files into baselines and azimuth position profiles.
 
     Attributes:
-        track_paths: Mapping of pass label to track file path, reference first.
-        azimuth_window: Half-open azimuth line range to average over, or None for the full track.
-        reader: Reader used to load the raw track arrays.
+        track_paths    : Mapping of pass label to track file path, reference first.
+        azimuth_window : Half-open azimuth line range to average over, or None for the full track.
+        reader         : Reader used to load the raw track arrays.
     """
     HORIZONTAL_ROW = 2
     VERTICAL_ROW   = 3
@@ -30,9 +30,9 @@ class BaselineExtractor:
         """Stores the track files and the azimuth window the baselines are measured over.
 
         Args:
-            track_paths: Mapping of pass label to track file path; the first entry is the reference.
-            azimuth_window: Half-open (start, end) azimuth line range, or None for the full track.
-            reader: Callable reading a track file into an array, or None for the STEtools reader.
+            track_paths    : Mapping of pass label to track file path; the first entry is the reference.
+            azimuth_window : Half-open (start, end) azimuth line range, or None for the full track.
+            reader         : Callable reading a track file into an array, or None for the STEtools reader.
         """
         self.track_paths    = {label: Path(path) for label, path in track_paths.items()}
         self.azimuth_window = azimuth_window
@@ -43,10 +43,10 @@ class BaselineExtractor:
         """Builds an extractor by resolving one track file per pass directory.
 
         Args:
-            pass_directories: Pass directories, the first being the reference pass.
-            polarisation: Two-letter polarisation code used to disambiguate products.
-            azimuth_window: Half-open (start, end) azimuth line range, or None for the full track.
-            reader: Callable reading a track file into an array, or None for the STEtools reader.
+            pass_directories : Pass directories, the first being the reference pass.
+            polarisation     : Two-letter polarisation code used to disambiguate products.
+            azimuth_window   : Half-open (start, end) azimuth line range, or None for the full track.
+            reader           : Callable reading a track file into an array, or None for the STEtools reader.
 
         Returns:
             An extractor bound to the resolved track files.

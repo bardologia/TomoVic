@@ -19,9 +19,9 @@ def _make_run(directory: Path, checkpoint: bool = False, inference: bool = False
     """Writes a minimal run directory.
 
     Args:
-        directory: Run directory to create, always given a meta model config.
-        checkpoint: Whether a best_model.pt placeholder is written.
-        inference: Whether an inference subdirectory is created.
+        directory  : Run directory to create, always given a meta model config.
+        checkpoint : Whether a best_model.pt placeholder is written.
+        inference  : Whether an inference subdirectory is created.
     """
     (directory / "meta").mkdir(parents=True)
     (directory / "meta" / "model_config.json").write_text("{}")

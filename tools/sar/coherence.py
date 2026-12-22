@@ -13,14 +13,14 @@ class ComplexSmoother:
     """Applies a boxcar (uniform) filter to real or complex-valued arrays.
 
     Attributes:
-        window: Per-axis boxcar size in pixels, as (azimuth, range).
+        window : Per-axis boxcar size in pixels, as (azimuth, range).
     """
 
     def __init__(self, window: Tuple[int, int]) -> None:
         """Stores the per-axis boxcar window.
 
         Args:
-            window: Boxcar size in pixels per axis, as (azimuth, range).
+            window : Boxcar size in pixels per axis, as (azimuth, range).
         """
         self.window = tuple(int(w) for w in window)
 
@@ -28,7 +28,7 @@ class ComplexSmoother:
         """Returns the boxcar average of an array, filtering real and imaginary parts separately.
 
         Args:
-            array: Real or complex array of shape (azimuth, range).
+            array : Real or complex array of shape (azimuth, range).
 
         Returns:
             Smoothed array of the same shape and dtype family as the input.
@@ -42,14 +42,14 @@ class CoherenceEstimator:
     """Estimates interferometric coherence magnitude and phase over a boxcar window.
 
     Attributes:
-        smoother: Boxcar smoother applied to the cross-correlation and the powers.
+        smoother : Boxcar smoother applied to the cross-correlation and the powers.
     """
 
     def __init__(self, window: Tuple[int, int] = (7, 7)) -> None:
         """Builds the estimator around a boxcar estimation window.
 
         Args:
-            window: Coherence estimation window in pixels, as (azimuth, range).
+            window : Coherence estimation window in pixels, as (azimuth, range).
         """
         self.smoother = ComplexSmoother(window)
 
@@ -57,10 +57,10 @@ class CoherenceEstimator:
         """Returns the complex coherence of two co-registered images, zeroed where either image is zero.
 
         Args:
-            primary: Complex primary image of shape (azimuth, range).
-            secondary: Complex secondary image of shape (azimuth, range).
-            flattening_phase: Phase in radians of shape (azimuth, range) removed
-                from the cross-correlation before smoothing, or None.
+            primary          : Complex primary image of shape (azimuth, range).
+            secondary        : Complex secondary image of shape (azimuth, range).
+            flattening_phase : Phase in radians of shape (azimuth, range) removed
+                               from the cross-correlation before smoothing, or None.
 
         Returns:
             Complex coherence of shape (azimuth, range).
@@ -82,10 +82,10 @@ class CoherenceEstimator:
         """Returns coherence magnitude and phase for a pair of co-registered images.
 
         Args:
-            primary: Complex primary image of shape (azimuth, range).
-            secondary: Complex secondary image of shape (azimuth, range).
-            flattening_phase: Phase in radians of shape (azimuth, range) removed
-                before smoothing, or None.
+            primary          : Complex primary image of shape (azimuth, range).
+            secondary        : Complex secondary image of shape (azimuth, range).
+            flattening_phase : Phase in radians of shape (azimuth, range) removed
+                               before smoothing, or None.
 
         Returns:
             Tuple of magnitude clipped to [0, 1] and phase in radians, both of
@@ -102,8 +102,8 @@ class CoherenceEstimator:
         """Returns coherence for an already flattened interferogram and its primary image.
 
         Args:
-            primary_amplitude: Complex primary image of shape (azimuth, range).
-            interferogram: Flattened complex interferogram of shape (azimuth, range).
+            primary_amplitude : Complex primary image of shape (azimuth, range).
+            interferogram     : Flattened complex interferogram of shape (azimuth, range).
 
         Returns:
             Tuple of coherence magnitude in [0, 1] and phase in radians, both of

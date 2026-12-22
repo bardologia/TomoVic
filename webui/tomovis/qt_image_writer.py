@@ -375,10 +375,10 @@ class QtImageWriter:
     """QImage.save for the image formats QImageWriter offered TomoVis.
 
     Attributes:
-        DPI         : Logical dots per inch stored in the files, Qt's default on a Linux desktop without Xft.dpi.
-        FORMATS     : Extensions written, as QImageWriter.supportedImageFormats() listed them in the original.
-        XPM_CODE    : Characters of xpm_color_name.
-        scaler      : Smooth scaler for the ICO and ICNS writers.
+        DPI      : Logical dots per inch stored in the files, Qt's default on a Linux desktop without Xft.dpi.
+        FORMATS  : Extensions written, as QImageWriter.supportedImageFormats() listed them in the original.
+        XPM_CODE : Characters of xpm_color_name.
+        scaler   : Smooth scaler for the ICO and ICNS writers.
     """
 
     DPI      = 96

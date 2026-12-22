@@ -14,19 +14,19 @@ class LruCache:
     """Bounded key/value cache with least-recently-used eviction.
 
     Attributes:
-        capacity: Maximum number of entries retained before eviction.
-        lock: Mutex guarding all reads and writes of the entry map.
-        entries: Ordered mapping from key to value, oldest access first.
+        capacity : Maximum number of entries retained before eviction.
+        lock     : Mutex guarding all reads and writes of the entry map.
+        entries  : Ordered mapping from key to value, oldest access first.
     """
 
     def __init__(self, capacity: int) -> None:
         """Creates an empty cache holding at most ``capacity`` entries.
 
         Args:
-            capacity: Maximum number of entries to retain; must be at least one.
+            capacity : Maximum number of entries to retain; must be at least one.
 
         Raises:
-            ValueError: If ``capacity`` is smaller than one.
+            ValueError : If ``capacity`` is smaller than one.
         """
         if capacity < 1:
             raise ValueError(f"an LRU cache needs room for at least one entry, got {capacity}")
@@ -39,7 +39,7 @@ class LruCache:
         """Returns the cached value for ``key`` and marks it most recently used.
 
         Args:
-            key: Cache key to look up.
+            key : Cache key to look up.
 
         Returns:
             The stored value, or ``None`` when the key is absent.
@@ -55,8 +55,8 @@ class LruCache:
         """Stores a value under ``key``, evicting oldest entries past capacity.
 
         Args:
-            key: Cache key to write.
-            value: Value to associate with the key.
+            key   : Cache key to write.
+            value : Value to associate with the key.
         """
         with self.lock:
             self.entries[key] = value

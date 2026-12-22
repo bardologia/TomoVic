@@ -21,9 +21,9 @@ class StepParameterFile:
     """Parses a STEP idl2xml parameter file into a nested dictionary.
 
     Attributes:
-        path: Path of the XML parameter file.
-        INTEGER_TYPES: IDL datatype names coerced to int.
-        FLOAT_TYPES: IDL datatype names coerced to float.
+        path          : Path of the XML parameter file.
+        INTEGER_TYPES : IDL datatype names coerced to int.
+        FLOAT_TYPES   : IDL datatype names coerced to float.
     """
 
     INTEGER_TYPES = ("long", "int", "byte", "uint", "ulong", "short")
@@ -37,13 +37,13 @@ class StepParameterFile:
         """Returns the top-level <object> block of the document.
 
         Args:
-            root: Root <idl2xml> element.
+            root : Root <idl2xml> element.
 
         Returns:
             The <object> element holding the parameter list.
 
         Raises:
-            ValueError: If the document has no <object> block.
+            ValueError : If the document has no <object> block.
         """
         node = root.find("object")
 
@@ -65,8 +65,8 @@ class StepParameterFile:
         """Returns the value of a <value> element, recursing into nested objects.
 
         Args:
-            value_el: The <value> element to interpret.
-            base_type: IDL datatype name used to coerce scalar text.
+            value_el  : The <value> element to interpret.
+            base_type : IDL datatype name used to coerce scalar text.
 
         Returns:
             A nested dictionary for grouped values, the unwrapped "ptr" entry for
@@ -122,8 +122,8 @@ class StepParameterResolver(PassProductResolver):
     """Locates the STEP parameter file of a pass for a given polarisation.
 
     Attributes:
-        PRODUCT_SUBDIR: Subdirectory of a pass holding the parameter files.
-        PRODUCT_PATTERNS: Glob patterns matching parameter files.
+        PRODUCT_SUBDIR   : Subdirectory of a pass holding the parameter files.
+        PRODUCT_PATTERNS : Glob patterns matching parameter files.
     """
 
     PRODUCT_SUBDIR   = Path("INF") / "INF-RDP"
@@ -133,15 +133,15 @@ class StepParameterResolver(PassProductResolver):
         """Returns the single parameter file of a pass matching a polarisation.
 
         Args:
-            pass_directory: Root directory of the pass.
-            polarisation: Polarisation code, matched case-insensitively.
+            pass_directory : Root directory of the pass.
+            polarisation   : Polarisation code, matched case-insensitively.
 
         Returns:
             Path of the matching pp_*.xml parameter file.
 
         Raises:
-            FileNotFoundError: If no file matches the polarisation.
-            ValueError: If more than one file matches.
+            FileNotFoundError : If no file matches the polarisation.
+            ValueError        : If more than one file matches.
         """
         directory  = Path(pass_directory) / self.PRODUCT_SUBDIR
         wanted     = polarisation.lower()
@@ -163,10 +163,10 @@ class TrackParameters:
     """Acquisition parameters of every track in a stack, the reference track first.
 
     Attributes:
-        labels: Track labels in stack order, the reference first.
-        parameters: Parsed parameter dictionary per track, aligned with labels.
-        track_files: Source parameter files per track.
-        FILENAME: Canonical file name of a saved parameter collection.
+        labels      : Track labels in stack order, the reference first.
+        parameters  : Parsed parameter dictionary per track, aligned with labels.
+        track_files : Source parameter files per track.
+        FILENAME    : Canonical file name of a saved parameter collection.
     """
 
     labels      : list
@@ -189,8 +189,8 @@ class TrackParameters:
         """Checks that every track is right-looking.
 
         Raises:
-            ValueError: If any track has antdir <= 0, since the kz formula
-                assumes a right-looking geometry.
+            ValueError : If any track has antdir <= 0, since the kz formula
+                         assumes a right-looking geometry.
         """
         left = [label for label, params in zip(self.labels, self.parameters) if params["antdir"] <= 0]
 
@@ -205,8 +205,8 @@ class TrackParameters:
         """Returns look side, angles and ranges derived from one track's raw parameters.
 
         Args:
-            label: Track label, used in error messages.
-            params: Raw parameter dictionary of the track.
+            label  : Track label, used in error messages.
+            params : Raw parameter dictionary of the track.
 
         Returns:
             Dictionary of look side, depression angle in degrees, wavelength in
@@ -214,8 +214,8 @@ class TrackParameters:
             slant ranges in metres, and near/far look angles in degrees.
 
         Raises:
-            ValueError: If the sensor height above terrain is not positive and
-                below the nearest slant range.
+            ValueError : If the sensor height above terrain is not positive and
+                         below the nearest slant range.
         """
         slant_range = params["r"]
         height      = params["h0"] - params["terrain"]
@@ -242,13 +242,13 @@ class TrackParameters:
         """Checks the sensor height above terrain against the nearest slant range.
 
         Args:
-            height: Sensor height above terrain in metres.
-            nearest_slant: Shortest slant range of the track in metres.
-            label: Track label, used in the error message.
+            height        : Sensor height above terrain in metres.
+            nearest_slant : Shortest slant range of the track in metres.
+            label         : Track label, used in the error message.
 
         Raises:
-            ValueError: If the height is not positive or reaches the nearest
-                slant range, which would yield a zero look angle and infinite kz.
+            ValueError : If the height is not positive or reaches the nearest
+                         slant range, which would yield a zero look angle and infinite kz.
         """
         if height <= 0.0 or height >= nearest_slant:
             raise ValueError(f"Sensor height above terrain {height:.2f} m must be positive and below the nearest slant range {nearest_slant:.2f} m for track '{label}'; h0/terrain in the track parameters are corrupt, and clipping would silently yield a zero look angle and infinite kz.")
@@ -271,8 +271,8 @@ class TrackParameters:
         """Checks that every track carries the same parameter keys as the reference.
 
         Raises:
-            ValueError: If any track has missing or extra keys, which would make
-                a lossless shared/per-track partition impossible.
+            ValueError : If any track has missing or extra keys, which would make
+                         a lossless shared/per-track partition impossible.
         """
         reference_keys = set(self.parameters[0])
 
@@ -349,15 +349,15 @@ class TrackParameterCollector:
     """Parses the parameter file of every track of a stack into a TrackParameters.
 
     Attributes:
-        track_paths: Mapping of track label to parameter file path.
+        track_paths : Mapping of track label to parameter file path.
     """
 
     def __init__(self, track_paths: dict) -> None:
         """Stores the per-label parameter file paths.
 
         Args:
-            track_paths: Mapping of track label to parameter file path, in stack
-                order with the reference first.
+            track_paths : Mapping of track label to parameter file path, in stack
+                          order with the reference first.
         """
         self.track_paths = {label: Path(path) for label, path in track_paths.items()}
 
@@ -366,15 +366,15 @@ class TrackParameterCollector:
         """Builds a collector by resolving one parameter file per pass directory.
 
         Args:
-            pass_directories: Pass root directories in stack order, reference first.
-            polarisation: Polarisation code to resolve within each pass.
+            pass_directories : Pass root directories in stack order, reference first.
+            polarisation     : Polarisation code to resolve within each pass.
 
         Returns:
             Collector holding one parameter file per resolved track label.
 
         Raises:
-            ValueError: If two pass directories resolve to the same label, which
-                would silently drop a track.
+            ValueError : If two pass directories resolve to the same label, which
+                         would silently drop a track.
         """
         resolver = StepParameterResolver()
         labels   = [resolver.label(str(directory)) for directory in pass_directories]
@@ -394,7 +394,7 @@ class TrackParameterCollector:
             Track parameters in the order of track_paths.
 
         Raises:
-            ValueError: If any track is left-looking.
+            ValueError : If any track is left-looking.
         """
         labels     = list(self.track_paths.keys())
         files      = [self.track_paths[label] for label in labels]

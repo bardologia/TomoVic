@@ -15,17 +15,17 @@ class ProfilePreprocessor:
         """Zeroes weak samples and the elevation tail of a profile stack.
 
         Args:
-            profile: Reflectivity of shape (n_elevation, ...), elevation on axis 0.
-            threshold_factor: Fraction of the per-profile maximum below which samples
-                are zeroed; 0.0 disables thresholding.
-            truncation_index: First elevation bin that is zeroed together with everything above it.
+            profile          : Reflectivity of shape (n_elevation, ...), elevation on axis 0.
+            threshold_factor : Fraction of the per-profile maximum below which samples
+                               are zeroed; 0.0 disables thresholding.
+            truncation_index : First elevation bin that is zeroed together with everything above it.
 
         Returns:
             The preprocessed profile, of the same shape as the input.
 
         Raises:
-            ValueError: If truncation_index is not at least 1, or threshold_factor
-                falls outside [0.0, 1.0).
+            ValueError : If truncation_index is not at least 1, or threshold_factor
+                         falls outside [0.0, 1.0).
         """
         if truncation_index <= 0:
             raise ValueError(f"truncation_index must be >= 1, got {truncation_index}; it names the first zeroed elevation bin, so 0 blanks the whole profile and a negative value counts from the end (config field fit_truncation_index)")
@@ -55,9 +55,9 @@ class ProfileNormalizer:
         """Scales every profile of a cube to unit area.
 
         Args:
-            cube: Reflectivity cube with elevation on ``axis``.
-            axis: Axis summed over, the elevation axis.
-            eps: Smallest divisor used, guarding against all-zero profiles.
+            cube : Reflectivity cube with elevation on ``axis``.
+            axis : Axis summed over, the elevation axis.
+            eps  : Smallest divisor used, guarding against all-zero profiles.
 
         Returns:
             The normalised cube as float32, of the same shape as the input.

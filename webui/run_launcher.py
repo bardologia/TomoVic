@@ -16,10 +16,10 @@ class RunLauncher:
     """Validates interpreters and launches console runs.
 
     Attributes:
-        paths: Project paths providing entry points and interpreter discovery.
-        logger: Console logger.
-        resolver: Config resolver used to read an entry's defaults.
-        processes: Process manager executing or queueing the run.
+        paths     : Project paths providing entry points and interpreter discovery.
+        logger    : Console logger.
+        resolver  : Config resolver used to read an entry's defaults.
+        processes : Process manager executing or queueing the run.
     """
 
     def __init__(self, paths: ProjectPaths, logger: WebLogger, resolver: ScriptConfigResolver, processes: ProcessManager) -> None:
@@ -44,12 +44,12 @@ class RunLauncher:
         """Launches or queues an entry point.
 
         Args:
-            key: Entry-point key to run.
-            interpreter: Python interpreter to run it under.
-            overrides: Config leaf overrides passed on the command line.
-            follow_up: Entry point to run once this one succeeds, or None.
-            detach: Whether the run survives the console process.
-            queue: Whether to enqueue the run instead of starting it immediately.
+            key         : Entry-point key to run.
+            interpreter : Python interpreter to run it under.
+            overrides   : Config leaf overrides passed on the command line.
+            follow_up   : Entry point to run once this one succeeds, or None.
+            detach      : Whether the run survives the console process.
+            queue       : Whether to enqueue the run instead of starting it immediately.
 
         Returns:
             The process manager's launch result, or a failed result when the interpreter

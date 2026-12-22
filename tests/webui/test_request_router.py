@@ -80,8 +80,8 @@ class RecordingLogger:
     """Logger stand-in collecting emitted lines.
 
     Attributes:
-        lines: (level, message) tuples in emission order, with level one of
-            INFO, WARN or ERROR.
+        lines : (level, message) tuples in emission order, with level one of
+                INFO, WARN or ERROR.
     """
 
     def __init__(self) -> None:
@@ -105,9 +105,9 @@ class EchoRouter(SubRouter):
     """Sub-router declaring exact and wildcard echo routes for routing tests.
 
     Attributes:
-        seen: One entry per served GET, holding the wildcard key or None.
-        bodies: Parsed request bodies of served POSTs.
-        blobs: Raw request bodies of served POSTs.
+        seen   : One entry per served GET, holding the wildcard key or None.
+        bodies : Parsed request bodies of served POSTs.
+        blobs  : Raw request bodies of served POSTs.
     """
 
     def __init__(self, sections: tuple) -> None:
@@ -151,7 +151,7 @@ class BoomRouter(SubRouter):
         """Raises RuntimeError to trigger the router's error handling.
 
         Raises:
-            RuntimeError: Always.
+            RuntimeError : Always.
         """
         raise RuntimeError("kaboom")
 

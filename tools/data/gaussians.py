@@ -19,9 +19,9 @@ class GaussianAxis:
         """Returns an evenly spaced elevation axis.
 
         Args:
-            x_min: First elevation in metres.
-            x_max: Last elevation in metres.
-            length: Number of elevation bins.
+            x_min  : First elevation in metres.
+            x_max  : Last elevation in metres.
+            length : Number of elevation bins.
 
         Returns:
             Elevation axis in metres of shape (length,).
@@ -33,9 +33,9 @@ class GaussianMixture:
     """Evaluation of Gaussian mixtures over an elevation axis, in NumPy.
 
     Attributes:
-        SIGMA_FLOOR: Smallest width in metres used in the exponent denominator.
-        EXPON_FLOOR: Lower clamp of the exponent, guarding against underflow.
-        EXPON_CEIL: Upper clamp of the exponent.
+        SIGMA_FLOOR : Smallest width in metres used in the exponent denominator.
+        EXPON_FLOOR : Lower clamp of the exponent, guarding against underflow.
+        EXPON_CEIL  : Upper clamp of the exponent.
     """
     SIGMA_FLOOR = 1e-6
     EXPON_FLOOR = -100.0
@@ -52,10 +52,10 @@ class GaussianMixture:
         """Evaluates one Gaussian component on the given elevations.
 
         Args:
-            amp: Component amplitude, broadcastable against x.
-            mu: Component mean height in metres, broadcastable against x.
-            sig: Component width in metres, broadcastable against x.
-            x: Elevations in metres to evaluate on.
+            amp : Component amplitude, broadcastable against x.
+            mu  : Component mean height in metres, broadcastable against x.
+            sig : Component width in metres, broadcastable against x.
+            x   : Elevations in metres to evaluate on.
 
         Returns:
             Component values at x, with the broadcast shape of the inputs.
@@ -68,10 +68,10 @@ class GaussianMixture:
         """Evaluates a batch of mixtures on a shared elevation axis.
 
         Args:
-            height_axis: Elevations in metres of shape (n_bins,).
-            amps: Amplitudes of shape (batch, n_gaussians).
-            mus: Mean heights in metres of shape (batch, n_gaussians).
-            sigs: Widths in metres of shape (batch, n_gaussians).
+            height_axis : Elevations in metres of shape (n_bins,).
+            amps        : Amplitudes of shape (batch, n_gaussians).
+            mus         : Mean heights in metres of shape (batch, n_gaussians).
+            sigs        : Widths in metres of shape (batch, n_gaussians).
 
         Returns:
             Mixture profiles of shape (batch, n_bins).
@@ -89,10 +89,10 @@ class GaussianMixture:
         """Evaluates a parameter map at a single elevation.
 
         Args:
-            parameters_array: Parameter cube of shape (3*n_gaussians, azimuth, range),
-                interleaved as amplitude, mean in metres, width in metres per slot.
-            h_val: Elevation in metres to evaluate at.
-            n_gaussians: Number of mixture components to sum.
+            parameters_array : Parameter cube of shape (3*n_gaussians, azimuth, range),
+                               interleaved as amplitude, mean in metres, width in metres per slot.
+            h_val            : Elevation in metres to evaluate at.
+            n_gaussians      : Number of mixture components to sum.
 
         Returns:
             Mixture value per pixel of shape (azimuth, range).
@@ -109,10 +109,10 @@ class GaussianMixture:
         """Evaluates the mixture of one pixel and keeps its components.
 
         Args:
-            params: Flat parameter vector of length 3*n_gaussians, interleaved as
-                amplitude, mean in metres, width in metres per slot.
-            height_axis: Elevations in metres of shape (n_bins,).
-            n_gaussians: Number of mixture components to sum.
+            params      : Flat parameter vector of length 3*n_gaussians, interleaved as
+                          amplitude, mean in metres, width in metres per slot.
+            height_axis : Elevations in metres of shape (n_bins,).
+            n_gaussians : Number of mixture components to sum.
 
         Returns:
             Tuple of the summed profile of shape (n_bins,) and the list of the
@@ -136,9 +136,9 @@ class GaussianReconstructor:
         """Reconstructs one profile per batch element from slot-major parameters.
 
         Args:
-            gauss: Parameters of shape (batch, n_gaussians, 3), the last axis holding
-                amplitude, mean in metres and width in metres.
-            x: Elevations in metres, broadcastable against (batch, n_gaussians, n_bins).
+            gauss : Parameters of shape (batch, n_gaussians, 3), the last axis holding
+                    amplitude, mean in metres and width in metres.
+            x     : Elevations in metres, broadcastable against (batch, n_gaussians, n_bins).
 
         Returns:
             Summed profiles of shape (batch, n_bins), as float32.
@@ -156,9 +156,9 @@ class GaussianReconstructor:
         """Returns the individual component profiles of one pixel.
 
         Args:
-            params: Flat parameter vector of length 3*n_gaussians.
-            x_axis: Elevations in metres of shape (n_bins,).
-            n_gaussians: Number of components to evaluate.
+            params      : Flat parameter vector of length 3*n_gaussians.
+            x_axis      : Elevations in metres of shape (n_bins,).
+            n_gaussians : Number of components to evaluate.
 
         Returns:
             One profile of shape (n_bins,) per component.

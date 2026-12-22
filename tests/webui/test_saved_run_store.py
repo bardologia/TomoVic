@@ -26,8 +26,8 @@ class SavedRunPaths:
     """Minimal project-paths stand-in exposing a saved-runs directory and a script whitelist.
 
     Attributes:
-        saved_runs_dir: Directory the store writes one JSON file per saved entry into.
-        scripts: Entry-point keys treated as present in the repository.
+        saved_runs_dir : Directory the store writes one JSON file per saved entry into.
+        scripts        : Entry-point keys treated as present in the repository.
     """
 
     def __init__(self, root: Path, scripts: tuple = ("train_backbone", "infer_backbone")) -> None:
@@ -44,7 +44,7 @@ class SpyLauncher:
     """Launcher stand-in that records the entry-point keys it was asked to run.
 
     Attributes:
-        calls: Entry-point keys passed to ``execute``, in call order.
+        calls : Entry-point keys passed to ``execute``, in call order.
     """
 
     def __init__(self) -> None:

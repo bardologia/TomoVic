@@ -13,9 +13,9 @@ class AnsiTranscript:
     """Virtual terminal screen that replays ANSI escapes into plain lines.
 
     Attributes:
-        lines: Screen buffer, one list of single characters per row.
-        row: Zero-based index of the row the cursor sits on.
-        col: Zero-based column the cursor sits on within the current row.
+        lines : Screen buffer, one list of single characters per row.
+        row   : Zero-based index of the row the cursor sits on.
+        col   : Zero-based column the cursor sits on within the current row.
     """
 
     CSI  = re.compile(r"\x1b\[([0-9;:?]*)[ -/]*([@-~])")
@@ -135,7 +135,7 @@ class AnsiTranscript:
         erase sequences is replayed onto the screen buffer first.
 
         Args:
-            text: Raw terminal output, possibly containing ANSI escape sequences.
+            text : Raw terminal output, possibly containing ANSI escape sequences.
 
         Returns:
             Newline-joined plain text with trailing whitespace removed per line.

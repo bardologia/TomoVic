@@ -20,7 +20,7 @@ class DatasetBrowser:
     web UI can surface bad paths as errors instead of raising.
 
     Attributes:
-        logger: Web logger used to record what each listing found.
+        logger : Web logger used to record what each listing found.
     """
 
     SEED_DIR        = re.compile(r"seed\d+")
@@ -43,7 +43,7 @@ class DatasetBrowser:
         """Lists the immediate subdirectories of a dataset root.
 
         Args:
-            raw_base: Absolute path of the directory holding dataset folders.
+            raw_base : Absolute path of the directory holding dataset folders.
 
         Returns:
             Dict with ``ok``, the resolved ``base`` and a ``datasets`` list whose
@@ -80,9 +80,9 @@ class DatasetBrowser:
         ``RUN_MAX_DEPTH`` levels down.
 
         Args:
-            raw_bases: Absolute paths of run roots; unusable ones are dropped.
-            seed_units: When True, seed sweep parents are inserted as aggregate
-                entries ahead of their individual ``seedN`` runs.
+            raw_bases  : Absolute paths of run roots; unusable ones are dropped.
+            seed_units : When True, seed sweep parents are inserted as aggregate
+                         entries ahead of their individual ``seedN`` runs.
 
         Returns:
             Dict with ``ok``, a comma-joined ``base`` label and a ``runs`` list of
@@ -113,8 +113,8 @@ class DatasetBrowser:
         """Inserts one aggregate entry per seed-sweep parent before its seed runs.
 
         Args:
-            base: Run root the entry names are relative to.
-            run_entries: Run entries as produced by ``runs``.
+            base        : Run root the entry names are relative to.
+            run_entries : Run entries as produced by ``runs``.
 
         Returns:
             The entries with a synthetic unit entry prepended to each group of
@@ -158,7 +158,7 @@ class DatasetBrowser:
         """Lists the parent folders that hold nested run directories.
 
         Args:
-            raw_bases: Absolute paths of run roots; unusable ones are dropped.
+            raw_bases : Absolute paths of run roots; unusable ones are dropped.
 
         Returns:
             Dict with ``ok``, a comma-joined ``base`` label and a ``groups`` list of
@@ -190,7 +190,7 @@ class DatasetBrowser:
         """Lists the ``.npy`` parameter files stored under a dataset's params folder.
 
         Args:
-            raw_dataset: Absolute path of the dataset directory.
+            raw_dataset : Absolute path of the dataset directory.
 
         Returns:
             Dict with ``ok``, the dataset path, the ``params_root`` path and a
@@ -222,7 +222,7 @@ class DatasetBrowser:
         metadata file and ``parameters.npy``.
 
         Args:
-            raw_base: Absolute path searched recursively.
+            raw_base : Absolute path searched recursively.
 
         Returns:
             Dict with ``ok``, the resolved ``base`` and a ``trials`` list of entries

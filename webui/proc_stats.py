@@ -277,8 +277,8 @@ class UserSlices:
             task, respectively every task, of the group was stalled.
 
         Raises:
-            OSError   : The file cannot be read.
-            ValueError: The file does not carry the expected fields.
+            OSError    : The file cannot be read.
+            ValueError : The file does not carry the expected fields.
         """
         out = {"some": 0.0, "full": 0.0}
         for line in open(path).read().splitlines():
@@ -293,7 +293,7 @@ class UserSlices:
         """Returns the machine-wide pressure keyed "cpu", "mem" and "io".
 
         Raises:
-            OSError: `/proc/pressure` is unavailable on this kernel.
+            OSError : `/proc/pressure` is unavailable on this kernel.
         """
         return {key: UserSlices.pressure(os.path.join(UserSlices.PSI_ROOT, name)) for key, name in UserSlices.RESOURCES}
 

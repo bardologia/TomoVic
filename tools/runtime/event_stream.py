@@ -10,8 +10,8 @@ class JsonEventStream:
     """Emits structured events on stdout, each tagged with a recognizable marker.
 
     Attributes:
-        marker: Token opening every event line, used by the reader to tell events
-            apart from ordinary log output.
+        marker : Token opening every event line, used by the reader to tell events
+                 apart from ordinary log output.
     """
 
     def __init__(self, marker: str) -> None:
@@ -22,8 +22,8 @@ class JsonEventStream:
         """Writes one flushed event line of marker, kind and JSON payload.
 
         Args:
-            kind: Event type name.
-            payload: JSON-serializable event body.
+            kind    : Event type name.
+            payload : JSON-serializable event body.
         """
         line = f"{self.marker} {kind} {json.dumps(payload)}"
         sys.stdout.write(line + "\n")

@@ -19,14 +19,14 @@ class StagedPipeline:
     """Owns the run directory, logger and stage state of a staged pipeline.
 
     Attributes:
-        config: Entry configuration for the pipeline.
-        entry_script: Path of the entry script that launched the pipeline.
-        run_tag: Timestamp-style tag naming the run directory.
-        run_dir: Root directory of the run under the configured log base.
-        pipeline_dir: Subdirectory holding pipeline logs and state.
-        state_path: Path of the JSON file recording per-stage status.
-        logger: Logger writing into the pipeline directory.
-        state: Stage bookkeeping loaded from disk or freshly initialised.
+        config       : Entry configuration for the pipeline.
+        entry_script : Path of the entry script that launched the pipeline.
+        run_tag      : Timestamp-style tag naming the run directory.
+        run_dir      : Root directory of the run under the configured log base.
+        pipeline_dir : Subdirectory holding pipeline logs and state.
+        state_path   : Path of the JSON file recording per-stage status.
+        logger       : Logger writing into the pipeline directory.
+        state        : Stage bookkeeping loaded from disk or freshly initialised.
     """
 
     LOGGER_NAME = "staged_pipeline"
@@ -35,8 +35,8 @@ class StagedPipeline:
         """Prepares the run directory, saves the resolved config and loads state.
 
         Args:
-            config: Entry configuration carrying ``run_tag`` and path settings.
-            entry_script: Path of the entry script that launched the pipeline.
+            config       : Entry configuration carrying ``run_tag`` and path settings.
+            entry_script : Path of the entry script that launched the pipeline.
         """
         self.config       = config
         self.entry_script = entry_script

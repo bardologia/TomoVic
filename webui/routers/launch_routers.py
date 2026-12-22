@@ -25,11 +25,11 @@ class CatalogRouter(SubRouter):
     """Serves the project card, the entry-point catalog and each entry's config layout.
 
     Attributes:
-        paths: Project paths used to check that an entry point exists.
-        catalog: Script catalog holding the entry-point metadata.
-        resolver: Resolver that imports each entry's config dataclass into leaves.
-        layout: Layout builder turning config leaves into console panels.
-        launcher: Run launcher providing the preferred interpreter per entry.
+        paths    : Project paths used to check that an entry point exists.
+        catalog  : Script catalog holding the entry-point metadata.
+        resolver : Resolver that imports each entry's config dataclass into leaves.
+        layout   : Layout builder turning config leaves into console panels.
+        launcher : Run launcher providing the preferred interpreter per entry.
     """
 
     PROJECT = {
@@ -79,8 +79,8 @@ class CatalogRouter(SubRouter):
         """Answers with one entry point's resolved config leaves and console layout.
 
         Args:
-            exchange: Request being answered.
-            key: Entry-point key taken from the wildcard path segment.
+            exchange : Request being answered.
+            key      : Entry-point key taken from the wildcard path segment.
 
         Returns:
             None. Answers 404 for an unknown entry point and a failed result when the
@@ -117,7 +117,7 @@ class RunConfigRouter(SubRouter):
     """Serves the resolved configs of finished runs for the copy-from-run control.
 
     Attributes:
-        reader: Reader locating and rendering resolved config files in run directories.
+        reader : Reader locating and rendering resolved config files in run directories.
     """
 
     def __init__(self, reader: RunConfigReader) -> None:
@@ -362,9 +362,9 @@ class SavedRunRouter(SubRouter):
     """Serves the saved-run store: listing, saving, relaunching and deleting entries.
 
     Attributes:
-        paths: Project paths used to validate entry-point keys.
-        saved_runs: Store holding the saved run definitions.
-        launcher: Run launcher validating interpreters and executing relaunches.
+        paths      : Project paths used to validate entry-point keys.
+        saved_runs : Store holding the saved run definitions.
+        launcher   : Run launcher validating interpreters and executing relaunches.
     """
 
     def __init__(self, paths: ProjectPaths, saved_runs: SavedRunStore, launcher: RunLauncher) -> None:
@@ -406,8 +406,8 @@ class SavedRunRouter(SubRouter):
         """Relaunches a saved run, optionally through the queue.
 
         Args:
-            exchange: Request being answered, its body carrying the `queue` flag.
-            saved_id: Identifier of the saved run, from the wildcard path segment.
+            exchange : Request being answered, its body carrying the `queue` flag.
+            saved_id : Identifier of the saved run, from the wildcard path segment.
 
         Returns:
             None. Answers 404 when the entry is unknown or points at entry points that

@@ -23,11 +23,11 @@ def globe_blob(explorer, cube_id, source="full", amp_min=0.0, max_points=0):
     """Fetches and unpacks the binary globe point blob.
 
     Args:
-        explorer: Explorer holding the loaded cube.
-        cube_id: Identifier of the loaded cube.
-        source: Curve source to render.
-        amp_min: Minimum amplitude a point must carry to be kept.
-        max_points: Cap on returned points; zero means no cap.
+        explorer   : Explorer holding the loaded cube.
+        cube_id    : Identifier of the loaded cube.
+        source     : Curve source to render.
+        amp_min    : Minimum amplitude a point must carry to be kept.
+        max_points : Cap on returned points; zero means no cap.
 
     Returns:
         Tuple of the four-float header and a row array of shape (points, 5),

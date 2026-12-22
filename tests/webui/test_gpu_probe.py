@@ -18,9 +18,9 @@ class FakeRun:
     """Stand-in for a completed subprocess result.
 
     Attributes:
-        returncode: Exit status the fake process reports.
-        stdout: Captured standard output text.
-        stderr: Captured standard error text.
+        returncode : Exit status the fake process reports.
+        stdout     : Captured standard output text.
+        stderr     : Captured standard error text.
     """
 
     def __init__(self, returncode: int, stdout: str = "", stderr: str = "") -> None:

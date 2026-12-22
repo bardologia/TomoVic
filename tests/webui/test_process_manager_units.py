@@ -72,8 +72,8 @@ def _collect(stream, timeout: float = 6.0) -> list[dict]:
     """Drains a stream until its end event or the timeout.
 
     Args:
-        stream: JobStream-like object to subscribe to.
-        timeout: Maximum wait in seconds.
+        stream  : JobStream-like object to subscribe to.
+        timeout : Maximum wait in seconds.
 
     Returns:
         The events received, in order.

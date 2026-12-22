@@ -21,8 +21,8 @@ class Detacher:
     """Re-execs the running script detached from its controlling terminal.
 
     Attributes:
-        log_dir  : Directory the detached process's output log is written to.
-        ENV_FLAG : Environment variable marking an already-detached process.
+        log_dir     : Directory the detached process's output log is written to.
+        ENV_FLAG    : Environment variable marking an already-detached process.
         OUT_ENV     : Environment variable handing the detached child its output log path; the child removes it, so its own subprocesses never inherit it.
         FLAGS       : Command-line flags that request detachment.
         output_path : Output log path of this process when it is the detached child, named in every Logger header; None otherwise.

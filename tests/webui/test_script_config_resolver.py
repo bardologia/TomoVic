@@ -61,8 +61,8 @@ class RecordingPaths:
     """Project-paths stand-in whose entry points always declare a known config class.
 
     Attributes:
-        repo_root: Root the resolver treats as the repository.
-        config_dir: Configuration package directory whose tree signature drives cache invalidation.
+        repo_root  : Root the resolver treats as the repository.
+        config_dir : Configuration package directory whose tree signature drives cache invalidation.
     """
 
     def __init__(self, root) -> None:
@@ -124,7 +124,7 @@ class CountingEvent(threading.Event):
     """Event that counts how many callers ever blocked on it.
 
     Attributes:
-        waiters: Class-level count of ``wait`` calls across all instances.
+        waiters : Class-level count of ``wait`` calls across all instances.
     """
 
     waiters = 0

@@ -15,8 +15,8 @@ class ScriptCatalog:
     """Lists the entry points that exist on disk, with their metadata and grouping.
 
     Attributes:
-        paths: Project paths resolving each entry key to a file.
-        resolver: Config resolver providing each entry's configuration class name.
+        paths    : Project paths resolving each entry key to a file.
+        resolver : Config resolver providing each entry's configuration class name.
     """
 
     META = {
@@ -120,7 +120,7 @@ class ScriptCatalog:
         """Returns one entry point's full detail, source text included.
 
         Args:
-            key: Entry-point key.
+            key : Entry-point key.
 
         Returns:
             Record with the catalog metadata, the entry source, the shell command, the

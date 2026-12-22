@@ -78,8 +78,8 @@ def _write_sample(directory, pols=("hh",)) -> None:
     """Writes the sample parameter XML under INF/INF-RDP for each polarisation.
 
     Args:
-        directory: Track directory that receives the INF/INF-RDP subtree.
-        pols: Polarisation codes to write one parameter file for.
+        directory : Track directory that receives the INF/INF-RDP subtree.
+        pols      : Polarisation codes to write one parameter file for.
     """
     product = directory / "INF" / "INF-RDP"
     product.mkdir(parents=True)

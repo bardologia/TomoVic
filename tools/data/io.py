@@ -25,10 +25,10 @@ class FileIO:
         """Writes a payload as JSON and returns the destination path.
 
         Args:
-            payload: Mapping to serialise; unknown objects fall back to ``str``.
-            path: Destination file; its parent is created.
-            indent: JSON indentation width.
-            atomic: Whether to write to a pid-suffixed temporary file and rename it into place.
+            payload : Mapping to serialise; unknown objects fall back to ``str``.
+            path    : Destination file; its parent is created.
+            indent  : JSON indentation width.
+            atomic  : Whether to write to a pid-suffixed temporary file and rename it into place.
 
         Returns:
             The destination path.

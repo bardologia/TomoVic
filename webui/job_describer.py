@@ -19,8 +19,8 @@ class JobDescriber:
     extra.
 
     Attributes:
-        paths: Project path registry used to check that a script exists.
-        resolver: Resolver returning the script's flattened config leaves.
+        paths    : Project path registry used to check that a script exists.
+        resolver : Resolver returning the script's flattened config leaves.
     """
 
     MAX_LENGTH    = 240
@@ -67,8 +67,8 @@ class JobDescriber:
         """Binds the describer to a project path registry and a config resolver.
 
         Args:
-            paths: Project path registry used to look up script availability.
-            resolver: Resolver that flattens a script's config into leaves.
+            paths    : Project path registry used to look up script availability.
+            resolver : Resolver that flattens a script's config into leaves.
         """
         self.paths    = paths
         self.resolver = resolver
@@ -77,9 +77,9 @@ class JobDescriber:
         """Returns the effective config values, resolved defaults under the overrides.
 
         Args:
-            key: Script key to resolve.
-            interpreter: Python interpreter used to resolve the script config.
-            overrides: Dotted config path to value pairs set at launch time.
+            key         : Script key to resolve.
+            interpreter : Python interpreter used to resolve the script config.
+            overrides   : Dotted config path to value pairs set at launch time.
 
         Returns:
             Mapping from dotted config path to stringified value; empty defaults
@@ -99,10 +99,10 @@ class JobDescriber:
         """Returns the rendered detail phrases declared in ``SPECS`` for a script.
 
         Args:
-            key: Script key whose spec list is rendered.
-            values: Effective config values keyed by dotted path.
-            used: Set of config paths already consumed, extended in place with
-                every path named by the spec.
+            key    : Script key whose spec list is rendered.
+            values : Effective config values keyed by dotted path.
+            used   : Set of config paths already consumed, extended in place with
+                     every path named by the spec.
 
         Returns:
             Rendered phrases for the fields that carry a displayable value.
@@ -123,11 +123,11 @@ class JobDescriber:
         """Returns one labelled phrase for a spec entry, or ``None`` when it is silent.
 
         Args:
-            label: Prefix shown before the value; empty renders the value alone.
-            value: Stringified config value, or ``None`` when the path is absent.
-            kind: Spec kind, one of ``flag``, ``list``, ``tail``, ``opt_tail``,
-                ``opt`` or ``text``.
-            fallback: Text used for an unset list, e.g. ``"all trials"``.
+            label    : Prefix shown before the value; empty renders the value alone.
+            value    : Stringified config value, or ``None`` when the path is absent.
+            kind     : Spec kind, one of ``flag``, ``list``, ``tail``, ``opt_tail``,
+                       ``opt`` or ``text``.
+            fallback : Text used for an unset list, e.g. ``"all trials"``.
 
         Returns:
             The phrase to append to the summary, or ``None`` to omit the field.
@@ -153,8 +153,8 @@ class JobDescriber:
         ``MAX_EXTRA_LEN``, followed by a count of the remainder.
 
         Args:
-            overrides: Dotted config path to value pairs set at launch time.
-            used: Config paths already consumed by the detail phrases.
+            overrides : Dotted config path to value pairs set at launch time.
+            used      : Config paths already consumed by the detail phrases.
 
         Returns:
             Extra phrases to append to the summary line.
@@ -197,10 +197,10 @@ class JobDescriber:
         joined by middots and clipped to ``MAX_LENGTH``.
 
         Args:
-            key: Script key being launched.
-            interpreter: Python interpreter used to resolve the script config.
-            overrides: Dotted config path to value pairs set at launch time, or
-                ``None`` when the script runs on its defaults.
+            key         : Script key being launched.
+            interpreter : Python interpreter used to resolve the script config.
+            overrides   : Dotted config path to value pairs set at launch time, or
+                          ``None`` when the script runs on its defaults.
 
         Returns:
             The summary line shown in the console, queue and notifications.

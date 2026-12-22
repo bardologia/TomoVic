@@ -30,7 +30,7 @@ class PyRatEnvironment:
         """Applies the offscreen Qt platform, the conda library path and the PyRat import root.
 
         Args:
-            pyrat_root: Directory holding the importable PyRat package.
+            pyrat_root : Directory holding the importable PyRat package.
         """
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         PyRatEnvironment.ensure_conda_lib_on_ld_path()

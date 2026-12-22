@@ -18,11 +18,11 @@ def _field(look_deg=35.0, wavelength=0.2262, slant=3700.0, n_az=4, n_rg=3) -> Ge
     """Builds a small synthetic GeometryField with constant look angle and linear baselines.
 
     Args:
-        look_deg: Look angle in degrees, applied to every range bin.
-        wavelength: Radar wavelength in metres.
-        slant: Near slant range in metres; the range axis spans slant to slant + 200 m.
-        n_az: Number of azimuth samples.
-        n_rg: Number of range samples.
+        look_deg   : Look angle in degrees, applied to every range bin.
+        wavelength : Radar wavelength in metres.
+        slant      : Near slant range in metres; the range axis spans slant to slant + 200 m.
+        n_az       : Number of azimuth samples.
+        n_rg       : Number of range samples.
 
     Returns:
         A GeometryField over four tracks with baselines of shape (4, n_az) metres.

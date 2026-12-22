@@ -11,8 +11,8 @@ class RangeFormatter:
         """Renders consecutive runs of indices as ranges, truncating long results.
 
         Args:
-            values: Ascending, non-empty index list.
-            max_items: Maximum runs shown before an ellipsis is appended.
+            values    : Ascending, non-empty index list.
+            max_items : Maximum runs shown before an ellipsis is appended.
 
         Returns:
             Comma-separated runs, each either 'a' or 'a-b'.

@@ -15,16 +15,16 @@ class ProjectPaths:
     """Resolved paths of a TomoVic checkout plus its script and interpreter registry.
 
     Attributes:
-        webui_root: Directory holding this module and the static assets.
-        repo_root: Root of the TomoVic repository.
-        main_dir: Directory holding the entry-point scripts.
-        scripts_dir: Directory holding the auxiliary scripts.
-        config_dir: Root of the configuration package.
-        static_dir: Directory served as the front end's static assets.
-        logs_dir: Directory the web UI writes logs and state files into.
-        gpu_pools_dir: Directory holding per-job live GPU pool files.
-        saved_runs_dir: Directory holding saved launch configurations.
-        workspace_dir: Folder holding each console's default dataset bridge workspace (``port_<port>`` or ``socket_<name>``), where TomoVis imports become runs the TomoVic tools read.
+        webui_root     : Directory holding this module and the static assets.
+        repo_root      : Root of the TomoVic repository.
+        main_dir       : Directory holding the entry-point scripts.
+        scripts_dir    : Directory holding the auxiliary scripts.
+        config_dir     : Root of the configuration package.
+        static_dir     : Directory served as the front end's static assets.
+        logs_dir       : Directory the web UI writes logs and state files into.
+        gpu_pools_dir  : Directory holding per-job live GPU pool files.
+        saved_runs_dir : Directory holding saved launch configurations.
+        workspace_dir  : Folder holding each console's default dataset bridge workspace (``port_<port>`` or ``socket_<name>``), where TomoVis imports become runs the TomoVic tools read.
     """
 
     REQUIRED_DIRS   = ("main", "configuration", "tools")
@@ -41,10 +41,10 @@ class ProjectPaths:
         """Resolves every project directory and verifies the root is a real checkout.
 
         Args:
-            root: Repository root; defaults to the parent of the webui directory.
+            root : Repository root; defaults to the parent of the webui directory.
 
         Raises:
-            ValueError: If the resolved root lacks any of REQUIRED_DIRS.
+            ValueError : If the resolved root lacks any of REQUIRED_DIRS.
         """
         self.webui_root     = Path(__file__).resolve().parent
         self.repo_root      = self.webui_root.parent if root is None else Path(root).resolve()
@@ -70,7 +70,7 @@ class ProjectPaths:
         """Returns a cache key of (name, mtime_ns) pairs for the given paths.
 
         Args:
-            paths: Iterable of paths to stamp; unreadable entries are skipped.
+            paths : Iterable of paths to stamp; unreadable entries are skipped.
 
         Returns:
             Tuple of (file name, modification time in nanoseconds) pairs.
@@ -108,14 +108,14 @@ class ProjectPaths:
         """Returns the absolute path, repo-relative path and entry config class of a script.
 
         Args:
-            key: Registered script key, such as "pre_process".
+            key : Registered script key, such as "pre_process".
 
         Returns:
             Mapping with "path", "rel", "config_module" and "config_class"; the
             two config entries are None for scripts without an entry override.
 
         Raises:
-            KeyError: If the key is not registered in SCRIPT_DIRS.
+            KeyError : If the key is not registered in SCRIPT_DIRS.
         """
         override = self.ENTRY_OVERRIDES.get(key, {})
         subdir   = self.SCRIPT_DIRS[key]
@@ -168,8 +168,8 @@ class ProjectPaths:
         """Returns the interpreter path a script should default to.
 
         Args:
-            interpreters: Discovered interpreter entries as returned by discover_interpreters.
-            script_key: Script key whose per-script priority list is consulted first.
+            interpreters : Discovered interpreter entries as returned by discover_interpreters.
+            script_key   : Script key whose per-script priority list is consulted first.
 
         Returns:
             Path of the highest-priority matching interpreter, or the

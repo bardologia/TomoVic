@@ -19,7 +19,7 @@ class RunConfigReader:
     """Finds and reads the resolved config files written into run directories.
 
     Attributes:
-        logger: Web logger used to record what each listing and read found.
+        logger : Web logger used to record what each listing and read found.
     """
 
     CANDIDATES = ("docs/resolved_entry_config.json", "pipeline/resolved_config.json", "resolved_config.json")
@@ -53,7 +53,7 @@ class RunConfigReader:
         """Lists every run below a root that holds a resolved config file.
 
         Args:
-            raw_base: Absolute path of the run root to search.
+            raw_base : Absolute path of the run root to search.
 
         Returns:
             Dict with ``ok``, the resolved ``base`` and a ``runs`` list of entries
@@ -84,7 +84,7 @@ class RunConfigReader:
         other scalar goes through ``str``.
 
         Args:
-            value: JSON-decoded value from a resolved config file.
+            value : JSON-decoded value from a resolved config file.
 
         Returns:
             The value as the string the launch form compares against leaf defaults.
@@ -99,7 +99,7 @@ class RunConfigReader:
         """Reads the resolved config of one run as dotted paths with rendered values.
 
         Args:
-            raw_path: Absolute path of the run directory.
+            raw_path : Absolute path of the run directory.
 
         Returns:
             Dict with ``ok``, the ``run`` name, the ``source`` file relative to the

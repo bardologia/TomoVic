@@ -53,10 +53,10 @@ def wait_for_text(manager, job_id: str, needle: str, timeout: float = 20.0) -> b
     """Waits until `needle` appears in the job stream.
 
     Args:
-        manager: Process manager holding the stream.
-        job_id: Identifier of the job to watch.
-        needle: Substring to wait for.
-        timeout: Maximum wait in seconds.
+        manager : Process manager holding the stream.
+        job_id  : Identifier of the job to watch.
+        needle  : Substring to wait for.
+        timeout : Maximum wait in seconds.
 
     Returns:
         True if the needle appeared before the timeout.

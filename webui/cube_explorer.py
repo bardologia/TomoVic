@@ -66,18 +66,18 @@ class SliceFigureArchiver(PlotBase):
         """Saves one elevation cut through the cube as a figure.
 
         Args:
-            data: Cut of shape (elevation bins, samples along the free axis).
-            heights: Elevation axis in metres, ascending, one entry per row of data.
-            vmin: Lower colour limit.
-            vmax: Upper colour limit.
-            source: Cube key, one of the keys of LABELS.
-            axis: "range" for a fixed range column, "azimuth" for a fixed azimuth row.
-            az: Azimuth pixel index of the cut.
-            rg: Range pixel index of the cut.
-            space: "normalized" when columns were peak-normalised, else "physical".
-            path: Destination PNG path.
-            cmap: Matplotlib colormap name.
-            label: Optional run label prefixed to the title.
+            data    : Cut of shape (elevation bins, samples along the free axis).
+            heights : Elevation axis in metres, ascending, one entry per row of data.
+            vmin    : Lower colour limit.
+            vmax    : Upper colour limit.
+            source  : Cube key, one of the keys of LABELS.
+            axis    : "range" for a fixed range column, "azimuth" for a fixed azimuth row.
+            az      : Azimuth pixel index of the cut.
+            rg      : Range pixel index of the cut.
+            space   : "normalized" when columns were peak-normalised, else "physical".
+            path    : Destination PNG path.
+            cmap    : Matplotlib colormap name.
+            label   : Optional run label prefixed to the title.
 
         Returns:
             The path the figure was written to.
@@ -162,12 +162,12 @@ class ParametrizedTomogram:
     never materialised whole.
 
     Attributes:
-        params: Parameter cube of shape (3 * n_gaussians, azimuth, range),
-            interleaved per slot as amplitude, mean in metres, width in metres.
-        x_axis: Elevation axis in metres of shape (elevation bins,).
-        n_gaussians: Number of Gaussian slots per pixel.
-        shape: Shape of the reconstructed cube, (elevation, azimuth, range).
-        dtype: Element type of the evaluated views.
+        params      : Parameter cube of shape (3 * n_gaussians, azimuth, range),
+                      interleaved per slot as amplitude, mean in metres, width in metres.
+        x_axis      : Elevation axis in metres of shape (elevation bins,).
+        n_gaussians : Number of Gaussian slots per pixel.
+        shape       : Shape of the reconstructed cube, (elevation, azimuth, range).
+        dtype       : Element type of the evaluated views.
     """
 
     CLIM_GRID = 128
@@ -193,18 +193,18 @@ class ParametrizedTomogram:
         """Evaluates one view of the parametrized tomogram.
 
         Args:
-            index: Either an integer elevation bin, yielding the (azimuth,
-                range) plane at that bin's elevation, or a ``[:, az, rg]``
-                triple whose spatial parts may be integers, slices or index
-                arrays, yielding the elevation profiles of the addressed pixels.
+            index : Either an integer elevation bin, yielding the (azimuth,
+                    range) plane at that bin's elevation, or a ``[:, az, rg]``
+                    triple whose spatial parts may be integers, slices or index
+                    arrays, yielding the elevation profiles of the addressed pixels.
 
         Returns:
             Float32 array with the elevation axis first, shaped by the spatial
             parts of the index.
 
         Raises:
-            IndexError: If an integer elevation bin is out of range.
-            ValueError: If the index follows neither supported pattern.
+            IndexError : If an integer elevation bin is out of range.
+            ValueError : If the index follows neither supported pattern.
         """
         if isinstance(index, (int, np.integer)):
             if not -self.shape[0] <= index < self.shape[0]:
@@ -417,7 +417,7 @@ class StampReader:
         """Returns the parsed ``data/dataset.json`` layout of the run.
 
         Raises:
-            FileNotFoundError: If the run holds no ``data/dataset.json``.
+            FileNotFoundError : If the run holds no ``data/dataset.json``.
         """
         if self.cached_layout is not None:
             return self.cached_layout
@@ -441,7 +441,7 @@ class StampReader:
         """Resolves one artifact of the run to an existing file.
 
         Args:
-            key: Artifact key inside the layout's ``artifacts`` block.
+            key : Artifact key inside the layout's ``artifacts`` block.
 
         Returns:
             The artifact path, or None when the layout lists no such artifact or
@@ -481,7 +481,7 @@ class StampReader:
             view : When True the file is memory-mapped instead of read into RAM.
 
         Raises:
-            FileNotFoundError: If the run stores no full tomogram.
+            FileNotFoundError : If the run stores no full tomogram.
         """
         path = self.artifact_path("tomogram_full")
         if path is None:
@@ -501,7 +501,7 @@ class StampReader:
         """Reads the primary SLC image of shape (azimuth, range).
 
         Raises:
-            FileNotFoundError: If the run stores no primary SLC.
+            FileNotFoundError : If the run stores no primary SLC.
         """
         path = self.artifact_path("primary")
         if path is None:
@@ -513,7 +513,7 @@ class StampReader:
         """Returns the tomogram's elevation axis extent in metres.
 
         Raises:
-            FileNotFoundError: If the run holds no ``meta/config_state.json``.
+            FileNotFoundError : If the run holds no ``meta/config_state.json``.
         """
         path = self.run_dir / "meta" / "config_state.json"
         if not path.is_file():
@@ -548,10 +548,10 @@ class StampReader:
         """Returns the ``param_extraction_meta.json`` of one parameter run.
 
         Args:
-            tag: Name of the parameter run under ``params``.
+            tag : Name of the parameter run under ``params``.
 
         Raises:
-            FileNotFoundError: If that parameter run stores no metadata file.
+            FileNotFoundError : If that parameter run stores no metadata file.
         """
         path = self.run_dir / "params" / tag / "param_extraction_meta.json"
         if not path.is_file():
@@ -563,14 +563,14 @@ class StampReader:
         """Loads the Gaussian parameter cube of one parameter run.
 
         Args:
-            tag: Name of the parameter run under ``params``.
+            tag : Name of the parameter run under ``params``.
 
         Returns:
             Float32 parameter cube of shape (3 * k_max, azimuth, range),
             interleaved per slot as amplitude, mean in metres, width in metres.
 
         Raises:
-            FileNotFoundError: If that parameter run stores no ``parameters.npy``.
+            FileNotFoundError : If that parameter run stores no ``parameters.npy``.
         """
         path = self.run_dir / "params" / tag / "parameters.npy"
         if not path.is_file():
@@ -620,17 +620,17 @@ class CubeExplorer:
     switching back to one is immediate.
 
     Attributes:
-        logger: Web logger for load and save reporting.
-        archiver: Renderer used when slices are saved to disk.
-        roots: Catalogued run roots that bound which cube ids may be opened.
-        scanner: Scanner listing preprocessing runs under a root.
-        lock: Guards the loaded cube and the load status.
-        loaded: Currently loaded cube state, or None.
-        load_thread: Background thread of the running load, or None.
-        status_at: Clock reading of the last change to the load status.
-        cube_cache: Recently loaded cube states keyed by run directory and parameter run tag.
-        globe_blobs: Cache of packed globe point blobs keyed by cube id, parameter run tag and request.
-        status: Load state machine payload polled by the front end.
+        logger      : Web logger for load and save reporting.
+        archiver    : Renderer used when slices are saved to disk.
+        roots       : Catalogued run roots that bound which cube ids may be opened.
+        scanner     : Scanner listing preprocessing runs under a root.
+        lock        : Guards the loaded cube and the load status.
+        loaded      : Currently loaded cube state, or None.
+        load_thread : Background thread of the running load, or None.
+        status_at   : Clock reading of the last change to the load status.
+        cube_cache  : Recently loaded cube states keyed by run directory and parameter run tag.
+        globe_blobs : Cache of packed globe point blobs keyed by cube id, parameter run tag and request.
+        status      : Load state machine payload polled by the front end.
     """
 
     SOURCES              = ("full", "param")
@@ -698,7 +698,7 @@ class CubeExplorer:
         """Lists the preprocessing runs available under a runs root.
 
         Args:
-            base: Runs root to scan.
+            base : Runs root to scan.
 
         Returns:
             Dict with ``ok``, the resolved ``root`` and the ``cubes`` catalogue.
@@ -713,7 +713,7 @@ class CubeExplorer:
         """Lists the parameter runs stored under one preprocessing run.
 
         Args:
-            cube_id: Preprocessing run directory path.
+            cube_id : Preprocessing run directory path.
 
         Returns:
             Dict with ``ok`` and the sorted parameter-run ``tags``, or ``ok``
@@ -733,9 +733,9 @@ class CubeExplorer:
         later switches.
 
         Args:
-            cube_id: Preprocessing run directory path.
-            param_tag: Optional parameter run whose parametrized tomogram is
-                loaded alongside the raw cube.
+            cube_id   : Preprocessing run directory path.
+            param_tag : Optional parameter run whose parametrized tomogram is
+                        loaded alongside the raw cube.
 
         Returns:
             Dict with ``ok`` True once the load was started or the cube is already
@@ -815,7 +815,7 @@ class CubeExplorer:
         """Renders the primary SLC amplitude map in dB as a greyscale PNG.
 
         Args:
-            cube_id: Id of the loaded cube.
+            cube_id : Id of the loaded cube.
 
         Returns:
             PNG bytes of the (azimuth, range) map, or None when that cube is not
@@ -833,9 +833,9 @@ class CubeExplorer:
         """Returns the elevation profile of every source at one pixel.
 
         Args:
-            cube_id: Id of the loaded cube.
-            az: Azimuth pixel index, clipped into range.
-            rg: Range pixel index, clipped into range.
+            cube_id : Id of the loaded cube.
+            az      : Azimuth pixel index, clipped into range.
+            rg      : Range pixel index, clipped into range.
 
         Returns:
             Dict with ``ok``, the clipped ``az`` and ``rg`` and a ``sources`` map
@@ -863,9 +863,9 @@ class CubeExplorer:
         """Returns the Gaussian slots of the loaded parameter run at one pixel.
 
         Args:
-            cube_id: Id of the loaded cube.
-            az: Azimuth pixel index, clipped into range.
-            rg: Range pixel index, clipped into range.
+            cube_id : Id of the loaded cube.
+            az      : Azimuth pixel index, clipped into range.
+            rg      : Range pixel index, clipped into range.
 
         Returns:
             Dict with ``ok``, the clipped ``az`` and ``rg``, the parameter run
@@ -891,15 +891,15 @@ class CubeExplorer:
         """Renders one elevation slice of a source as a PNG.
 
         Args:
-            cube_id: Id of the loaded cube.
-            source: Cube key to render.
-            axis: "range" for a fixed range column, "azimuth" for a fixed azimuth row.
-            az: Azimuth pixel index, clipped into range.
-            rg: Range pixel index, clipped into range.
-            space: "normalized" to peak-normalise columns, else "physical".
-            cmap: Colormap name; diverging sources always use coolwarm.
-            dem: When True and the run carries a DEM, every column is shifted
-                vertically by its median-referenced terrain height.
+            cube_id : Id of the loaded cube.
+            source  : Cube key to render.
+            axis    : "range" for a fixed range column, "azimuth" for a fixed azimuth row.
+            az      : Azimuth pixel index, clipped into range.
+            rg      : Range pixel index, clipped into range.
+            space   : "normalized" to peak-normalise columns, else "physical".
+            cmap    : Colormap name; diverging sources always use coolwarm.
+            dem     : When True and the run carries a DEM, every column is shifted
+                      vertically by its median-referenced terrain height.
 
         Returns:
             PNG bytes, or None when the cube is not loaded or the axis is unknown.
@@ -921,12 +921,12 @@ class CubeExplorer:
         """Renders one horizontal elevation plane of a source as a PNG.
 
         Args:
-            cube_id: Id of the loaded cube.
-            source: Cube key to render.
-            frac: Position along the ascending elevation axis, 0 at the bottom bin
-                and 1 at the top.
-            space: "normalized" to scale the plane by its peak, else "physical".
-            cmap: Colormap name; diverging sources always use coolwarm.
+            cube_id : Id of the loaded cube.
+            source  : Cube key to render.
+            frac    : Position along the ascending elevation axis, 0 at the bottom bin
+                      and 1 at the top.
+            space   : "normalized" to scale the plane by its peak, else "physical".
+            cmap    : Colormap name; diverging sources always use coolwarm.
 
         Returns:
             PNG bytes of the (azimuth, range) plane, or None when the cube is not
@@ -964,7 +964,7 @@ class CubeExplorer:
         """Renders a horizontal 256-step colour ramp for one of the allowed colormaps.
 
         Args:
-            cmap: Colormap name.
+            cmap : Colormap name.
 
         Returns:
             PNG bytes of the ramp, or None when the colormap is not allowed.
@@ -982,11 +982,11 @@ class CubeExplorer:
         """Packs a scatterer point cloud in radar coordinates as a binary blob.
 
         Args:
-            cube_id: Id of the loaded cube.
-            source: Curve source to draw voxels from, restricted to
-                CLOUD_CURVE_SOURCES.
-            amp_min: Minimum amplitude a point must carry to be emitted.
-            max_points: Cap on emitted points; 0 or less emits all of them.
+            cube_id    : Id of the loaded cube.
+            source     : Curve source to draw voxels from, restricted to
+                         CLOUD_CURVE_SOURCES.
+            amp_min    : Minimum amplitude a point must carry to be emitted.
+            max_points : Cap on emitted points; 0 or less emits all of them.
 
         Returns:
             A four-float32 header (emitted count, total count, 0, 0) followed by
@@ -1013,10 +1013,10 @@ class CubeExplorer:
         """Extracts one point per bright voxel of a curve cube.
 
         Args:
-            entry: Loaded cube entry whose cube has shape (elevation, azimuth, range).
-            amp_min: Minimum voxel intensity for a point to be kept.
-            max_points: Cap on emitted points, applied by even subsampling across
-                the elevation-major ordering.
+            entry      : Loaded cube entry whose cube has shape (elevation, azimuth, range).
+            amp_min    : Minimum voxel intensity for a point to be kept.
+            max_points : Cap on emitted points, applied by even subsampling across
+                         the elevation-major ordering.
 
         Returns:
             Tuple of a float32 array of shape (points, 4) holding azimuth index,
@@ -1107,7 +1107,7 @@ class CubeExplorer:
         """Packs the DEM as a median-referenced height grid.
 
         Args:
-            cube_id: Id of the loaded cube.
+            cube_id : Id of the loaded cube.
 
         Returns:
             A four-float32 header (azimuth rows, range columns, median height in
@@ -1290,7 +1290,7 @@ class CubeExplorer:
         the ``globe_defaults`` block of the cube metadata.
 
         Args:
-            cube_id: Id of the freshly loaded cube.
+            cube_id : Id of the freshly loaded cube.
         """
         with self.lock:
             if self.loaded is None or self.loaded["id"] != cube_id:
@@ -1311,9 +1311,9 @@ class CubeExplorer:
         file per rendering, stamped with the move and the wall-clock time.
 
         Args:
-            cube_id: Id of the loaded cube whose run receives the clip.
-            move: Key of the camera move that was rendered, used in the file name.
-            clip: Encoded MP4 bytes.
+            cube_id : Id of the loaded cube whose run receives the clip.
+            move    : Key of the camera move that was rendered, used in the file name.
+            clip    : Encoded MP4 bytes.
 
         Returns:
             Dict with ``ok``, the absolute output ``dir``, its path ``rel`` to
@@ -1608,13 +1608,13 @@ class CubeExplorer:
         """Saves the range and azimuth slice of every loaded source at one pixel.
 
         Args:
-            cube_id: Id of the loaded cube.
-            az: Azimuth pixel index, clipped into range.
-            rg: Range pixel index, clipped into range.
-            space: "physical" or "normalized".
-            cmap: Colormap name; diverging sources always use coolwarm.
-            dem: When True and the run carries a DEM, every column is shifted
-                vertically by its median-referenced terrain height.
+            cube_id : Id of the loaded cube.
+            az      : Azimuth pixel index, clipped into range.
+            rg      : Range pixel index, clipped into range.
+            space   : "physical" or "normalized".
+            cmap    : Colormap name; diverging sources always use coolwarm.
+            dem     : When True and the run carries a DEM, every column is shifted
+                      vertically by its median-referenced terrain height.
 
         Returns:
             Dict with ``ok``, the absolute output ``dir``, its path ``rel`` to the
@@ -1659,11 +1659,11 @@ class CubeExplorer:
         """Extracts one elevation slice from a loaded cube entry.
 
         Args:
-            entry: Loaded cube entry.
-            axis: "range" for a fixed range column, "azimuth" for a fixed azimuth row.
-            az: Azimuth pixel index used by the azimuth cut.
-            rg: Range pixel index used by the range cut.
-            space: "normalized" to peak-normalise columns, else "physical".
+            entry : Loaded cube entry.
+            axis  : "range" for a fixed range column, "azimuth" for a fixed azimuth row.
+            az    : Azimuth pixel index used by the azimuth cut.
+            rg    : Range pixel index used by the range cut.
+            space : "normalized" to peak-normalise columns, else "physical".
 
         Returns:
             Tuple of the slice of shape (elevation bins, samples) ordered by
@@ -1684,9 +1684,9 @@ class CubeExplorer:
         """Peak-normalises each column of a cut when normalised space is requested.
 
         Args:
-            entry: Loaded cube entry, whose ``diverging`` flag selects symmetric limits.
-            data: Cut of shape (elevation bins, samples).
-            space: "normalized" to normalise, anything else to pass through.
+            entry : Loaded cube entry, whose ``diverging`` flag selects symmetric limits.
+            data  : Cut of shape (elevation bins, samples).
+            space : "normalized" to normalise, anything else to pass through.
 
         Returns:
             Tuple of the cut and its colour limits: the entry's own limits in
@@ -1709,10 +1709,10 @@ class CubeExplorer:
         as the point-cloud drape grid.
 
         Args:
-            cube_id: Id of the loaded cube.
-            axis: "range" for a fixed range column, "azimuth" for a fixed azimuth row.
-            az: Azimuth pixel index of the azimuth cut, already clipped.
-            rg: Range pixel index of the range cut, already clipped.
+            cube_id : Id of the loaded cube.
+            axis    : "range" for a fixed range column, "azimuth" for a fixed azimuth row.
+            az      : Azimuth pixel index of the azimuth cut, already clipped.
+            rg      : Range pixel index of the range cut, already clipped.
 
         Returns:
             Float64 median-referenced heights in metres, one per sample column of
@@ -1751,7 +1751,7 @@ class CubeExplorer:
         into it instead of rebuilding it per request.
 
         Args:
-            cube_id: Id of the loaded cube.
+            cube_id : Id of the loaded cube.
 
         Returns:
             Float64 median-referenced heights in metres of shape (azimuth,
@@ -1782,10 +1782,10 @@ class CubeExplorer:
         The line is sampled at one point per pixel of its longer axis.
 
         Args:
-            az0: Azimuth pixel index of the start point.
-            rg0: Range pixel index of the start point.
-            az1: Azimuth pixel index of the end point.
-            rg1: Range pixel index of the end point.
+            az0 : Azimuth pixel index of the start point.
+            rg0 : Range pixel index of the start point.
+            az1 : Azimuth pixel index of the end point.
+            rg1 : Range pixel index of the end point.
 
         Returns:
             Tuple of the integer azimuth and range index arrays, both of the same
@@ -1800,15 +1800,15 @@ class CubeExplorer:
         """Encodes one vertical cut as PNG bytes, optionally terrain-corrected.
 
         Args:
-            entry: Loaded cube entry, selecting the effective colormap.
-            data: Cut of shape (elevation bins, samples), ascending elevation.
-            heights: Elevation axis in metres, ascending, one entry per row.
-            vmin: Lower colour limit.
-            vmax: Upper colour limit.
-            cmap: Requested colormap name.
-            track: Median-referenced DEM terrain heights in metres, one per
-                sample column, shifting each column onto the terrain, or None
-                for the plain cut.
+            entry   : Loaded cube entry, selecting the effective colormap.
+            data    : Cut of shape (elevation bins, samples), ascending elevation.
+            heights : Elevation axis in metres, ascending, one entry per row.
+            vmin    : Lower colour limit.
+            vmax    : Upper colour limit.
+            cmap    : Requested colormap name.
+            track   : Median-referenced DEM terrain heights in metres, one per
+                      sample column, shifting each column onto the terrain, or None
+                      for the plain cut.
 
         Returns:
             PNG bytes of the cut, top row at the highest elevation. Cells the
@@ -1830,8 +1830,8 @@ class CubeExplorer:
         other source fills with the lower colour limit.
 
         Args:
-            entry: Loaded cube entry, whose ``diverging`` flag selects the value.
-            vmin: Lower colour limit of the cut.
+            entry : Loaded cube entry, whose ``diverging`` flag selects the value.
+            vmin  : Lower colour limit of the cut.
 
         Returns:
             The fill value in the cut's value space.
@@ -1848,12 +1848,12 @@ class CubeExplorer:
         whose terrain height is NaN are filled entirely.
 
         Args:
-            data: Cut of shape (elevation bins, samples), ascending elevation.
-            heights: Elevation axis in metres, ascending, one entry per row.
-            track: Median-referenced DEM terrain heights in metres, one per
-                sample column.
-            fill: Value written into cells the shifted columns leave uncovered,
-                typically the cut's background value.
+            data    : Cut of shape (elevation bins, samples), ascending elevation.
+            heights : Elevation axis in metres, ascending, one entry per row.
+            track   : Median-referenced DEM terrain heights in metres, one per
+                      sample column.
+            fill    : Value written into cells the shifted columns leave uncovered,
+                      typically the cut's background value.
 
         Returns:
             Tuple of the float32 shifted cut of shape (extended bins, samples)
@@ -1922,9 +1922,9 @@ class CubeExplorer:
         """Loads a cube in the background and publishes the ready or error status.
 
         Args:
-            cube_id: Id being loaded.
-            reader: Reader opened for that id.
-            param_tag: Parameter run loaded alongside the raw cube, or None.
+            cube_id   : Id being loaded.
+            reader    : Reader opened for that id.
+            param_tag : Parameter run loaded alongside the raw cube, or None.
         """
         try:
             entries, meta, primary, dem, geo, passes, pauli, timer = self._load_all(reader, param_tag)
@@ -1958,9 +1958,9 @@ class CubeExplorer:
         whole-file reads book against the plan made here.
 
         Args:
-            reader: Preprocessing run reader to pull from.
-            param_tag: Parameter run whose parametrized tomogram is loaded as
-                the ``param`` source, or None for the raw cube alone.
+            reader    : Preprocessing run reader to pull from.
+            param_tag : Parameter run whose parametrized tomogram is loaded as
+                        the ``param`` source, or None for the raw cube alone.
 
         Returns:
             Tuple of the per-source entries, the front-end metadata payload, the
@@ -1972,8 +1972,8 @@ class CubeExplorer:
             lists no polarimetric primary.
 
         Raises:
-            ValueError: If the tomogram is not three-dimensional or its footprint
-                disagrees with the recorded global crop.
+            ValueError : If the tomogram is not three-dimensional or its footprint
+                         disagrees with the recorded global crop.
         """
         timer = LoadTimer()
 
@@ -2038,8 +2038,8 @@ class CubeExplorer:
         cache entries are the ones the first request looks up.
 
         Args:
-            meta: Cube metadata built so far, carrying the globe block, the source
-                list and the per-source intensity ranges.
+            meta : Cube metadata built so far, carrying the globe block, the source
+                   list and the per-source intensity ranges.
 
         Returns:
             Dict with the default ``max_points`` budget and the ``amp_min`` floor
@@ -2056,11 +2056,11 @@ class CubeExplorer:
         """Builds the lazily reconstructed parametrized-tomogram entry of one run.
 
         Args:
-            reader: Preprocessing run reader.
-            tag: Parameter run tag under the run's ``params`` directory.
-            n_az: Azimuth extent of the raw tomogram, in pixels.
-            n_rg: Range extent of the raw tomogram, in pixels.
-            x_axis: Elevation axis of the raw tomogram in metres.
+            reader : Preprocessing run reader.
+            tag    : Parameter run tag under the run's ``params`` directory.
+            n_az   : Azimuth extent of the raw tomogram, in pixels.
+            n_rg   : Range extent of the raw tomogram, in pixels.
+            x_axis : Elevation axis of the raw tomogram in metres.
 
         Returns:
             Entry with the lazy ``cube``, its ``x_axis``, deterministic colour
@@ -2069,9 +2069,9 @@ class CubeExplorer:
             ``k_max``.
 
         Raises:
-            ValueError: If the parameter cube is misshaped, its footprint
-                disagrees with the tomogram or its slot count disagrees with the
-                recorded ``k_max``.
+            ValueError : If the parameter cube is misshaped, its footprint
+                         disagrees with the tomogram or its slot count disagrees with the
+                         recorded ``k_max``.
         """
         block = reader.param_block(tag)
         meta  = reader.param_meta(tag)
@@ -2105,7 +2105,7 @@ class CubeExplorer:
         """Serialises the loaded parameter run for the front end.
 
         Args:
-            entry: Loaded ``param`` entry, or None when no parameter run is loaded.
+            entry : Loaded ``param`` entry, or None when no parameter run is loaded.
 
         Returns:
             Dict with the ``tag``, ``n_gaussians``, ``k_max`` and the finite
@@ -2454,16 +2454,16 @@ class CubeExplorer:
         """Loads the preprocessing DEM matching the tomogram footprint.
 
         Args:
-            reader: Preprocessing run reader.
-            n_az: Azimuth extent of the cube, in pixels.
-            n_rg: Range extent of the cube, in pixels.
+            reader : Preprocessing run reader.
+            n_az   : Azimuth extent of the cube, in pixels.
+            n_rg   : Range extent of the cube, in pixels.
 
         Returns:
             Float32 terrain heights in metres of shape (n_az, n_rg), or None when
             the run publishes no full DEM.
 
         Raises:
-            ValueError: If the stored DEM does not match the tomogram footprint.
+            ValueError : If the stored DEM does not match the tomogram footprint.
         """
         raw = reader.dem()
         if raw is None:
@@ -2478,10 +2478,10 @@ class CubeExplorer:
         """Builds the geocoding context used by the globe view.
 
         Args:
-            reader: Preprocessing run reader.
-            dem: DEM in metres, or None to skip geocoding entirely.
-            n_az: Azimuth extent of the cube, in pixels.
-            n_rg: Range extent of the cube, in pixels.
+            reader : Preprocessing run reader.
+            dem    : DEM in metres, or None to skip geocoding entirely.
+            n_az   : Azimuth extent of the cube, in pixels.
+            n_rg   : Range extent of the cube, in pixels.
 
         Returns:
             Dict with the scene geocoder, the cube's azimuth and range origins in
@@ -2562,10 +2562,10 @@ class CubeExplorer:
         """Geocodes the flight line of every pass of the run.
 
         Args:
-            params: Track parameters of the whole stack.
-            labels: Pass labels recorded by the run, primary first.
-            az_start: Azimuth origin of the cube in full-scene pixels.
-            n_az: Azimuth extent of the cube, in pixels.
+            params   : Track parameters of the whole stack.
+            labels   : Pass labels recorded by the run, primary first.
+            az_start : Azimuth origin of the cube in full-scene pixels.
+            n_az     : Azimuth extent of the cube, in pixels.
 
         Returns:
             Dict with the ``labels``, the ``reference`` track, one ECEF polyline
@@ -2573,7 +2573,7 @@ class CubeExplorer:
             flight altitudes in metres.
 
         Raises:
-            ValueError: If a recorded pass is absent from the track parameters.
+            ValueError : If a recorded pass is absent from the track parameters.
         """
         labels    = list(labels)
         reference = params.reference
@@ -2602,15 +2602,15 @@ class CubeExplorer:
         """Builds the radar beam triangle drawn on the globe.
 
         Args:
-            geocoder: Geocoder of the reference track.
-            reference: Reference track parameters, carrying its ``h0`` in metres.
-            dem: DEM in metres.
-            base_height: Median terrain height in metres, used where the DEM is
-                not finite at the sampled edges.
-            az_start: Azimuth origin of the cube in full-scene pixels.
-            rg_start: Range origin of the cube in full-scene pixels.
-            n_az: Azimuth extent of the cube, in pixels.
-            n_rg: Range extent of the cube, in pixels.
+            geocoder    : Geocoder of the reference track.
+            reference   : Reference track parameters, carrying its ``h0`` in metres.
+            dem         : DEM in metres.
+            base_height : Median terrain height in metres, used where the DEM is
+                          not finite at the sampled edges.
+            az_start    : Azimuth origin of the cube in full-scene pixels.
+            rg_start    : Range origin of the cube in full-scene pixels.
+            n_az        : Azimuth extent of the cube, in pixels.
+            n_rg        : Range extent of the cube, in pixels.
 
         Returns:
             Dict with the ECEF ``apex`` on the flight line, the ``near`` and
@@ -2644,7 +2644,7 @@ class CubeExplorer:
         """Serialises the geocoding context for the globe front end.
 
         Args:
-            geo: Geocoding context, or None when the scene cannot be geolocated.
+            geo : Geocoding context, or None when the scene cannot be geolocated.
 
         Returns:
             Dict with the ECEF anchor, lon/lat bounding box, base height in
@@ -2808,18 +2808,18 @@ class CubeExplorer:
         """Loads the primary SLC and returns its amplitude in dB.
 
         Args:
-            reader: Preprocessing run reader.
-            n_az: Azimuth extent of the cube, in pixels.
-            n_rg: Range extent of the cube, in pixels.
+            reader : Preprocessing run reader.
+            n_az   : Azimuth extent of the cube, in pixels.
+            n_rg   : Range extent of the cube, in pixels.
 
         Returns:
             Float32 array of shape (n_az, n_rg) holding 20 log10 of the amplitude,
             floored at AMPLITUDE_FLOOR before the logarithm.
 
         Raises:
-            FileNotFoundError: If the run stores no primary SLC.
-            ValueError: If the primary is not a 2D image or does not match the
-                tomogram footprint.
+            FileNotFoundError : If the run stores no primary SLC.
+            ValueError        : If the primary is not a 2D image or does not match the
+                                tomogram footprint.
         """
         raw = reader.primary()
         if raw.ndim != 2:

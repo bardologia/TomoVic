@@ -167,9 +167,9 @@ class LaunchLayout:
         against the qualified path.
 
         Args:
-            item: Declared field: a name, a gate wrapper, or a dict with ``path``.
-            prefix: Dotted config prefix the panel sits at, empty at the root.
-            widgets: Widget registry, extended in place with path to widget spec.
+            item    : Declared field: a name, a gate wrapper, or a dict with ``path``.
+            prefix  : Dotted config prefix the panel sits at, empty at the root.
+            widgets : Widget registry, extended in place with path to widget spec.
 
         Returns:
             The expanded entry dict carrying qualified paths.
@@ -199,9 +199,9 @@ class LaunchLayout:
         """Expands every field of every group under a common path prefix.
 
         Args:
-            groups: Declared groups, each with an optional title and a field list.
-            prefix: Dotted config prefix the groups sit at.
-            widgets: Widget registry, extended in place.
+            groups  : Declared groups, each with an optional title and a field list.
+            prefix  : Dotted config prefix the groups sit at.
+            widgets : Widget registry, extended in place.
 
         Returns:
             Groups with expanded field entries, preserving declaration order.
@@ -216,9 +216,9 @@ class LaunchLayout:
         """Expands a panel's groups, resolving a named template when it uses one.
 
         Args:
-            panel: Declared panel spec.
-            prefix: Dotted config prefix the panel sits at.
-            widgets: Widget registry, extended in place.
+            panel   : Declared panel spec.
+            prefix  : Dotted config prefix the panel sits at.
+            widgets : Widget registry, extended in place.
 
         Returns:
             The panel's expanded groups.
@@ -235,9 +235,9 @@ class LaunchLayout:
         override prefix, and plain field panels expand at their own prefix.
 
         Args:
-            panel: Declared panel spec with a ``kind`` of ``special``, ``hidden``,
-                ``pair`` or a plain fields panel.
-            widgets: Widget registry, extended in place.
+            panel   : Declared panel spec with a ``kind`` of ``special``, ``hidden``,
+                      ``pair`` or a plain fields panel.
+            widgets : Widget registry, extended in place.
 
         Returns:
             The expanded panel dict handed to the frontend.
@@ -272,7 +272,7 @@ class LaunchLayout:
         """Expands a declared layout into essentials, sections and a widget map.
 
         Args:
-            key: Script key whose layout is expanded.
+            key : Script key whose layout is expanded.
 
         Returns:
             Layout dict with ``essentials``, ``sections`` and ``widgets``, plus
@@ -302,8 +302,8 @@ class LaunchLayout:
         """Collects the config paths an expanded entry exposes, gates included.
 
         Args:
-            entry: Expanded field entry, possibly a gate wrapper.
-            out: List of claimed paths, extended in place.
+            entry : Expanded field entry, possibly a gate wrapper.
+            out   : List of claimed paths, extended in place.
         """
         if "gate" in entry:
             out.append(entry["gate"])
@@ -320,8 +320,8 @@ class LaunchLayout:
         """Collects the ``gateOn`` conditions of an entry and its nested fields.
 
         Args:
-            entry: Expanded field entry.
-            out: List of gate conditions, extended in place.
+            entry : Expanded field entry.
+            out   : List of gate conditions, extended in place.
         """
         if "gateOn" in entry:
             out.append(entry["gateOn"])
@@ -334,7 +334,7 @@ class LaunchLayout:
         Special and hidden panels carry no expanded entries and are skipped.
 
         Args:
-            layout: Expanded layout dict.
+            layout : Expanded layout dict.
 
         Returns:
             The ``gateOn`` condition dicts found anywhere in the layout.
@@ -366,7 +366,7 @@ class LaunchLayout:
         under the override prefix.
 
         Args:
-            layout: Expanded layout dict.
+            layout : Expanded layout dict.
 
         Returns:
             The claimed dotted paths in traversal order.
@@ -405,12 +405,12 @@ class LaunchLayout:
         exactly one of ``in`` or ``set``. Number widgets must carry bounds.
 
         Args:
-            key: Script key being validated, used in the error message.
-            layout: Expanded layout dict.
-            leaves: Resolved config leaves, each carrying a dotted ``path``.
+            key    : Script key being validated, used in the error message.
+            layout : Expanded layout dict.
+            leaves : Resolved config leaves, each carrying a dotted ``path``.
 
         Raises:
-            LayoutError: With every problem found, one per line.
+            LayoutError : With every problem found, one per line.
         """
         paths   = [leaf["path"] for leaf in leaves]
         known   = set(paths)
@@ -501,16 +501,16 @@ class LaunchLayout:
         """Builds and validates the launch form layout for a script.
 
         Args:
-            key: Script key to lay out.
-            leaves: Resolved config leaves, each carrying a dotted ``path``.
+            key    : Script key to lay out.
+            leaves : Resolved config leaves, each carrying a dotted ``path``.
 
         Returns:
             The expanded layout with a ``mode`` of ``single`` when it holds one
             section and no essentials, otherwise ``sections``.
 
         Raises:
-            LayoutError: If no layout is declared for the key, or the declared
-                layout does not match the resolved config.
+            LayoutError : If no layout is declared for the key, or the declared
+                          layout does not match the resolved config.
         """
         if key not in self.LAYOUTS:
             raise LayoutError(f"no launch layout declared for {key}")

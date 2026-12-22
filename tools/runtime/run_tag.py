@@ -9,8 +9,8 @@ class RunTag:
     """Formats and recognises the timestamp tag that names a run directory.
 
     Attributes:
-        TAG_FORMAT: strftime pattern of a run-directory tag (YYYYmmdd_HHMMSS).
-        TIMESTAMP_FORMAT: strftime pattern of a human-readable timestamp.
+        TAG_FORMAT       : strftime pattern of a run-directory tag (YYYYmmdd_HHMMSS).
+        TIMESTAMP_FORMAT : strftime pattern of a human-readable timestamp.
     """
 
     TAG_FORMAT       = "%Y%m%d_%H%M%S"

@@ -96,15 +96,15 @@ class WebUIServer:
     """Builds and runs the console: components, routes and background loops.
 
     Attributes:
-        host: Interface the HTTP server binds to, unused when it listens on a Unix socket.
-        port: TCP port the HTTP server binds to, unused when it listens on a Unix socket.
-        unix_socket: Path of the Unix socket the HTTP server listens on instead of a TCP port, None for TCP.
-        gate: Access gate admitting only browsers that hold the access key, None when the console has no key.
-        logger: Console logger shared by every component.
-        paths: Project path resolver rooted at the repository.
-        workspace: Dataset bridge workspace, the folder where TomoVis imports become runs the TomoVic tools read.
-        bridge: Dataset bridge sharing one current dataset between TomoVis and the TomoVic tools.
-        router: Request router holding the ordered route handlers.
+        host        : Interface the HTTP server binds to, unused when it listens on a Unix socket.
+        port        : TCP port the HTTP server binds to, unused when it listens on a Unix socket.
+        unix_socket : Path of the Unix socket the HTTP server listens on instead of a TCP port, None for TCP.
+        gate        : Access gate admitting only browsers that hold the access key, None when the console has no key.
+        logger      : Console logger shared by every component.
+        paths       : Project path resolver rooted at the repository.
+        workspace   : Dataset bridge workspace, the folder where TomoVis imports become runs the TomoVic tools read.
+        bridge      : Dataset bridge sharing one current dataset between TomoVis and the TomoVic tools.
+        router      : Request router holding the ordered route handlers.
     """
 
 
@@ -112,12 +112,12 @@ class WebUIServer:
         """Constructs every console component and assembles the request router.
 
         Args:
-            host: Interface to bind the HTTP server to.
-            port: TCP port to bind the HTTP server to.
-            root: Repository root override; discovered from this file when None.
-            access_key: Secret a browser must present before the console answers it, empty to answer every request.
-            unix_socket: Path of a Unix socket to listen on instead of host and port, None to listen on TCP.
-            workspace: Dataset bridge workspace folder; when None, this console's own folder under the project's workspace_dir (see ``_workspace_name``).
+            host        : Interface to bind the HTTP server to.
+            port        : TCP port to bind the HTTP server to.
+            root        : Repository root override; discovered from this file when None.
+            access_key  : Secret a browser must present before the console answers it, empty to answer every request.
+            unix_socket : Path of a Unix socket to listen on instead of host and port, None to listen on TCP.
+            workspace   : Dataset bridge workspace folder; when None, this console's own folder under the project's workspace_dir (see ``_workspace_name``).
         """
 
         self.host        = host

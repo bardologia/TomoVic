@@ -14,7 +14,7 @@ class ResultsRouter(SubRouter):
     """Routes the /api/results endpoints onto the results browser.
 
     Attributes:
-        results: Results browser answering the requests.
+        results : Results browser answering the requests.
     """
 
     def __init__(self, results: ResultsBrowser) -> None:
@@ -51,7 +51,7 @@ class DatasetRouter(SubRouter):
     """Routes the /api/fs endpoints onto the dataset and run browser.
 
     Attributes:
-        datasets: Dataset browser answering the requests.
+        datasets : Dataset browser answering the requests.
     """
 
     def __init__(self, datasets: DatasetBrowser) -> None:

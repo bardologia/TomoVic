@@ -21,8 +21,8 @@ class RunReportLocator:
     """Finds the report files inside one run's inference directory.
 
     Attributes:
-        config: Collection config naming the run, the inference directory and
-            the report filename.
+        config : Collection config naming the run, the inference directory and
+                 the report filename.
     """
 
     def __init__(self, config: ReportCollectionConfig) -> None:
@@ -37,8 +37,8 @@ class RunReportLocator:
             latest_only.
 
         Raises:
-            FileNotFoundError: If the inference directory is missing, or holds no
-                report of the configured name.
+            FileNotFoundError : If the inference directory is missing, or holds no
+                                report of the configured name.
         """
         inference_dir = self.config.inference_directory
         if not inference_dir.is_dir():
@@ -57,12 +57,12 @@ class ReportImageRewriter:
     """Rewrites a report's relative image links so it reads outside its own directory.
 
     Attributes:
-        report_dir: Directory the original report lives in.
-        embed_images: Inlines images as base64 data URIs when True, otherwise
-            rewrites links to absolute paths.
-        assets: Asset helper used to produce the data URIs.
-        IMAGE_PATTERN: Markdown image syntax matched for rewriting.
-        PASSTHROUGH: Link prefixes left untouched.
+        report_dir    : Directory the original report lives in.
+        embed_images  : Inlines images as base64 data URIs when True, otherwise
+                        rewrites links to absolute paths.
+        assets        : Asset helper used to produce the data URIs.
+        IMAGE_PATTERN : Markdown image syntax matched for rewriting.
+        PASSTHROUGH   : Link prefixes left untouched.
     """
 
     IMAGE_PATTERN = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
@@ -72,8 +72,8 @@ class ReportImageRewriter:
         """Initializes the rewriter against the directory holding the report.
 
         Args:
-            report_path: Report whose links are resolved relative to its parent.
-            embed_images: Inlines images as data URIs when True.
+            report_path  : Report whose links are resolved relative to its parent.
+            embed_images : Inlines images as data URIs when True.
         """
         self.report_dir   = Path(report_path).parent
         self.embed_images = embed_images
@@ -83,13 +83,13 @@ class ReportImageRewriter:
         """Returns the absolute path of a link target.
 
         Args:
-            target: Link text taken from the Markdown image.
+            target : Link text taken from the Markdown image.
 
         Returns:
             The resolved absolute path.
 
         Raises:
-            FileNotFoundError: If the referenced image does not exist.
+            FileNotFoundError : If the referenced image does not exist.
         """
         path = Path(target)
         if not path.is_absolute():
@@ -120,8 +120,8 @@ class ReportCollection:
     """Collects one run's reports into the collector directory.
 
     Attributes:
-        config: Collection config naming the run and the collector directory.
-        logger: Logger for per-report progress.
+        config : Collection config naming the run and the collector directory.
+        logger : Logger for per-report progress.
     """
 
     def __init__(self, config: ReportCollectionConfig, logger) -> None:
@@ -148,7 +148,7 @@ class ReportCollection:
         """Rewrites one report's image links and writes it into the collector directory.
 
         Args:
-            report_path: Source report inside the run's inference outputs.
+            report_path : Source report inside the run's inference outputs.
 
         Returns:
             Path of the collected copy.
@@ -185,9 +185,9 @@ class ReportCollectionBatch:
     """Collects reports from every selected run into one collector directory.
 
     Attributes:
-        entry_config: Entry config naming the runs directory, the run filter and
-            the collector directory.
-        logger: Logger for selection and summary messages.
+        entry_config : Entry config naming the runs directory, the run filter and
+                       the collector directory.
+        logger       : Logger for selection and summary messages.
     """
 
     def __init__(self, entry_config: ReportCollectionEntryConfig, logger) -> None:
@@ -204,10 +204,10 @@ class ReportCollectionBatch:
         """Raises when two selected runs would produce the same collected filename.
 
         Args:
-            run_dirs: Selected run directories.
+            run_dirs : Selected run directories.
 
         Raises:
-            ValueError: If two runs share a label.
+            ValueError : If two runs share a label.
         """
         names      = [ReportCollection.run_label(run_dir) for run_dir in run_dirs]
         duplicates = sorted({name for name in names if names.count(name) > 1})

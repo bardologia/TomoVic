@@ -35,8 +35,8 @@ class FakeProc:
     """Stand-in for open() serving canned /proc file contents.
 
     Attributes:
-        files: Mapping of absolute path to file content.
-        reads: Paths requested so far, in call order.
+        files : Mapping of absolute path to file content.
+        reads : Paths requested so far, in call order.
     """
 
     def __init__(self, files: dict) -> None:
@@ -48,7 +48,7 @@ class FakeProc:
         """Returns a text stream over the canned content of `path`.
 
         Raises:
-            OSError: If the path has no canned content.
+            OSError : If the path has no canned content.
         """
         self.reads.append(str(path))
         content = self.files.get(str(path))

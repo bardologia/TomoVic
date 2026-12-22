@@ -28,11 +28,11 @@ class JobNotifier:
     the console.
 
     Attributes:
-        paths: Project paths supplying the logs directory.
-        logger: Console logger for configuration changes and delivery failures.
-        lock: Guards the settings against concurrent readers and writers.
-        path: File the settings are persisted to.
-        settings: Current enabled flag, topic and server URL.
+        paths    : Project paths supplying the logs directory.
+        logger   : Console logger for configuration changes and delivery failures.
+        lock     : Guards the settings against concurrent readers and writers.
+        path     : File the settings are persisted to.
+        settings : Current enabled flag, topic and server URL.
     """
 
     SETTINGS_NAME  = "notifier.json"
@@ -44,8 +44,8 @@ class JobNotifier:
         """Resolves the settings file and loads the persisted notification settings.
 
         Args:
-            paths: Project paths supplying the logs directory.
-            logger: Console logger for configuration changes and send failures.
+            paths  : Project paths supplying the logs directory.
+            logger : Console logger for configuration changes and send failures.
         """
         self.paths    = paths
         self.logger   = logger
@@ -69,7 +69,7 @@ class JobNotifier:
         """Validates and persists new notification settings.
 
         Args:
-            payload: Request body with "enabled", "topic" and optionally "server".
+            payload : Request body with "enabled", "topic" and optionally "server".
 
         Returns:
             The new state under an "ok" flag, or an "ok" of False with an
@@ -134,9 +134,9 @@ class JobNotifier:
         """Builds the notification for a job that ended.
 
         Args:
-            record: Job record holding the script name, status, exit code,
-                stopped flag, progress snapshot and job id.
-            runtime_s: Job runtime in seconds.
+            record    : Job record holding the script name, status, exit code,
+                        stopped flag, progress snapshot and job id.
+            runtime_s : Job runtime in seconds.
 
         Returns:
             Tuple of title, body and ntfy priority; a failed job is "high"
@@ -181,9 +181,9 @@ class JobNotifier:
         """Posts one message to the configured topic and returns the failure text, or None.
 
         Args:
-            title: Notification title, sent as the Title header.
-            body: Message body, sent as the UTF-8 request payload.
-            priority: ntfy priority, sent as the Priority header.
+            title    : Notification title, sent as the Title header.
+            body     : Message body, sent as the UTF-8 request payload.
+            priority : ntfy priority, sent as the Priority header.
 
         Returns:
             None when the server accepted the message, otherwise the transport
@@ -239,7 +239,7 @@ class JobNotifier:
         """Pushes a start notification naming the host, job id and pid.
 
         Args:
-            record: Job record with the script name, job id, pid and description.
+            record : Job record with the script name, job id, pid and description.
         """
         if not self._enabled():
             return
@@ -254,8 +254,8 @@ class JobNotifier:
         Jobs that ended in any other state are ignored.
 
         Args:
-            record: Job record with status, exit code, start timestamp and
-                final progress snapshot.
+            record : Job record with status, exit code, start timestamp and
+                     final progress snapshot.
         """
         if not self._enabled():
             return
@@ -270,9 +270,9 @@ class JobNotifier:
         """Pushes a fan-out progress notification with completion percentage and ETA.
 
         Args:
-            record: Job record of the running experiment.
-            progress: Progress snapshot with done, failed and total unit counts
-                plus eta_s, finish_at and average_s once the first units land.
+            record   : Job record of the running experiment.
+            progress : Progress snapshot with done, failed and total unit counts
+                       plus eta_s, finish_at and average_s once the first units land.
         """
         if not self._enabled():
             return
@@ -295,9 +295,9 @@ class JobNotifier:
         """Pushes a high-priority notification naming the units that just failed.
 
         Args:
-            record: Job record of the running experiment.
-            progress: Progress snapshot supplying the failed and total counts.
-            units: Names of the units that failed since the previous scan.
+            record   : Job record of the running experiment.
+            progress : Progress snapshot supplying the failed and total counts.
+            units    : Names of the units that failed since the previous scan.
         """
         if not self._enabled():
             return
@@ -312,11 +312,11 @@ class ExperimentProgressWatcher:
     """Polls running fan-out jobs and pushes milestone, first-ETA and unit-failure alerts.
 
     Attributes:
-        processes: Process manager whose job list is polled.
-        notifier: Notifier the alerts are pushed through.
-        logger: Console logger for scan failures.
-        tracked: Per-job watch state keyed by job id, holding the last failure
-            count, whether an ETA has been pushed, and the milestones crossed.
+        processes : Process manager whose job list is polled.
+        notifier  : Notifier the alerts are pushed through.
+        logger    : Console logger for scan failures.
+        tracked   : Per-job watch state keyed by job id, holding the last failure
+                    count, whether an ETA has been pushed, and the milestones crossed.
     """
 
     INTERVAL_S = 10.0
@@ -326,9 +326,9 @@ class ExperimentProgressWatcher:
         """Stores the collaborators and starts with no jobs tracked.
 
         Args:
-            processes: Process manager supplying the running job list.
-            notifier: Notifier used to push progress and failure alerts.
-            logger: Console logger for scan failures.
+            processes : Process manager supplying the running job list.
+            notifier  : Notifier used to push progress and failure alerts.
+            logger    : Console logger for scan failures.
         """
         self.processes = processes
         self.notifier  = notifier
@@ -369,8 +369,8 @@ class ExperimentProgressWatcher:
         trigger one notification.
 
         Args:
-            record: Job record of the running experiment.
-            progress: Its current progress snapshot.
+            record   : Job record of the running experiment.
+            progress : Its current progress snapshot.
         """
         state = self.tracked.get(record["job_id"])
         if state is None:

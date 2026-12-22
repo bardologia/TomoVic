@@ -51,10 +51,10 @@ class R2:
         """Returns the per-pixel coefficient of determination of a prediction.
 
         Args:
-            pred: Predicted values with the reduced dimension along axis.
-            ref: Reference values of the same shape.
-            axis: Dimension the residual and total sums are taken over, usually
-                the elevation axis of a profile stack.
+            pred : Predicted values with the reduced dimension along axis.
+            ref  : Reference values of the same shape.
+            axis : Dimension the residual and total sums are taken over, usually
+                   the elevation axis of a profile stack.
 
         Returns:
             Float32 array with axis removed, holding 1 - SS_res / SS_tot where SS_tot exceeds EPSILON and NaN where the reference is constant.

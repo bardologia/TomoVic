@@ -18,15 +18,15 @@ class HttpExchange:
     """One HTTP request together with the helpers used to answer it.
 
     Attributes:
-        handler: The BaseHTTPRequestHandler serving this request.
-        method: HTTP verb of the request.
-        raw_path: Request path exactly as received, query string included.
-        path: Normalised path with the trailing slash stripped, used for routing.
-        query: Parsed query string as name to list-of-values.
-        body: Decoded JSON request body, empty until read_body runs.
-        blob: Raw bytes of a binary request body, empty for JSON requests.
-        status: HTTP status of the response once sent, 0 before that.
-        error: Error message carried by a JSON response, empty when there is none.
+        handler  : The BaseHTTPRequestHandler serving this request.
+        method   : HTTP verb of the request.
+        raw_path : Request path exactly as received, query string included.
+        path     : Normalised path with the trailing slash stripped, used for routing.
+        query    : Parsed query string as name to list-of-values.
+        body     : Decoded JSON request body, empty until read_body runs.
+        blob     : Raw bytes of a binary request body, empty for JSON requests.
+        status   : HTTP status of the response once sent, 0 before that.
+        error    : Error message carried by a JSON response, empty when there is none.
     """
 
     BINARY_TYPES = ("video/", "image/", "application/octet-stream")
@@ -188,8 +188,8 @@ class RouteTable:
     """Maps method and path to the action that answers the request.
 
     Attributes:
-        exact: Actions keyed by the exact (method, path) pair.
-        wildcards: Prefix/suffix entries whose middle segment is passed to the action.
+        exact     : Actions keyed by the exact (method, path) pair.
+        wildcards : Prefix/suffix entries whose middle segment is passed to the action.
     """
 
     def __init__(self) -> None:
@@ -201,12 +201,12 @@ class RouteTable:
         """Registers an exact route.
 
         Args:
-            method: HTTP verb the route answers.
-            path: Normalised request path.
-            action: Callable taking the exchange.
+            method : HTTP verb the route answers.
+            path   : Normalised request path.
+            action : Callable taking the exchange.
 
         Raises:
-            RouteConflict: If the same method and path are already registered.
+            RouteConflict : If the same method and path are already registered.
         """
         if (method, path) in self.exact:
             raise RouteConflict(f"{method} {path} is declared twice")
@@ -217,13 +217,13 @@ class RouteTable:
         """Registers a route matching `prefix`<key>`suffix`, passing the key to the action.
 
         Args:
-            method: HTTP verb the route answers.
-            prefix: Required leading part of the path.
-            suffix: Required trailing part of the path, possibly empty.
-            action: Callable taking the exchange and the extracted key.
+            method : HTTP verb the route answers.
+            prefix : Required leading part of the path.
+            suffix : Required trailing part of the path, possibly empty.
+            action : Callable taking the exchange and the extracted key.
 
         Raises:
-            RouteConflict: If the same method, prefix and suffix are already registered.
+            RouteConflict : If the same method, prefix and suffix are already registered.
         """
         if any(entry[:3] == (method, prefix, suffix) for entry in self.wildcards):
             raise RouteConflict(f"{method} {prefix}*{suffix} is declared twice")
@@ -262,10 +262,10 @@ class SubRouter:
     """Base class of every console API section, owning its own route table.
 
     Attributes:
-        sections: Path prefixes this router answers under after normalisation.
-        raw_sections: Path prefixes handled from the unparsed request path, used for
-            proxy-style passthrough routes.
-        table: Route table filled in by `declare`.
+        sections     : Path prefixes this router answers under after normalisation.
+        raw_sections : Path prefixes handled from the unparsed request path, used for
+                       proxy-style passthrough routes.
+        table        : Route table filled in by `declare`.
     """
 
     def __init__(self, sections: tuple, raw_sections: tuple = ()) -> None:
@@ -280,7 +280,7 @@ class SubRouter:
         """Registers this router's routes on `table`.
 
         Raises:
-            NotImplementedError: Always, unless a subclass overrides it.
+            NotImplementedError : Always, unless a subclass overrides it.
         """
         raise NotImplementedError
 
@@ -292,7 +292,7 @@ class SubRouter:
         """Answers a raw-section request.
 
         Raises:
-            NotImplementedError: Always, unless a subclass declaring raw sections overrides it.
+            NotImplementedError : Always, unless a subclass declaring raw sections overrides it.
         """
         raise NotImplementedError
 

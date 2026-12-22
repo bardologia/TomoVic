@@ -722,17 +722,17 @@ class TomoVisSession:
     """Runs the original TomoVis window headless and performs scripted user actions.
 
     Attributes:
-        app            : The QApplication.
-        module         : The imported ``Visualizer.visualizer`` module.
-        ste_io         : The imported ``Visualizer.ste_io`` module.
-        errors         : Slot exception recorder.
-        stubs          : Dialog stubs.
-        probe          : State probe.
-        window         : Current TomoVis window, None between scenarios.
-        size           : Window size in pixels (width, height).
-        volume_inputs  : Arrays passed to Volume.renderVolume, in call order.
-        vispy_maps     : vispy colormap name to object, in get_colormaps() order.
-        levels_shim    : Optional RGB levels shim, disabled unless a scenario enables it.
+        app           : The QApplication.
+        module        : The imported ``Visualizer.visualizer`` module.
+        ste_io        : The imported ``Visualizer.ste_io`` module.
+        errors        : Slot exception recorder.
+        stubs         : Dialog stubs.
+        probe         : State probe.
+        window        : Current TomoVis window, None between scenarios.
+        size          : Window size in pixels (width, height).
+        volume_inputs : Arrays passed to Volume.renderVolume, in call order.
+        vispy_maps    : vispy colormap name to object, in get_colormaps() order.
+        levels_shim   : Optional RGB levels shim, disabled unless a scenario enables it.
     """
 
     CHANNEL_ACTIONS = {"RGB": "allChMenu", "Red": "ch1Menu", "Green": "ch2Menu", "Blue": "ch3Menu"}

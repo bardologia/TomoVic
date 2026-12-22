@@ -16,10 +16,10 @@ class PhaseColormap:
     """Cyclic TAXI phase palette exposed as a matplotlib colormap.
 
     Attributes:
-        NAME: Name the colormap is registered under.
-        R: Red channel of the 256-entry palette, in 0-255.
-        G: Green channel of the 256-entry palette, in 0-255.
-        B: Blue channel of the 256-entry palette, in 0-255.
+        NAME : Name the colormap is registered under.
+        R    : Red channel of the 256-entry palette, in 0-255.
+        G    : Green channel of the 256-entry palette, in 0-255.
+        B    : Blue channel of the 256-entry palette, in 0-255.
     """
 
     NAME = "taxi_phase"

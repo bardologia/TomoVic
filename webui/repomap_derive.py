@@ -16,7 +16,7 @@ class ImportGraph:
     """Builds the module-to-module import graph of the repository.
 
     Attributes:
-        repo_root: Root of the repository whose sources are parsed.
+        repo_root : Root of the repository whose sources are parsed.
     """
 
     ROOTS = ("main", "pipelines", "tools", "configuration", "webui")
@@ -29,7 +29,7 @@ class ImportGraph:
         """Returns every source file under the tracked roots, sorted by path.
 
         Raises:
-            FileNotFoundError: If one of the tracked source roots is missing.
+            FileNotFoundError : If one of the tracked source roots is missing.
         """
         modules = []
         for root in self.ROOTS:
@@ -53,8 +53,8 @@ class ImportGraph:
         """Returns the dotted names a module imports, resolving relative imports.
 
         Args:
-            path: Source file to parse.
-            module_name: Dotted name of that module, used to anchor relative imports.
+            path        : Source file to parse.
+            module_name : Dotted name of that module, used to anchor relative imports.
 
         Returns:
             Set of absolute dotted names imported by the module.
@@ -119,8 +119,8 @@ class RepoMapDeriver:
     """Turns the derived import graph into a map skeleton and audits the curated map.
 
     Attributes:
-        repo_root: Root of the repository being mapped.
-        graph: Import graph builder over that repository.
+        repo_root : Root of the repository being mapped.
+        graph     : Import graph builder over that repository.
     """
 
     def __init__(self, repo_root: Path) -> None:
@@ -151,7 +151,7 @@ class RepoMapDeriver:
         """Compares the curated map against the real source tree.
 
         Args:
-            curated: Curated map document with folders, diagrams and nodes.
+            curated : Curated map document with folders, diagrams and nodes.
 
         Returns:
             Mapping with "missing_files", the curated nodes whose module path no

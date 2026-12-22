@@ -22,12 +22,12 @@ class ScriptConfigResolver:
     """Resolves and caches the config leaves of each entry point.
 
     Attributes:
-        paths: Project paths providing entry points and the configuration tree.
-        cache: Resolved results keyed by entry point and interpreter, with the config
-            tree signature they were produced under.
-        entries: Detected config module and class per entry point, keyed by source mtime.
-        inflight: Pending resolutions shared by concurrent callers.
-        lock: Guards the caches and the in-flight registry.
+        paths    : Project paths providing entry points and the configuration tree.
+        cache    : Resolved results keyed by entry point and interpreter, with the config
+                   tree signature they were produced under.
+        entries  : Detected config module and class per entry point, keyed by source mtime.
+        inflight : Pending resolutions shared by concurrent callers.
+        lock     : Guards the caches and the in-flight registry.
     """
 
     BOOTSTRAP = (
@@ -83,7 +83,7 @@ class ScriptConfigResolver:
         otherwise parses the entry source, caching the detection against its mtime.
 
         Args:
-            key: Entry-point key.
+            key : Entry-point key.
 
         Returns:
             Mapping with `module` and `class`, or None when the entry file is unreadable
@@ -168,8 +168,8 @@ class ScriptConfigResolver:
         """Instantiates the configuration under an interpreter and returns its leaves.
 
         Args:
-            entry: Mapping with the configuration `module` and `class`.
-            interpreter: Python interpreter to run the bootstrap snippet under.
+            entry       : Mapping with the configuration `module` and `class`.
+            interpreter : Python interpreter to run the bootstrap snippet under.
 
         Returns:
             Result with `module`, `config_class` and the `leaves` list, or `ok` False
@@ -201,16 +201,16 @@ class ScriptConfigResolver:
         only successful results enter the cache.
 
         Args:
-            key: Entry-point key.
-            interpreter: Python interpreter to resolve under.
+            key         : Entry-point key.
+            interpreter : Python interpreter to resolve under.
 
         Returns:
             The resolution result, or `ok` False with an error when no configuration is
             detected or the bootstrap fails.
 
         Raises:
-            BaseException: Re-raises whatever the leading resolution raised, in the
-                waiting callers as well.
+            BaseException : Re-raises whatever the leading resolution raised, in the
+                            waiting callers as well.
         """
         entry = self.entry_config(key)
         if entry is None:

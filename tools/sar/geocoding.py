@@ -18,11 +18,11 @@ class Wgs84:
     """WGS84 ellipsoid constants and conversions between geodetic, ECEF and local ENU frames.
 
     Attributes:
-        SEMI_MAJOR_M: Equatorial radius in metres.
-        FLATTENING: Ellipsoid flattening.
-        SEMI_MINOR_M: Polar radius in metres.
-        ECCENTRICITY_SQ: First eccentricity squared.
-        SECOND_ECC_SQ: Second eccentricity squared.
+        SEMI_MAJOR_M    : Equatorial radius in metres.
+        FLATTENING      : Ellipsoid flattening.
+        SEMI_MINOR_M    : Polar radius in metres.
+        ECCENTRICITY_SQ : First eccentricity squared.
+        SECOND_ECC_SQ   : Second eccentricity squared.
     """
 
     SEMI_MAJOR_M    = 6378137.0
@@ -36,9 +36,9 @@ class Wgs84:
         """Converts geodetic coordinates to earth-centred earth-fixed cartesian coordinates.
 
         Args:
-            lon_deg: Longitude in degrees, scalar or array.
-            lat_deg: Latitude in degrees, broadcastable against lon_deg.
-            height_m: Ellipsoidal height in metres, broadcastable against lon_deg.
+            lon_deg  : Longitude in degrees, scalar or array.
+            lat_deg  : Latitude in degrees, broadcastable against lon_deg.
+            height_m : Ellipsoidal height in metres, broadcastable against lon_deg.
 
         Returns:
             Tuple of x, y, z ECEF coordinates in metres, each with the broadcast shape.
@@ -61,9 +61,9 @@ class Wgs84:
         """Converts ECEF cartesian coordinates to geodetic coordinates via the Bowring approximation.
 
         Args:
-            x: ECEF x in metres, scalar or array.
-            y: ECEF y in metres, broadcastable against x.
-            z: ECEF z in metres, broadcastable against x.
+            x : ECEF x in metres, scalar or array.
+            y : ECEF y in metres, broadcastable against x.
+            z : ECEF z in metres, broadcastable against x.
 
         Returns:
             Tuple of longitude in degrees, latitude in degrees, and ellipsoidal
@@ -93,8 +93,8 @@ class Wgs84:
         """Returns the east, north and up unit vectors of the local ENU frame at a point.
 
         Args:
-            lon_deg: Longitude of the frame origin in degrees.
-            lat_deg: Latitude of the frame origin in degrees.
+            lon_deg : Longitude of the frame origin in degrees.
+            lat_deg : Latitude of the frame origin in degrees.
 
         Returns:
             Tuple of three unit vectors of shape (3,) expressed in ECEF axes.
@@ -116,28 +116,28 @@ class SceneGeocoder:
     2-D rotation and translation fitted to the surveyed scene corners.
 
     Attributes:
-        ps_az: Azimuth pixel spacing in metres.
-        ps_rg: Slant-range pixel spacing in metres.
-        h0: Platform altitude in metres.
-        heading_rad: Track heading in radians clockwise from north.
-        squint_rad: Antenna squint angle in radians.
-        r0: Slant range of the first range sample in metres.
-        corner_rg: Range pixel index of each surveyed corner.
-        corner_az: Azimuth pixel index of each surveyed corner.
-        corner_lon: Longitude of each surveyed corner in degrees.
-        corner_lat: Latitude of each surveyed corner in degrees.
-        corner_h: Height of each surveyed corner in metres.
-        anchor_lon: Longitude in degrees of the local ENU frame origin.
-        anchor_lat: Latitude in degrees of the local ENU frame origin.
-        origin_ecef: ECEF position of the ENU frame origin, shape (3,).
-        east_axis: ENU east unit vector in ECEF axes, shape (3,).
-        north_axis: ENU north unit vector in ECEF axes, shape (3,).
-        up_axis: ENU up unit vector in ECEF axes, shape (3,).
-        rot_cos: Cosine of the fitted plane rotation.
-        rot_sin: Sine of the fitted plane rotation.
-        shift: Fitted east-north translation in metres, shape (2,).
-        corner_residuals_m: Per-corner fit residual in metres, shape (n_corners,).
-        REQUIRED_KEYS: Reference-track parameter keys the model needs.
+        ps_az              : Azimuth pixel spacing in metres.
+        ps_rg              : Slant-range pixel spacing in metres.
+        h0                 : Platform altitude in metres.
+        heading_rad        : Track heading in radians clockwise from north.
+        squint_rad         : Antenna squint angle in radians.
+        r0                 : Slant range of the first range sample in metres.
+        corner_rg          : Range pixel index of each surveyed corner.
+        corner_az          : Azimuth pixel index of each surveyed corner.
+        corner_lon         : Longitude of each surveyed corner in degrees.
+        corner_lat         : Latitude of each surveyed corner in degrees.
+        corner_h           : Height of each surveyed corner in metres.
+        anchor_lon         : Longitude in degrees of the local ENU frame origin.
+        anchor_lat         : Latitude in degrees of the local ENU frame origin.
+        origin_ecef        : ECEF position of the ENU frame origin, shape (3,).
+        east_axis          : ENU east unit vector in ECEF axes, shape (3,).
+        north_axis         : ENU north unit vector in ECEF axes, shape (3,).
+        up_axis            : ENU up unit vector in ECEF axes, shape (3,).
+        rot_cos            : Cosine of the fitted plane rotation.
+        rot_sin            : Sine of the fitted plane rotation.
+        shift              : Fitted east-north translation in metres, shape (2,).
+        corner_residuals_m : Per-corner fit residual in metres, shape (n_corners,).
+        REQUIRED_KEYS      : Reference-track parameter keys the model needs.
     """
 
     REQUIRED_KEYS = ("ps_az", "ps_rg", "h0", "heading", "squint", "antdir", "r", "geo_poly")
@@ -146,14 +146,14 @@ class SceneGeocoder:
         """Validates the reference track parameters and fits the scene anchor.
 
         Args:
-            reference: Parameter dictionary of the reference track, holding at
-                least the keys in REQUIRED_KEYS.
+            reference : Parameter dictionary of the reference track, holding at
+                        least the keys in REQUIRED_KEYS.
 
         Raises:
-            KeyError: If any required parameter key is absent.
-            ValueError: If the geometry is left-looking, the slant-range axis is
-                not uniform with spacing ps_rg, or fewer than three matched
-                corners are available in geo_poly.
+            KeyError   : If any required parameter key is absent.
+            ValueError : If the geometry is left-looking, the slant-range axis is
+                         not uniform with spacing ps_rg, or fewer than three matched
+                         corners are available in geo_poly.
         """
         missing = [key for key in self.REQUIRED_KEYS if key not in reference]
         if missing:
@@ -209,16 +209,16 @@ class SceneGeocoder:
         """Returns unaligned east-north coordinates of radar pixels from the acquisition geometry.
 
         Args:
-            az_px: Azimuth pixel indices, scalar or array.
-            rg_px: Range pixel indices, broadcastable against az_px.
-            height_m: Target height in metres, broadcastable against az_px.
+            az_px    : Azimuth pixel indices, scalar or array.
+            rg_px    : Range pixel indices, broadcastable against az_px.
+            height_m : Target height in metres, broadcastable against az_px.
 
         Returns:
             Tuple of east and north offsets in metres before the rigid alignment.
 
         Raises:
-            ValueError: If the slant range is shorter than the platform height
-                drop, so the ground range would be imaginary.
+            ValueError : If the slant range is shorter than the platform height
+                         drop, so the ground range would be imaginary.
         """
         slant = self.r0 + np.asarray(rg_px, dtype=np.float64) * self.ps_rg
         along = np.asarray(az_px, dtype=np.float64) * self.ps_az + slant * math.sin(self.squint_rad)
@@ -292,9 +292,9 @@ class SceneGeocoder:
         """Geocodes radar pixels at a given height to longitude, latitude and ECEF positions.
 
         Args:
-            az_px: Azimuth pixel indices of shape (n,).
-            rg_px: Range pixel indices of shape (n,).
-            height_m: Target heights in metres, broadcastable to shape (n,).
+            az_px    : Azimuth pixel indices of shape (n,).
+            rg_px    : Range pixel indices of shape (n,).
+            height_m : Target heights in metres, broadcastable to shape (n,).
 
         Returns:
             Tuple of longitude in degrees of shape (n,), latitude in degrees of
@@ -312,8 +312,8 @@ class SceneGeocoder:
         the platform path rather than a ground target.
 
         Args:
-            az_px: Azimuth pixel indices of shape (n,).
-            height_m: Platform heights in metres, broadcastable to shape (n,).
+            az_px    : Azimuth pixel indices of shape (n,).
+            height_m : Platform heights in metres, broadcastable to shape (n,).
 
         Returns:
             Tuple of longitude in degrees of shape (n,), latitude in degrees of
@@ -333,9 +333,9 @@ class SceneGeocoder:
         """Returns longitude, latitude and ECEF positions for east-north offsets at a height.
 
         Args:
-            east: East offsets from the anchor in metres, shape (n,).
-            north: North offsets from the anchor in metres, shape (n,).
-            height: Ellipsoidal heights in metres, broadcastable to shape (n,).
+            east   : East offsets from the anchor in metres, shape (n,).
+            north  : North offsets from the anchor in metres, shape (n,).
+            height : Ellipsoidal heights in metres, broadcastable to shape (n,).
 
         Returns:
             Tuple of longitude in degrees, latitude in degrees, and ECEF

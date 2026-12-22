@@ -15,8 +15,8 @@ class CatalogRoots:
     """Thread-safe set of runs roots the user has opened this session.
 
     Attributes:
-        lock: Guards the root set against concurrent request threads.
-        roots: Absolute resolved root paths, stored as strings.
+        lock  : Guards the root set against concurrent request threads.
+        roots : Absolute resolved root paths, stored as strings.
     """
 
     NOT_SET = "set the runs directory in the Results tab first"
@@ -31,8 +31,8 @@ class CatalogRoots:
         """Validates a user-supplied directory path without registering it.
 
         Args:
-            raw: Path as typed by the user; blank counts as unset.
-            empty_error: Message returned when the path is blank.
+            raw         : Path as typed by the user; blank counts as unset.
+            empty_error : Message returned when the path is blank.
 
         Returns:
             Tuple of the resolved directory and an empty string on success, or
@@ -70,7 +70,7 @@ class CatalogRoots:
         """Returns the deepest catalogued root containing the target, or None.
 
         Args:
-            target: Path to locate among the known roots.
+            target : Path to locate among the known roots.
 
         Returns:
             The longest matching root path, or None when no root contains it.
@@ -89,8 +89,8 @@ class CatalogRoots:
         """Validates a directory path and registers it as a runs root.
 
         Args:
-            raw: Path as typed by the user.
-            empty_error: Message returned when the path is blank.
+            raw         : Path as typed by the user.
+            empty_error : Message returned when the path is blank.
 
         Returns:
             Tuple of the resolved and registered root and an empty string, or None
@@ -108,7 +108,7 @@ class RunScanner:
     """Discovers preprocessing dataset runs beneath a runs root.
 
     Attributes:
-        roots: Catalogue the scanned base directories are registered in.
+        roots : Catalogue the scanned base directories are registered in.
     """
 
     STAMP_MARKER = "data/dataset.json"
@@ -117,7 +117,7 @@ class RunScanner:
         """Binds the scanner to a runs-root catalogue.
 
         Args:
-            roots: Catalogue that validates and remembers the scanned bases.
+            roots : Catalogue that validates and remembers the scanned bases.
         """
         self.roots = roots
 
@@ -126,10 +126,10 @@ class RunScanner:
         """Builds one listing entry for a discovered run.
 
         Args:
-            root: Runs root the listing is relative to.
-            run_dir: Directory of the run the target belongs to.
-            stamp: Sub-run label, empty for plain run listings.
-            target: Path the client sends back to select this entry.
+            root    : Runs root the listing is relative to.
+            run_dir : Directory of the run the target belongs to.
+            stamp   : Sub-run label, empty for plain run listings.
+            target  : Path the client sends back to select this entry.
 
         Returns:
             Dictionary with the target id, run name, parent group path and stamp.
@@ -148,9 +148,9 @@ class RunScanner:
         itself is the selectable target.
 
         Args:
-            base: Runs root to scan; it is registered in the catalogue on success.
-            required: Extra paths, relative to each run directory, that must all
-                exist for the run to be listed.
+            base     : Runs root to scan; it is registered in the catalogue on success.
+            required : Extra paths, relative to each run directory, that must all
+                       exist for the run to be listed.
 
         Returns:
             Dictionary with "ok"; on success also "root" and "entries" sorted by

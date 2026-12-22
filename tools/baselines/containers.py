@@ -22,15 +22,15 @@ class SecondarySelection:
         """Returns the indices of the requested secondary passes within the secondary list.
 
         Args:
-            labels: Pass labels, the first entry being the reference pass.
-            secondary_labels: Iterable of labels naming the secondary passes to keep.
+            labels           : Pass labels, the first entry being the reference pass.
+            secondary_labels : Iterable of labels naming the secondary passes to keep.
 
         Returns:
             Positions of the requested labels inside ``labels[1:]``, in request order.
 
         Raises:
-            ValueError: If the reference pass is requested as a secondary, if a label
-                is unknown, or if the request contains duplicates.
+            ValueError : If the reference pass is requested as a secondary, if a label
+                         is unknown, or if the request contains duplicates.
         """
         primary     = labels[0]
         secondaries = list(labels[1:])
@@ -54,16 +54,16 @@ class TrackBaselines:
     """Per-pass baselines of one acquisition stack, relative to the reference pass.
 
     Attributes:
-        labels: Pass labels, the first being the reference pass.
-        vertical: Vertical baseline per pass in metres, referenced to pass 0.
-        horizontal: Horizontal baseline per pass in metres, referenced to pass 0.
-        vertical_std: Along-azimuth standard deviation of the vertical position, in metres.
-        horizontal_std: Along-azimuth standard deviation of the horizontal position, in metres.
-        vertical_absolute: Mean absolute vertical position per pass in metres.
-        horizontal_absolute: Mean absolute horizontal position per pass in metres.
-        track_files: Source track file paths, one per pass.
-        azimuth_window: Half-open azimuth line range the baselines were averaged over,
-            or None when the full track was used.
+        labels              : Pass labels, the first being the reference pass.
+        vertical            : Vertical baseline per pass in metres, referenced to pass 0.
+        horizontal          : Horizontal baseline per pass in metres, referenced to pass 0.
+        vertical_std        : Along-azimuth standard deviation of the vertical position, in metres.
+        horizontal_std      : Along-azimuth standard deviation of the horizontal position, in metres.
+        vertical_absolute   : Mean absolute vertical position per pass in metres.
+        horizontal_absolute : Mean absolute horizontal position per pass in metres.
+        track_files         : Source track file paths, one per pass.
+        azimuth_window      : Half-open azimuth line range the baselines were averaged over,
+                              or None when the full track was used.
     """
     labels              : list
     vertical            : list
@@ -91,7 +91,7 @@ class TrackBaselines:
         """Returns a copy holding the reference pass and the requested secondaries.
 
         Args:
-            secondary_labels: Labels of the secondary passes to keep, or None to keep all.
+            secondary_labels : Labels of the secondary passes to keep, or None to keep all.
 
         Returns:
             A new table restricted to the selected passes; ``self`` when nothing is selected.
@@ -120,15 +120,15 @@ class TrackBaselines:
         """Returns the per-pass baseline of one geometric component, in metres.
 
         Args:
-            component: One of 'vertical', 'horizontal', 'magnitude' or 'perpendicular'.
-            look_angle_deg: Radar look angle in degrees, required for 'perpendicular'.
+            component      : One of 'vertical', 'horizontal', 'magnitude' or 'perpendicular'.
+            look_angle_deg : Radar look angle in degrees, required for 'perpendicular'.
 
         Returns:
             One baseline value per pass, in metres, ordered as ``labels``.
 
         Raises:
-            ValueError: If the component is unknown, or 'perpendicular' is asked for
-                without a look angle.
+            ValueError : If the component is unknown, or 'perpendicular' is asked for
+                         without a look angle.
         """
         if component == "vertical":
             return tuple(self.vertical)
@@ -182,7 +182,7 @@ class TrackBaselines:
         """Rebuilds a table from a payload written by :meth:`to_payload`.
 
         Args:
-            payload: Mapping as produced by :meth:`to_payload`.
+            payload : Mapping as produced by :meth:`to_payload`.
 
         Returns:
             The reconstructed table.
@@ -218,11 +218,11 @@ class TrackProfiles:
     """Along-azimuth position profiles of every pass in an acquisition stack.
 
     Attributes:
-        labels: Pass labels, the first being the reference pass.
-        horizontal: Horizontal positions in metres, shape (n_tracks, n_azimuth).
-        vertical: Vertical positions in metres, shape (n_tracks, n_azimuth).
-        azimuth_start: Azimuth line index the profiles start at.
-        track_files: Source track file paths, one per pass.
+        labels        : Pass labels, the first being the reference pass.
+        horizontal    : Horizontal positions in metres, shape (n_tracks, n_azimuth).
+        vertical      : Vertical positions in metres, shape (n_tracks, n_azimuth).
+        azimuth_start : Azimuth line index the profiles start at.
+        track_files   : Source track file paths, one per pass.
     """
     labels        : list
     horizontal    : np.ndarray
@@ -251,14 +251,14 @@ class TrackProfiles:
         """Returns the profiles of one component measured against the reference pass.
 
         Args:
-            component: Either 'vertical' or 'horizontal'.
+            component : Either 'vertical' or 'horizontal'.
 
         Returns:
             Profiles in metres with the reference pass subtracted, shape
             (n_tracks, n_azimuth).
 
         Raises:
-            ValueError: If the component is neither 'vertical' nor 'horizontal'.
+            ValueError : If the component is neither 'vertical' nor 'horizontal'.
         """
         if component == "vertical":
             profiles = self.vertical
@@ -299,7 +299,7 @@ class TrackProfiles:
         """Returns a copy holding the reference pass and the requested secondaries.
 
         Args:
-            secondary_labels: Labels of the secondary passes to keep, or None to keep all.
+            secondary_labels : Labels of the secondary passes to keep, or None to keep all.
 
         Returns:
             A new profile set restricted to the selected passes; ``self`` when nothing is selected.

@@ -16,20 +16,20 @@ class RunSelector:
     """Selects run directories that contain a given marker file.
 
     Attributes:
-        runs_dir: Root searched recursively for runs.
-        marker: File or directory name identifying a run.
-        logger: Logger used for the run table and selection messages.
-        action: Verb shown in the interactive prompt.
+        runs_dir : Root searched recursively for runs.
+        marker   : File or directory name identifying a run.
+        logger   : Logger used for the run table and selection messages.
+        action   : Verb shown in the interactive prompt.
     """
 
     def __init__(self, runs_dir: Path, marker: str, logger, action: str = "process") -> None:
         """Initializes the selector.
 
         Args:
-            runs_dir: Root searched recursively for runs.
-            marker: File name whose presence marks a run directory.
-            logger: Logger for the run table and selection messages.
-            action: Verb used in the interactive prompt.
+            runs_dir : Root searched recursively for runs.
+            marker   : File name whose presence marks a run directory.
+            logger   : Logger for the run table and selection messages.
+            action   : Verb used in the interactive prompt.
         """
         self.runs_dir = Path(runs_dir)
         self.marker   = marker
@@ -40,7 +40,7 @@ class RunSelector:
         """Returns the sorted directories holding the marker file.
 
         Raises:
-            FileNotFoundError: If the runs root is missing or holds no marker.
+            FileNotFoundError : If the runs root is missing or holds no marker.
         """
         if not self.runs_dir.is_dir():
             raise FileNotFoundError(f"Runs directory does not exist: {self.runs_dir}")
@@ -79,15 +79,15 @@ class RunSelector:
         """Turns a prompt answer into the runs it names.
 
         Args:
-            raw: Answer text; empty, 'all' or '*' select every run, otherwise a
-                comma or space separated list of 1-based indices.
-            run_dirs: Runs as listed in the table.
+            raw      : Answer text; empty, 'all' or '*' select every run, otherwise a
+                       comma or space separated list of 1-based indices.
+            run_dirs : Runs as listed in the table.
 
         Returns:
             The selected runs, deduplicated and in listing order.
 
         Raises:
-            ValueError: If a token is not a number or falls outside the listing.
+            ValueError : If a token is not a number or falls outside the listing.
         """
         if raw == "" or raw.lower() in ("all", "*"):
             return run_dirs
@@ -121,15 +121,15 @@ class RunSelector:
         fall through to the nested expansion.
 
         Args:
-            run_dirs: Discovered runs.
-            names: Run names or paths relative to the runs root.
+            run_dirs : Discovered runs.
+            names    : Run names or paths relative to the runs root.
 
         Returns:
             The matched runs, deduplicated and in resolution order.
 
         Raises:
-            FileNotFoundError: If a name matches neither a run nor a parent
-                directory holding runs.
+            FileNotFoundError : If a name matches neither a run nor a parent
+                                directory holding runs.
         """
         by_key    = {}
         ambiguous = set()
@@ -181,8 +181,8 @@ class RunSelector:
         """Resolves the runs to process from the filter, the terminal, or all of them.
 
         Args:
-            run_filter: Explicit run names, or None or empty to fall back to the
-                interactive prompt on a terminal and to every run otherwise.
+            run_filter : Explicit run names, or None or empty to fall back to the
+                         interactive prompt on a terminal and to every run otherwise.
 
         Returns:
             The selected run directories.
@@ -199,17 +199,17 @@ class ReportRunSelector(RunSelector):
     """Selects runs by the Markdown reports under their inference directory.
 
     Attributes:
-        report_filename: Report file name looked for inside each inference output.
+        report_filename : Report file name looked for inside each inference output.
     """
 
     def __init__(self, runs_dir: Path, inference_dirname: str, report_filename: str, logger) -> None:
         """Initializes the selector for report collection.
 
         Args:
-            runs_dir: Root searched recursively for runs.
-            inference_dirname: Directory inside a run holding the inference outputs.
-            report_filename: Report file name marking a usable inference output.
-            logger: Logger for the run table and selection messages.
+            runs_dir          : Root searched recursively for runs.
+            inference_dirname : Directory inside a run holding the inference outputs.
+            report_filename   : Report file name marking a usable inference output.
+            logger            : Logger for the run table and selection messages.
         """
         super().__init__(runs_dir, inference_dirname, logger, action="collect")
         self.report_filename = report_filename
@@ -218,7 +218,7 @@ class ReportRunSelector(RunSelector):
         """Returns the sorted runs holding at least one report.
 
         Raises:
-            FileNotFoundError: If the runs root is missing or holds no report.
+            FileNotFoundError : If the runs root is missing or holds no report.
         """
         if not self.runs_dir.is_dir():
             raise FileNotFoundError(f"Runs directory does not exist: {self.runs_dir}")
@@ -249,7 +249,7 @@ class TensorboardRunSelector(RunSelector):
     """Selects runs by the TensorBoard event files under their log directory.
 
     Attributes:
-        EVENT_PATTERN: Glob matching TensorBoard event files.
+        EVENT_PATTERN : Glob matching TensorBoard event files.
     """
 
     EVENT_PATTERN = "events.out.tfevents.*"
@@ -258,9 +258,9 @@ class TensorboardRunSelector(RunSelector):
         """Initializes the selector for TensorBoard export.
 
         Args:
-            runs_dir: Root searched recursively for runs.
-            tensorboard_dirname: Directory inside a run holding the event files.
-            logger: Logger for the run table and selection messages.
+            runs_dir            : Root searched recursively for runs.
+            tensorboard_dirname : Directory inside a run holding the event files.
+            logger              : Logger for the run table and selection messages.
         """
         super().__init__(runs_dir, tensorboard_dirname, logger, action="export")
 
@@ -268,7 +268,7 @@ class TensorboardRunSelector(RunSelector):
         """Returns the sorted runs holding at least one event file.
 
         Raises:
-            FileNotFoundError: If the runs root is missing or holds no event file.
+            FileNotFoundError : If the runs root is missing or holds no event file.
         """
         if not self.runs_dir.is_dir():
             raise FileNotFoundError(f"Runs directory does not exist: {self.runs_dir}")

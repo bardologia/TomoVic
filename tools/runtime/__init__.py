@@ -28,13 +28,13 @@ def __getattr__(name):
     """Imports and returns an exported runtime name on first access.
 
     Args:
-        name: Attribute requested from this package.
+        name : Attribute requested from this package.
 
     Returns:
         The exported class.
 
     Raises:
-        AttributeError: If the name is not one of the lazy exports.
+        AttributeError : If the name is not one of the lazy exports.
     """
     module = _EXPORTS.get(name)
     if module is None:

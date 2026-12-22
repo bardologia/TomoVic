@@ -19,25 +19,25 @@ class PyRatJob:
     """Picklable description of one PyRat fusartomo invocation.
 
     Attributes:
-        pyrat_root_path: Directory holding the importable PyRat package.
-        crop_tuple: Scene crop as (azimuth_start, azimuth_end, range_start, range_end).
-        suffix: Suffix appended to the output product names.
-        fusar_project_path: Path of the FuSAR project file.
-        stack_identifier: Identifier of the stack inside the project.
-        base_directory: Base directory of the input products.
-        polarisation: Polarisation channel to process.
-        track_selection: PyRat track-selection expression.
-        height_range: Inclusive height axis limits in metres, as (min, max).
-        filter_method: Name of the covariance filter method.
-        filter_arguments: Keyword arguments of the filter method.
-        beamforming_method: Name of the beamforming or spectral estimator.
-        beamforming_arguments: Positional arguments of the beamforming method.
-        output_directory: Directory the tomogram products are written to.
-        apply_resampling: Whether PyRat resamples the stack.
-        apply_presumming: Whether PyRat presums the stack.
-        pyrat_threads: Thread count passed to pyrat_init.
-        parent_sys_path: sys.path of the parent process to replay in the worker,
-            or None to keep the worker's own path.
+        pyrat_root_path       : Directory holding the importable PyRat package.
+        crop_tuple            : Scene crop as (azimuth_start, azimuth_end, range_start, range_end).
+        suffix                : Suffix appended to the output product names.
+        fusar_project_path    : Path of the FuSAR project file.
+        stack_identifier      : Identifier of the stack inside the project.
+        base_directory        : Base directory of the input products.
+        polarisation          : Polarisation channel to process.
+        track_selection       : PyRat track-selection expression.
+        height_range          : Inclusive height axis limits in metres, as (min, max).
+        filter_method         : Name of the covariance filter method.
+        filter_arguments      : Keyword arguments of the filter method.
+        beamforming_method    : Name of the beamforming or spectral estimator.
+        beamforming_arguments : Positional arguments of the beamforming method.
+        output_directory      : Directory the tomogram products are written to.
+        apply_resampling      : Whether PyRat resamples the stack.
+        apply_presumming      : Whether PyRat presums the stack.
+        pyrat_threads         : Thread count passed to pyrat_init.
+        parent_sys_path       : sys.path of the parent process to replay in the worker,
+                                or None to keep the worker's own path.
     """
 
     pyrat_root_path       : str
@@ -64,7 +64,7 @@ class PyRatWorker:
     """Executes a PyRatJob inside the current process.
 
     Attributes:
-        job: Job description to execute.
+        job : Job description to execute.
     """
 
     def __init__(self, job: PyRatJob) -> None:

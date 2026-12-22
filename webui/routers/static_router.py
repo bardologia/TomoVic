@@ -13,8 +13,8 @@ class StaticRouter(SubRouter):
     """Serves the console page, its static assets and result media under path guards.
 
     Attributes:
-        paths: Project paths providing the static asset directory.
-        results: Results browser used to validate media paths against opened roots.
+        paths   : Project paths providing the static asset directory.
+        results : Results browser used to validate media paths against opened roots.
     """
 
     def __init__(self, paths: ProjectPaths, results: ResultsBrowser) -> None:
@@ -51,8 +51,8 @@ class StaticRouter(SubRouter):
         """Serves a file from the static directory.
 
         Args:
-            exchange: Request being answered.
-            relative: Percent-encoded path of the asset relative to the static directory.
+            exchange : Request being answered.
+            relative : Percent-encoded path of the asset relative to the static directory.
 
         Returns:
             None. Answers 403 when the resolved path escapes the static directory and

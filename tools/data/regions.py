@@ -15,10 +15,10 @@ class CropRegion:
     """Half-open rectangle in azimuth-range radar coordinates.
 
     Attributes:
-        azimuth_start: First azimuth line, inclusive.
-        azimuth_end: Last azimuth line, exclusive.
-        range_start: First range sample, inclusive.
-        range_end: Last range sample, exclusive.
+        azimuth_start : First azimuth line, inclusive.
+        azimuth_end   : Last azimuth line, exclusive.
+        range_start   : First range sample, inclusive.
+        range_end     : Last range sample, exclusive.
     """
     azimuth_start : int
     azimuth_end   : int
@@ -29,7 +29,7 @@ class CropRegion:
         """Rejects empty or inverted regions.
 
         Raises:
-            ValueError: If either axis does not start strictly before it ends.
+            ValueError : If either axis does not start strictly before it ends.
         """
         if self.azimuth_start >= self.azimuth_end:
             raise ValueError(f"azimuth_start ({self.azimuth_start}) must be < azimuth_end ({self.azimuth_end})")
@@ -74,7 +74,7 @@ class CropRegion:
         """Returns this region as slices into an array cropped to ``global_crop``.
 
         Args:
-            global_crop: Region the array was cropped to.
+            global_crop : Region the array was cropped to.
 
         Returns:
             The azimuth and range slices addressing this region within that array.
@@ -87,7 +87,7 @@ class CropRegion:
         """Splits the region into consecutive azimuth strips.
 
         Args:
-            max_width: Largest azimuth extent of a strip, in lines.
+            max_width : Largest azimuth extent of a strip, in lines.
 
         Returns:
             The strips covering this region, in azimuth order; the last may be shorter.
@@ -108,9 +108,9 @@ class SplitRegions:
     """Train, validation and test regions of one dataset.
 
     Attributes:
-        train: Training region or list of regions.
-        val: Validation region or list of regions.
-        test: Test region or list of regions.
+        train : Training region or list of regions.
+        val   : Validation region or list of regions.
+        test  : Test region or list of regions.
     """
     train : CropRegion | list[CropRegion]
     val   : CropRegion | list[CropRegion]
@@ -148,7 +148,7 @@ class SplitRegions:
         """Checks that no two split regions overlap.
 
         Raises:
-            ValueError: If any pair of regions shares a pixel.
+            ValueError : If any pair of regions shares a pixel.
         """
         labeled = []
         for name, regions in self.region_lists():
@@ -167,10 +167,10 @@ class SplitRegions:
         """Checks that every split region lies inside the preprocessing crop.
 
         Args:
-            global_crop: Region the preprocessed data covers.
+            global_crop : Region the preprocessed data covers.
 
         Raises:
-            ValueError: If a split region is not contained in that crop.
+            ValueError : If a split region is not contained in that crop.
         """
         for name, regions in self.region_lists():
             for index, region in enumerate(regions):
@@ -183,9 +183,9 @@ class SplitRegions:
         """Splits a crop into three contiguous azimuth bands.
 
         Args:
-            global_crop: Region to divide.
-            train_ratio: Share of the azimuth extent given to training.
-            val_ratio: Share of the azimuth extent given to validation.
+            global_crop : Region to divide.
+            train_ratio : Share of the azimuth extent given to training.
+            val_ratio   : Share of the azimuth extent given to validation.
 
         Returns:
             The train, validation and test bands, in azimuth order, spanning the full range extent.

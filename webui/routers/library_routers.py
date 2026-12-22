@@ -12,9 +12,9 @@ class ContentLibraryRouter(SubRouter):
     """Serves one curated content library under a fixed API section.
 
     Attributes:
-        section: API path this router answers on.
-        library: Library object exposing a `collect` method.
-        envelope: Key the collected payload is wrapped in, empty to send it bare.
+        section  : API path this router answers on.
+        library  : Library object exposing a `collect` method.
+        envelope : Key the collected payload is wrapped in, empty to send it bare.
     """
 
     def __init__(self, section: str, library, envelope: str = "") -> None:

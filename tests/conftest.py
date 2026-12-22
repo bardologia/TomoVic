@@ -75,7 +75,7 @@ class SilentLogger:
         """Yields control without timing the labelled block.
 
         Args:
-            label: Ignored name of the timed section.
+            label : Ignored name of the timed section.
         """
         yield
 
@@ -84,7 +84,7 @@ class SilentLogger:
         """Yields a SilentProgress in place of a live progress bar.
 
         Args:
-            transient: Ignored flag for transient rendering.
+            transient : Ignored flag for transient rendering.
 
         Yields:
             A progress stub that discards all task updates.
@@ -98,7 +98,7 @@ class SilentLogger:
         """Yields a SilentProgress in place of the live training monitor.
 
         Args:
-            title: Ignored monitor title.
+            title : Ignored monitor title.
 
         Yields:
             A progress stub that discards all task updates.
@@ -110,7 +110,7 @@ class RecordingLogger(SilentLogger):
     """Logger stub that records the messages it is asked to emit.
 
     Attributes:
-        messages: List of (level, message) pairs in emission order.
+        messages : List of (level, message) pairs in emission order.
     """
 
     def __init__(self):
@@ -150,8 +150,8 @@ def make_file_logger(tmp_path: Path, name: str) -> Logger:
     """Builds a real Logger writing under a temporary directory.
 
     Args:
-        tmp_path: Directory that receives the logs/ subdirectory.
-        name: Logger name used for the log file.
+        tmp_path : Directory that receives the logs/ subdirectory.
+        name     : Logger name used for the log file.
 
     Returns:
         A Logger configured to write inside tmp_path.

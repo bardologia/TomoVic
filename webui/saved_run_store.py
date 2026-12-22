@@ -19,10 +19,10 @@ class SavedRunStore:
     """Persists, lists, reads and deletes saved run definitions.
 
     Attributes:
-        paths: Project paths providing the store directory and entry-point checks.
-        logger: Console logger.
-        lock: Guards the directory against concurrent readers and writers.
-        directory: Directory holding one JSON file per saved run.
+        paths     : Project paths providing the store directory and entry-point checks.
+        logger    : Console logger.
+        lock      : Guards the directory against concurrent readers and writers.
+        directory : Directory holding one JSON file per saved run.
     """
 
     ID_PATTERN = re.compile(r"^[0-9a-f]{12}$")
@@ -39,8 +39,8 @@ class SavedRunStore:
         """Writes one saved run built from a launcher payload.
 
         Args:
-            payload: Launcher form contents with `script_key`, `interpreter`, optional
-                `title`, `name`, `overrides`, `follow_up` and `detach`.
+            payload : Launcher form contents with `script_key`, `interpreter`, optional
+                      `title`, `name`, `overrides`, `follow_up` and `detach`.
 
         Returns:
             Result carrying the stored entry, or `ok` False with an error when the entry

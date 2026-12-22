@@ -23,9 +23,9 @@ class SpatialDispersion:
         """Tiles a field into flattened square blocks.
 
         Args:
-            field: Per-pixel map of shape (azimuth, range).
-            block: Side length in pixels of the square tiles; the trailing
-                partial tiles are cropped away.
+            field : Per-pixel map of shape (azimuth, range).
+            block : Side length in pixels of the square tiles; the trailing
+                    partial tiles are cropped away.
 
         Returns:
             Array of shape (n_tiles, block * block) holding each tile's pixels.
@@ -43,8 +43,8 @@ class SpatialDispersion:
         """Returns the median within-block coefficient of variation.
 
         Args:
-            field: Per-pixel map of shape (azimuth, range).
-            block: Side length in pixels of the square tiles.
+            field : Per-pixel map of shape (azimuth, range).
+            block : Side length in pixels of the square tiles.
 
         Returns:
             Median over tiles of standard deviation divided by mean, with tiles
@@ -65,9 +65,9 @@ class SpatialDispersion:
         """Returns the median within-block standard deviation.
 
         Args:
-            field: Per-pixel map of shape (azimuth, range), in the field's own
-                units (metres for a height map).
-            block: Side length in pixels of the square tiles.
+            field : Per-pixel map of shape (azimuth, range), in the field's own
+                    units (metres for a height map).
+            block : Side length in pixels of the square tiles.
 
         Returns:
             Median over tiles of the within-tile standard deviation.
@@ -84,9 +84,9 @@ class SpatialDispersion:
         below exp(-1).
 
         Args:
-            field: Per-pixel map of shape (azimuth, range).
-            axis: Axis along which the correlation length is measured.
-            max_lines: Maximum number of lines subsampled for the estimate.
+            field     : Per-pixel map of shape (azimuth, range).
+            axis      : Axis along which the correlation length is measured.
+            max_lines : Maximum number of lines subsampled for the estimate.
 
         Returns:
             Correlation length in pixels; the full extent when the
@@ -129,18 +129,18 @@ class ContrastEstimator:
     contrast is an uncalibrated proxy for profile SNR rather than a calibrated SNR.
 
     Attributes:
-        logger: Logger available to the estimator.
-        floor_fraction: Fraction of the lowest profile bins averaged into the floor.
-        range_chunk: Number of range bins processed per streaming chunk.
+        logger         : Logger available to the estimator.
+        floor_fraction : Fraction of the lowest profile bins averaged into the floor.
+        range_chunk    : Number of range bins processed per streaming chunk.
     """
 
     def __init__(self, logger: Logger, floor_fraction: float = 0.25, range_chunk: int = 512) -> None:
         """Configures the contrast estimator.
 
         Args:
-            logger: Logger available to the estimator.
-            floor_fraction: Fraction of the lowest profile bins averaged into the floor.
-            range_chunk: Number of range bins processed per streaming chunk.
+            logger         : Logger available to the estimator.
+            floor_fraction : Fraction of the lowest profile bins averaged into the floor.
+            range_chunk    : Number of range bins processed per streaming chunk.
         """
         self.logger         = logger
         self.floor_fraction = floor_fraction
@@ -151,9 +151,9 @@ class ContrastEstimator:
         """Returns the peak-to-floor contrast and the profile peak of an amplitude block.
 
         Args:
-            amp: Profile amplitude of shape (height, azimuth, range_chunk) or
-                (height, ...), with the elevation axis first.
-            floor_fraction: Fraction of the lowest bins averaged into the floor.
+            amp            : Profile amplitude of shape (height, azimuth, range_chunk) or
+                             (height, ...), with the elevation axis first.
+            floor_fraction : Fraction of the lowest bins averaged into the floor.
 
         Returns:
             Tuple of the contrast in dB and the profile peak amplitude, both shaped like
@@ -181,7 +181,7 @@ class ContrastEstimator:
         """Computes the contrast map of a whole tomogram in range chunks.
 
         Args:
-            tomogram: Complex tomogram of shape (height, azimuth, range).
+            tomogram : Complex tomogram of shape (height, azimuth, range).
 
         Returns:
             Peak-to-floor contrast of shape (azimuth, range), in dB.

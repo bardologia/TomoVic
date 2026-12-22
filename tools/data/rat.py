@@ -18,9 +18,9 @@ class RatSpec:
     """Array layout declared by a RAT file header.
 
     Attributes:
-        shape: Array shape in NumPy order, slowest axis first.
-        dtype: Element dtype the payload is stored in.
-        header_size: Payload offset in bytes.
+        shape       : Array shape in NumPy order, slowest axis first.
+        dtype       : Element dtype the payload is stored in.
+        header_size : Payload offset in bytes.
     """
     shape       : Tuple[int, ...]
     dtype       : np.dtype
@@ -41,7 +41,7 @@ class RatHeaderReader:
     """Parses and validates the header of a version-2 RAT file.
 
     Attributes:
-        path: Path of the RAT file.
+        path : Path of the RAT file.
     """
 
     MAGIC       = b"RAT2"
@@ -70,7 +70,7 @@ class RatHeaderReader:
         """Binds the reader to a RAT file.
 
         Args:
-            path: Path of the RAT file to parse.
+            path : Path of the RAT file to parse.
         """
         self.path = Path(path)
 
@@ -133,8 +133,8 @@ class RatHeaderReader:
             The declared shape, dtype and payload offset.
 
         Raises:
-            FileNotFoundError: If the file does not exist.
-            ValueError: If the magic, dimensions, shape, dtype or file size are inconsistent.
+            FileNotFoundError : If the file does not exist.
+            ValueError        : If the magic, dimensions, shape, dtype or file size are inconsistent.
         """
         raw  = self._raw_header()
         ndim = self._n_dimensions(raw)
@@ -149,18 +149,18 @@ class RatCube:
     """Windowed reader over a 3-dimensional RAT parameter cube.
 
     Attributes:
-        path: Path of the RAT file.
-        spec: Array layout parsed from its header.
+        path : Path of the RAT file.
+        spec : Array layout parsed from its header.
     """
 
     def __init__(self, path: str | Path) -> None:
         """Parses the header and checks the file holds a 3-dimensional cube.
 
         Args:
-            path: Path of the RAT file.
+            path : Path of the RAT file.
 
         Raises:
-            ValueError: If the array is not (channels, azimuth, range).
+            ValueError : If the array is not (channels, azimuth, range).
         """
         self.path = Path(path)
         self.spec = RatHeaderReader(self.path).read()
@@ -196,15 +196,15 @@ class RatCube:
         """Reads one azimuth-range window of a single channel.
 
         Args:
-            channel: Parameter channel index.
-            azimuth: Azimuth line slice to read.
-            range_: Range sample slice to read.
+            channel : Parameter channel index.
+            azimuth : Azimuth line slice to read.
+            range_  : Range sample slice to read.
 
         Returns:
             Contiguous float32 window of shape (azimuth span, range span).
 
         Raises:
-            IndexError: If the channel is outside the cube.
+            IndexError : If the channel is outside the cube.
         """
         if not 0 <= channel < self.n_channels:
             raise IndexError(f"RAT file {self.path} has {self.n_channels} channels; channel {channel} is out of range")
