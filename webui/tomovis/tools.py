@@ -79,8 +79,8 @@ class TomoVisTools:
         """
 
         np.seterr(invalid = 'ignore')
-        low = np.nanmin(x)
-        c = (b - a) * (x - low) / (np.nanmax(x) - low) + a
+        low                = np.nanmin(x)
+        c                  = (b - a) * (x - low) / (np.nanmax(x) - low) + a
         c[~np.isfinite(c)] = 0.0
         return c
 
@@ -111,7 +111,7 @@ class TomoVisTools:
 
         coltabnames = []
         colortables = []
-        ctable = np.zeros((256, 3), dtype='uint8')
+        ctable      = np.zeros((256, 3), dtype='uint8')
 
         coltabnames.append('bw linear')
         ctable[:, :] = [[i, i, i] for i in range(256)]
@@ -980,9 +980,9 @@ class TomoVisTools:
         """
 
         nExtraVetricalSamples = int((np.amax(dataDem) - np.amin(dataDem)) / vSampling + 1)
-        nz, nx, ny = dataTomo.shape[:3]
-        dataTomoDemAdded = np.zeros([nz + nExtraVetricalSamples, nx, ny], dtype=dataTomo.dtype)
-        demShiftSamples = ((dataDem - dataDem.min()) / vSampling).astype(int)
+        nz, nx, ny            = dataTomo.shape[:3]
+        dataTomoDemAdded      = np.zeros([nz + nExtraVetricalSamples, nx, ny], dtype=dataTomo.dtype)
+        demShiftSamples       = ((dataDem - dataDem.min()) / vSampling).astype(int)
 
         for i in range(nx):
             for j in range(ny):

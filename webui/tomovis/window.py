@@ -29,7 +29,7 @@ import secrets
 import warnings
 
 import matplotlib.cm as cm
-import numpy as np
+import numpy         as np
 from PIL     import Image
 from skimage import exposure
 
@@ -251,43 +251,43 @@ class TomoVisWindow:
         self.x_label = "Azimuth [m]"
         self.z_label = "Elevation [m]"
 
-        self.x_min = 0.0
-        self.x_max = 1.0
+        self.x_min        = 0.0
+        self.x_max        = 1.0
         self.x_label_view = self.x_label
-        self.x_view_min = self.x_min
-        self.x_view_max = self.x_max
+        self.x_view_min   = self.x_min
+        self.x_view_max   = self.x_max
 
-        self.z_axis = None
-        self.z_range = [-20.0, 20.0]
+        self.z_axis       = None
+        self.z_range      = [-20.0, 20.0]
         self.z_view_range = [-20.0, 20.0]
 
         self.x_res = 1.0
         self.y_res = 1.0
 
-        self.data = None
-        self.d2Norm = None
-        self.naz = 0
-        self.cmap = 9
-        self.color = PgColorMap(np.linspace(0.0, 1.0, 256), self.tools.colortables(self.cmap)[1], self.cmap)
+        self.data    = None
+        self.d2Norm  = None
+        self.naz     = 0
+        self.cmap    = 9
+        self.color   = PgColorMap(np.linspace(0.0, 1.0, 256), self.tools.colortables(self.cmap)[1], self.cmap)
         self.subplot = 211
 
-        self.minW = 1100
-        self.minH = 880
+        self.minW        = 1100
+        self.minH        = 880
         self.widthButton = 100
-        self.widthSl1 = 400
-        self.widthSl2 = 200
-        self.width01 = 180
-        self.widthQline = 90
+        self.widthSl1    = 400
+        self.widthSl2    = 200
+        self.width01     = 180
+        self.widthQline  = 90
 
         self.tab1Timer = QtTimer(self.boundary, "tab1Timer")
 
         self.roiFlag = False
 
-        self.volume_present = False
+        self.volume_present  = False
         self.volume_rendered = False
-        self.volume_data = None
-        self.volume_serial = 0
-        self.tab3d_index = None
+        self.volume_data     = None
+        self.volume_serial   = 0
+        self.tab3d_index     = None
 
         self.tab2_plotted = False
         self.tab3_plotted = False
@@ -350,7 +350,7 @@ class TomoVisWindow:
         self.openNpy.triggered.connect(self.importNpyCallBack)
 
         self.dataMenu = QtMenu(self.boundary, "dataMenu", "&Data")
-        self.ChMenu = QtMenu(self.boundary, "ChMenu", "&Channel", self.dataMenu)
+        self.ChMenu   = QtMenu(self.boundary, "ChMenu", "&Channel", self.dataMenu)
         self.ChMenu.setEnabled(False)
 
         self.allChMenu = QtAction(self.boundary, "allChMenu", "&RGB", self.ChMenu, checkable=True)
@@ -381,7 +381,7 @@ class TomoVisWindow:
 
         self.imv1_1 = PgImageViewModel("imv1_1")
         self.imv1_2 = PgImageViewModel("imv1_2")
-        self.imv1 = QtStackedWidget(self.boundary, "imv1", ["imv1_1", "imv1_2"])
+        self.imv1   = QtStackedWidget(self.boundary, "imv1", ["imv1_1", "imv1_2"])
 
         self.roi_1 = PgLineSegmentRoiModel(
             [[0, 0], [50, 64]],
@@ -395,7 +395,7 @@ class TomoVisWindow:
 
         self.imv2_1 = PgImageViewModel("imv2_1")
         self.imv2_2 = PgImageViewModel("imv2_2")
-        self.imv2 = QtStackedWidget(self.boundary, "imv2", ["imv2_1", "imv2_2"])
+        self.imv2   = QtStackedWidget(self.boundary, "imv2", ["imv2_1", "imv2_2"])
 
         self.tab1Slider = QtSlider(self.boundary, "tab1Slider")
         self.tab1Slider.setMinimum(0)
@@ -521,14 +521,14 @@ class TomoVisWindow:
 
         self.turntableCameraTab4Button = QtRadioButton(self.boundary, "turntableCameraTab4Button", "Turntable")
         self.turntableCameraTab4Button.setChecked(True)
-        self.flyCameraTab4Button = QtRadioButton(self.boundary, "flyCameraTab4Button", "Fly")
+        self.flyCameraTab4Button     = QtRadioButton(self.boundary, "flyCameraTab4Button", "Fly")
         self.arcballCameraTab4Button = QtRadioButton(self.boundary, "arcballCameraTab4Button", "Arcball")
 
         self.mipProjectionTab4Button = QtRadioButton(self.boundary, "mipProjectionTab4Button", "MIP")
         self.mipProjectionTab4Button.setChecked(True)
-        self.isoProjectionTab4Button = QtRadioButton(self.boundary, "isoProjectionTab4Button", "ISO")
+        self.isoProjectionTab4Button         = QtRadioButton(self.boundary, "isoProjectionTab4Button", "ISO")
         self.translucentProjectionTab4Button = QtRadioButton(self.boundary, "translucentProjectionTab4Button", "Translucent")
-        self.additiveProjectionTab4Button = QtRadioButton(self.boundary, "additiveProjectionTab4Button", "Additive")
+        self.additiveProjectionTab4Button    = QtRadioButton(self.boundary, "additiveProjectionTab4Button", "Additive")
 
         self.isoThresholdTab4Slider = QtSlider(self.boundary, "isoThresholdTab4Slider")
         self.isoThresholdTab4Slider.setEnabled(False)
@@ -546,41 +546,41 @@ class TomoVisWindow:
         Ax, Ay, Bx, By, theta, d = self.computeLinePar()
 
         metadata = {
-            "app_name": self.name,
-            "x_label": self.x_label,
-            "z_label": self.z_label,
-            "x_min": float(self.x_min),
-            "x_max": float(self.x_max),
-            "x_label_view": str(self.x_label_view),
-            "x_view_min": float(self.x_view_min),
-            "x_view_max": float(self.x_view_max),
-            "z_min": float(self.z_range[0]),
-            "z_max": float(self.z_range[1]),
-            "z_view_min": float(self.z_view_range[0]),
-            "z_view_max": float(self.z_view_range[1]),
-            "x_res": float(self.x_res),
-            "y_res": float(self.y_res),
-            "cmap_index": int(self.cmap),
-            "cmap_name_tab1": str(self.tab1ComboBox.currentText()),
-            "cmap_name_tab2": str(self.tab2ComboBox.currentText()),
-            "slice_checkbox": bool(self.tab1ChkBox.isChecked()),
-            "slice_index": int(self.tab1SpinBox.value()),
-            "full_view": bool(self.tab2ChkBox4.isChecked()),
-            "normalize": bool(self.tab2ChkBox1.isChecked()),
-            "hist_eq": bool(self.tab2ChkBox2.isChecked()),
-            "hist_bins": int(self.tab2Slider.value()),
-            "x_line_enabled": bool(self.tab2ChkBox3.isChecked()),
-            "x_line_value_m": float(self.tab2SpinBox.value()),
-            "tab2_plotted": bool(self.tab2_plotted),
-            "tab3_plotted": bool(self.tab3_plotted),
-            "roi_Ax": float(Ax),
-            "roi_Ay": float(Ay),
-            "roi_Bx": float(Bx),
-            "roi_By": float(By),
-            "roi_angle_deg": float(math.degrees(theta)),
-            "roi_length": float(d),
-            "roi_pos_x": float(self.roi_1.getState()['pos'][0]),
-            "roi_pos_y": float(self.roi_1.getState()['pos'][1]),
+            "app_name"       : self.name,
+            "x_label"        : self.x_label,
+            "z_label"        : self.z_label,
+            "x_min"          : float(self.x_min),
+            "x_max"          : float(self.x_max),
+            "x_label_view"   : str(self.x_label_view),
+            "x_view_min"     : float(self.x_view_min),
+            "x_view_max"     : float(self.x_view_max),
+            "z_min"          : float(self.z_range[0]),
+            "z_max"          : float(self.z_range[1]),
+            "z_view_min"     : float(self.z_view_range[0]),
+            "z_view_max"     : float(self.z_view_range[1]),
+            "x_res"          : float(self.x_res),
+            "y_res"          : float(self.y_res),
+            "cmap_index"     : int(self.cmap),
+            "cmap_name_tab1" : str(self.tab1ComboBox.currentText()),
+            "cmap_name_tab2" : str(self.tab2ComboBox.currentText()),
+            "slice_checkbox" : bool(self.tab1ChkBox.isChecked()),
+            "slice_index"    : int(self.tab1SpinBox.value()),
+            "full_view"      : bool(self.tab2ChkBox4.isChecked()),
+            "normalize"      : bool(self.tab2ChkBox1.isChecked()),
+            "hist_eq"        : bool(self.tab2ChkBox2.isChecked()),
+            "hist_bins"      : int(self.tab2Slider.value()),
+            "x_line_enabled" : bool(self.tab2ChkBox3.isChecked()),
+            "x_line_value_m" : float(self.tab2SpinBox.value()),
+            "tab2_plotted"   : bool(self.tab2_plotted),
+            "tab3_plotted"   : bool(self.tab3_plotted),
+            "roi_Ax"         : float(Ax),
+            "roi_Ay"         : float(Ay),
+            "roi_Bx"         : float(Bx),
+            "roi_By"         : float(By),
+            "roi_angle_deg"  : float(math.degrees(theta)),
+            "roi_length"     : float(d),
+            "roi_pos_x"      : float(self.roi_1.getState()['pos'][0]),
+            "roi_pos_y"      : float(self.roi_1.getState()['pos'][1]),
         }
 
         if self.nChannels > 1:
@@ -811,16 +811,16 @@ class TomoVisWindow:
 
         if self.data is None:
             return
-        nz = self.data.shape[-3]
+        nz           = self.data.shape[-3]
         self.z_range = [0, (nz - 1)]
 
     def initializeVisualizerWithData(self):
         """Initialises controls and views for a newly loaded cube (F-017, F-018) (visualizer.py:947)."""
 
-        self.volume_present = False
+        self.volume_present  = False
         self.volume_rendered = False
-        self.tab2_plotted = False
-        self.tab3_plotted = False
+        self.tab2_plotted    = False
+        self.tab3_plotted    = False
 
         if hasattr(self, "slice_line"):
             self.imv1_1.removeItem(self.slice_line)
@@ -850,7 +850,7 @@ class TomoVisWindow:
                 if self.nChannels == 2:
                     self.ch3Menu.setEnabled(False)
                 elif self.nChannels == 4:
-                    self.data = self.data[[0, 1, 3], ...]
+                    self.data      = self.data[[0, 1, 3], ...]
                     self.nChannels = 3
                 self.tab1ComboBox.setEnabled(False)
                 self.ChMenu.setEnabled(True)
@@ -869,9 +869,9 @@ class TomoVisWindow:
                 if hasattr(self, "slice_line"):
                     self.imv1_1.addItem(self.slice_line)
 
-            nz = self.data.shape[-1]
-            self.z_axis = np.linspace(float(self.z_range[0]), float(self.z_range[1]), num=self.data.shape[-3])
-            self.z_range = [float(self.z_axis[0]), float(self.z_axis[-1])]
+            nz                = self.data.shape[-1]
+            self.z_axis       = np.linspace(float(self.z_range[0]), float(self.z_range[1]), num=self.data.shape[-3])
+            self.z_range      = [float(self.z_axis[0]), float(self.z_axis[-1])]
             self.z_view_range = [float(self.z_range[0]), float(self.z_range[1])]
 
             self.tabWidget.setCurrentIndex(0)
@@ -913,7 +913,7 @@ class TomoVisWindow:
             if dataV.ndim == 4:
                 dataV = np.moveaxis(dataV, 0, -1)
 
-            self.volume_data = np.ascontiguousarray(dataV)
+            self.volume_data    = np.ascontiguousarray(dataV)
             self.volume_serial += 1
 
             self.isoThresholdTab4Slider.setMaximum(100)
@@ -965,7 +965,7 @@ class TomoVisWindow:
             return
 
         current_scene = self.slice_line.scene()
-        target_scene = target_view.scene
+        target_scene  = target_view.scene
 
         if current_scene is not None and current_scene is not target_scene:
             current_scene.removeItem(self.slice_line)
@@ -1032,12 +1032,12 @@ class TomoVisWindow:
                 data.append(np.zeros(data[0].shape, dtype=np.float32))
 
             img01 = np.rollaxis(np.rollaxis(np.array(data), 2, 0), 2, 1)
-            aux = np.zeros(img01.shape, dtype='uint8')
+            aux   = np.zeros(img01.shape, dtype='uint8')
             index = [1, 0, 2]
             for i in range(0, self.nChannels):
                 aux[..., i] = self.tools.normalize(img01[..., index[i]], 0, 255)
 
-            img = Image.fromarray(aux, mode='RGB')
+            img      = Image.fromarray(aux, mode='RGB')
             self.img = self.tools.sanitize_for_display(np.array(img), dtype=np.uint8)
 
             self.imv1_2.setImage(self.img, autoRange=False, autoLevels=False, autoHistogramRange=False)
@@ -1075,20 +1075,20 @@ class TomoVisWindow:
         """Shows the tomogram view: mono or RGB (F-038, F-039) (visualizer.py:1216)."""
 
         if self.nChannels > 1 and self.allChMenu.isChecked() is True:
-            d2 = np.zeros([self.aux.shape[0], self.aux.shape[1], self.aux.shape[2]], dtype='uint8')
+            d2      = np.zeros([self.aux.shape[0], self.aux.shape[1], self.aux.shape[2]], dtype='uint8')
             self.d2 = np.zeros([self.aux.shape[0], self.aux.shape[1], self.aux.shape[2]], dtype=np.float32)
-            index = [1, 0, 2]
+            index   = [1, 0, 2]
 
             for i in range(0, self.nChannels):
-                d2[..., i] = self.tools.normalize(self.aux[..., index[i]], 0, 255)
+                d2[..., i]      = self.tools.normalize(self.aux[..., index[i]], 0, 255)
                 self.d2[..., i] = self.tools.sanitize_for_display(self.aux[..., index[i]], dtype=np.float32)
 
             if self.nChannels == 2:
-                rgb = np.ones([d2.shape[0], d2.shape[1], 3], dtype='uint8')
+                rgb           = np.ones([d2.shape[0], d2.shape[1], 3], dtype='uint8')
                 rgb[..., 0:2] = d2
-                d2 = rgb
+                d2            = rgb
 
-            img = Image.fromarray(d2, mode='RGB')
+            img    = Image.fromarray(d2, mode='RGB')
             img_np = self.tools.sanitize_for_display(np.array(img), dtype=np.uint8)
 
             self.imv2_2.setImage(img_np, autoRange=False, autoLevels=False, autoHistogramRange=False)
@@ -1117,7 +1117,7 @@ class TomoVisWindow:
     def clearTomogramViews(self):
         """Clears the tomogram and both tomogram views (F-040) (visualizer.py:1257)."""
 
-        self.d2 = None
+        self.d2  = None
         self.aux = None
 
         self.imv2_1.clear()
@@ -1134,10 +1134,10 @@ class TomoVisWindow:
 
         if self.nChannels > 1 and self.allChMenu.isChecked() is True:
             target_view = self.imv1_2
-            image_item = self.imv1_2.imageItem
+            image_item  = self.imv1_2.imageItem
         else:
             target_view = self.imv1_1
-            image_item = self.imv1_1.imageItem
+            image_item  = self.imv1_1.imageItem
 
         clipped_roi = self.createClippedROI(target_view)
         if clipped_roi is None:
@@ -1253,13 +1253,13 @@ class TomoVisWindow:
 
         if d2toPlot is None:
             self.tab2_plotted = False
-            mv = self.tab2Plot.getFigure()
+            mv                = self.tab2Plot.getFigure()
             mv.clear()
             self.tab2Plot.draw()
             return
 
         self.rgbArray = None
-        self.d2Norm = None
+        self.d2Norm   = None
 
         extent = [self.x_view_min, self.x_view_max, self.z_view_range[0], self.z_view_range[1]]
 
@@ -1269,16 +1269,16 @@ class TomoVisWindow:
 
         if self.nChannels > 1 and self.allChMenu.isChecked() is True:
             self.rgbArray = np.zeros((d2toPlot.T[0].shape[0], d2toPlot.T[0].shape[1], 3))
-            rgbArray = np.zeros((d2toPlot.T[0].shape[0], d2toPlot.T[0].shape[1], 3), dtype='uint8')
+            rgbArray      = np.zeros((d2toPlot.T[0].shape[0], d2toPlot.T[0].shape[1], 3), dtype='uint8')
 
             for j in range(self.nChannels):
                 if self.tab2ChkBox1.isChecked() is True:
                     for i in range(d2toPlot.T.shape[-1]):
                         self.rgbArray[:, i, j] = self.tools.normalize_peak(d2toPlot[i, :, j].T)
-                        rgbArray[:, i, j] = 255 * self.rgbArray[:, i, j]
+                        rgbArray[:, i, j]      = 255 * self.rgbArray[:, i, j]
                 else:
                     self.rgbArray[..., j] = d2toPlot[..., j].T
-                    rgbArray[..., j] = self.tools.normalize(self.rgbArray[..., j], 0, 255)
+                    rgbArray[..., j]      = self.tools.normalize(self.rgbArray[..., j], 0, 255)
 
             plot.imshow(rgbArray, aspect='auto', extent=extent)
 
@@ -1298,7 +1298,7 @@ class TomoVisWindow:
                 self.d2Norm = d2toPlot.T
 
             cmap_obj = getattr(cm, self.tab2ComboBox.currentText())
-            cax = plot.imshow(self.d2Norm, cmap=cmap_obj, aspect='auto', extent=extent)
+            cax      = plot.imshow(self.d2Norm, cmap=cmap_obj, aspect='auto', extent=extent)
 
             if self.tab2SpinBox.isEnabled() is True:
                 x_line = float(self.tab2SpinBox.value())
@@ -1346,7 +1346,7 @@ class TomoVisWindow:
 
         if "cmap_name_tab2" in metadata_attrs:
             cmap_tab2 = str(metadata_attrs["cmap_name_tab2"])
-            idx = self.tab2ComboBox.findText(cmap_tab2)
+            idx       = self.tab2ComboBox.findText(cmap_tab2)
             if idx >= 0:
                 self.tab2ComboBox.setCurrentIndex(idx)
 
@@ -1400,7 +1400,7 @@ class TomoVisWindow:
     def tab1UpdateColormap(self):
         """Slicer Colormap: rebuilds the colour map and redraws (F-047) (visualizer.py:1537)."""
 
-        self.cmap = self.tab1ComboBox.currentIndex()
+        self.cmap  = self.tab1ComboBox.currentIndex()
         self.color = PgColorMap(np.linspace(0.0, 1.0, 256), self.tools.colortables(self.cmap)[1], self.cmap)
         if self.tab1ChkBox.isChecked() is True:
             self.valueChanged()
@@ -1472,7 +1472,7 @@ class TomoVisWindow:
     def computeLinePar(self):
         """Returns the ROI endpoints, angle and length from its origin and handles (Q-024) (visualizer.py:1605)."""
 
-        state = self.roi_1.getState()
+        state     = self.roi_1.getState()
         roi_pos_x = float(state['pos'][0])
         roi_pos_y = float(state['pos'][1])
 
@@ -1484,9 +1484,9 @@ class TomoVisWindow:
         Bx = float(h1.x()) + roi_pos_x
         By = float(h1.y()) + roi_pos_y
 
-        dx = Bx - Ax
-        dy = By - Ay
-        d = math.sqrt(dx ** 2 + dy ** 2)
+        dx    = Bx - Ax
+        dy    = By - Ay
+        d     = math.sqrt(dx ** 2 + dy ** 2)
         theta = math.atan2(dy, dx)
 
         return Ax, Ay, Bx, By, theta, d
@@ -1553,9 +1553,9 @@ class TomoVisWindow:
 
         x0, y0, x1, y1 = clipped
 
-        dx = x1 - x0
-        dy = y1 - y0
-        d_eff = math.sqrt(dx ** 2 + dy ** 2)
+        dx        = x1 - x0
+        dy        = y1 - y0
+        d_eff     = math.sqrt(dx ** 2 + dy ** 2)
         theta_eff = math.atan2(dy, dx)
 
         return x0, y0, x1, y1, theta_eff, d_eff
@@ -1576,12 +1576,12 @@ class TomoVisWindow:
         roi = PgLineSegmentRoiModel(
             [[x0, y0], [x1, y1]],
             self.boundary,
-            pen=((255, 255, 255, 0), 1),
-            hoverPen=((255, 255, 255, 0), 1),
-            handlePen=(255, 255, 255, 0),
-            handleHoverPen=(255, 255, 255, 0),
-            translateSnap=True,
-            removable=False
+            pen            = ((255, 255, 255, 0), 1),
+            hoverPen       = ((255, 255, 255, 0), 1),
+            handlePen      = (255, 255, 255, 0),
+            handleHoverPen = (255, 255, 255, 0),
+            translateSnap  = True,
+            removable      = False
         )
 
         target_view.addItem(roi)
@@ -1596,8 +1596,8 @@ class TomoVisWindow:
 
         _, _, _, _, theta_eff, _ = line
 
-        dx = math.cos(theta_eff)
-        dy = math.sin(theta_eff)
+        dx  = math.cos(theta_eff)
+        dy  = math.sin(theta_eff)
         eps = 1e-12
 
         if abs(dy) < eps:
@@ -1657,16 +1657,16 @@ class TomoVisWindow:
         """Copies the automatic x label and limits to the plotted ones (visualizer.py:1770)."""
 
         self.x_label_view = self.x_label
-        self.x_view_min = self.x_min
-        self.x_view_max = self.x_max
+        self.x_view_min   = self.x_min
+        self.x_view_max   = self.x_max
 
     def updateXAxisLimits(self):
         """Derives the automatic x label and limits (F-041) (visualizer.py:1775)."""
 
         if self.data is None:
             self.x_label = "Azimuth [m]"
-            self.x_min = 0.0
-            self.x_max = 1.0
+            self.x_min   = 0.0
+            self.x_max   = 1.0
             return
 
         nx = 0
@@ -1679,21 +1679,21 @@ class TomoVisWindow:
 
         if nx <= 0:
             self.x_label = "Azimuth [m]"
-            self.x_min = 0.0
-            self.x_max = 1.0
+            self.x_min   = 0.0
+            self.x_max   = 1.0
             return
 
         if self.tab1ChkBox.isChecked():
             self.x_label = "Azimuth [m]"
-            self.x_min = 0.0
-            self.x_max = (nx - 1) * self.x_res if nx > 1 else 0.0
+            self.x_min   = 0.0
+            self.x_max   = (nx - 1) * self.x_res if nx > 1 else 0.0
             return
 
         line = self.getEffectiveROILine()
         if line is None:
             self.x_label = "Azimuth [m]"
-            self.x_min = 0.0
-            self.x_max = 1.0
+            self.x_min   = 0.0
+            self.x_max   = 1.0
             return
 
         x0, y0, x1, y1, theta_eff, _ = line
@@ -1787,10 +1787,10 @@ class TomoVisWindow:
                 )
 
             if all(k in metadata_attrs for k in ["roi_Ax", "roi_Ay", "roi_Bx", "roi_By", "roi_pos_x", "roi_pos_y"]):
-                Ax = float(metadata_attrs["roi_Ax"])
-                Ay = float(metadata_attrs["roi_Ay"])
-                Bx = float(metadata_attrs["roi_Bx"])
-                By = float(metadata_attrs["roi_By"])
+                Ax    = float(metadata_attrs["roi_Ax"])
+                Ay    = float(metadata_attrs["roi_Ay"])
+                Bx    = float(metadata_attrs["roi_Bx"])
+                By    = float(metadata_attrs["roi_By"])
                 pos_x = float(metadata_attrs["roi_pos_x"])
                 pos_y = float(metadata_attrs["roi_pos_y"])
 
@@ -1861,12 +1861,12 @@ class TomoVisWindow:
             self.tab1QLineEdit5.text() != '' and self.tab1QLineEdit6.text() != '' and
             self.fieldsParse([self.tab1QLineEdit1.text(), self.tab1QLineEdit2.text(), self.tab1QLineEdit3.text(), self.tab1QLineEdit4.text(), self.tab1QLineEdit5.text(), self.tab1QLineEdit6.text()])):
 
-            Ax = float(self.tab1QLineEdit1.text())
-            Ay = float(self.tab1QLineEdit2.text())
-            angle = float(self.tab1QLineEdit3.text())
+            Ax     = float(self.tab1QLineEdit1.text())
+            Ay     = float(self.tab1QLineEdit2.text())
+            angle  = float(self.tab1QLineEdit3.text())
             length = float(self.tab1QLineEdit4.text())
-            pos_x = float(self.tab1QLineEdit5.text())
-            pos_y = float(self.tab1QLineEdit6.text())
+            pos_x  = float(self.tab1QLineEdit5.text())
+            pos_y  = float(self.tab1QLineEdit6.text())
 
             Bx = Ax + (length * math.cos(math.radians(angle)))
             By = Ay + (length * math.sin(math.radians(angle)))
@@ -1917,7 +1917,7 @@ class TomoVisWindow:
         mv.clear()
 
         x_phys = float(self.tab2SpinBox.value())
-        x_idx = self.xPhysicalToIndex(x_phys)
+        x_idx  = self.xPhysicalToIndex(x_phys)
 
         if self.nChannels > 1 and self.allChMenu.isChecked() is True:
             if getattr(self, "rgbArray", None) is None:
@@ -1929,8 +1929,8 @@ class TomoVisWindow:
                 line, = plot.plot(
                     z,
                     np.flipud(self.rgbArray[:, x_idx, j]),
-                    linewidth=3,
-                    label='Ch' + str(j + 1)
+                    linewidth = 3,
+                    label     = 'Ch' + str(j + 1)
                 )
                 plot.legend(handles=[line], fontsize=10)
 
@@ -1947,8 +1947,8 @@ class TomoVisWindow:
                 line, = plot.plot(
                     z,
                     np.flipud(self.rgbArray[:, x_idx, j]),
-                    linewidth=3,
-                    label='Ch' + str(j + 1)
+                    linewidth = 3,
+                    label     = 'Ch' + str(j + 1)
                 )
                 h.append(line)
 
@@ -2079,8 +2079,8 @@ class TomoVisWindow:
         zMaxSpin.setRange(-1e9, 1e9)
         zMaxSpin.setValue(float(self.z_view_range[1]))
 
-        fields = (xLabelEdit, zLabelEdit, xMinSpin, xMaxSpin, zMinSpin, zMaxSpin)
-        values = {"x_label": xLabelEdit.text(), "z_label": zLabelEdit.text(), "x_min": xMinSpin.value(), "x_max": xMaxSpin.value(), "z_min": zMinSpin.value(), "z_max": zMaxSpin.value()}
+        fields  = (xLabelEdit, zLabelEdit, xMinSpin, xMaxSpin, zMinSpin, zMaxSpin)
+        values  = {"x_label": xLabelEdit.text(), "z_label": zLabelEdit.text(), "x_min": xMinSpin.value(), "x_max": xMaxSpin.value(), "z_min": zMinSpin.value(), "z_max": zMaxSpin.value()}
         payload = {"title": "Axes Settings", "values": values, "decimals": 6, "range": [-1e9, 1e9], "step": 1.0}
 
         self.dialogs.request("axes", payload, lambda result: self.tab2AxesAccepted(result, *fields))
@@ -2119,9 +2119,9 @@ class TomoVisWindow:
             return
 
         self.x_label_view = xLabelEdit.text().strip() or "x"
-        self.z_label = zLabelEdit.text().strip() or "z"
-        self.x_view_min = x_min
-        self.x_view_max = x_max
+        self.z_label      = zLabelEdit.text().strip() or "z"
+        self.x_view_min   = x_min
+        self.x_view_max   = x_max
         self.z_view_range = [z_min, z_max]
 
         if self.tab2ChkBox3.isChecked():
@@ -2275,7 +2275,7 @@ class TomoVisWindow:
             "volume_rendered" : bool(self.volume_rendered),
         }
         for name in ("img", "d2", "aux", "d2Norm", "rgbArray", "z_axis", "data"):
-            value = getattr(self, name, None)
+            value                     = getattr(self, name, None)
             record[f"{name}_present"] = value is not None
             if value is not None:
                 record[f"{name}_shape"] = list(np.shape(value))

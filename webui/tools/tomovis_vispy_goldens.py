@@ -37,7 +37,7 @@ import os
 import sys
 import types
 from itertools import cycle
-from pathlib import Path
+from pathlib   import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -58,11 +58,11 @@ sys.path.insert(0, str(REPO / "webui"))
 sys.path.insert(0, str(options.tomovis.resolve()))
 
 import numpy as np
-from PyQt5 import QtWidgets
-from vispy import scene
+from PyQt5       import QtWidgets
+from vispy       import scene
 from vispy.color import BaseColormap, get_colormaps
-from vispy.util import keys
-from web_logger import WebLogger
+from vispy.util  import keys
+from web_logger  import WebLogger
 
 APP = QtWidgets.QApplication.instance() or QtWidgets.QApplication(sys.argv)
 
@@ -121,8 +121,8 @@ class VispyCallbackErrors:
         if policy in ("first", "reminders"):
             if key in registry:
                 registry[key] += 1
-                count      = registry[key]
-                this_print = None if policy == "first" or count != 2 ** int(np.log2(count)) else count
+                count          = registry[key]
+                this_print     = None if policy == "first" or count != 2 ** int(np.log2(count)) else count
             else:
                 registry[key] = 1
         if this_print == "full":
@@ -140,8 +140,8 @@ class VispyCallbackErrors:
             print(f"ERROR: Drawing node {node}: {error_type.__name__}: {error}")
             return
         cb, event = cb_event
-        owner = type(cb.__self__).__name__ if hasattr(cb, "__self__") else ""
-        name  = f"{owner}.{cb.__name__}" if owner else getattr(cb, "__name__", repr(cb))
+        owner     = type(cb.__self__).__name__ if hasattr(cb, "__self__") else ""
+        name      = f"{owner}.{cb.__name__}" if owner else getattr(cb, "__name__", repr(cb))
         if name == "SceneCanvas.on_draw":
             return
         cls.report(obj, repr(cb) + repr(event), name, str(event), print_callback_errors)
@@ -428,18 +428,18 @@ class ScriptScene:
         grid        = self.canvas.central_widget.add_grid()
         self.view   = grid.add_view(row=0, col=0, border_color=None)
 
-        self.vis_volume_1 = scene.visuals.Volume(volume_1, parent=self.view.scene, clim=(0.0, 1.0), threshold=0.5, relative_step_size=0.8)
-        self.vis_volume_2 = scene.visuals.Volume(volume_2, parent=self.view.scene, clim=(0.0, 1.0), threshold=0.5, relative_step_size=0.8)
+        self.vis_volume_1         = scene.visuals.Volume(volume_1, parent=self.view.scene, clim=(0.0, 1.0), threshold=0.5, relative_step_size=0.8)
+        self.vis_volume_2         = scene.visuals.Volume(volume_2, parent=self.view.scene, clim=(0.0, 1.0), threshold=0.5, relative_step_size=0.8)
         self.vis_volume_2.visible = False
 
-        fov = 60.0
+        fov                   = 60.0
         self.fly_camera       = scene.cameras.FlyCamera(parent=self.view.scene, fov=fov, name="Fly")
         self.turntable_camera = scene.cameras.TurntableCamera(parent=self.view.scene, fov=fov, name="Turntable")
         self.arcball_camera   = scene.cameras.ArcballCamera(parent=self.view.scene, fov=fov, name="Arcball")
         self.view.camera      = self.turntable_camera
 
-        nz, ny, nx  = volume_1.shape
-        self.center = (nx / 2, ny / 2, nz / 2)
+        nz, ny, nx                   = volume_1.shape
+        self.center                  = (nx / 2, ny / 2, nz / 2)
         self.turntable_camera.center = self.center
         self.arcball_camera.center   = self.center
         self.turntable_camera.set_range()
@@ -489,9 +489,9 @@ class ScriptScene:
     def place_axis_view(self) -> None:
         """Copy of the script's ``place_axis_view``."""
 
-        margin = 20
-        size   = 120
-        width, height = self.canvas.size
+        margin              = 20
+        size                = 120
+        width, height       = self.canvas.size
         self.axis_view.pos  = (width - size - margin, margin)
         self.axis_view.size = (size, size)
 
@@ -514,7 +514,7 @@ class ScriptScene:
         """Copy of the script's ``on_key_press``."""
 
         if event.text == "1":
-            camera_toggle = {self.fly_camera: self.turntable_camera, self.turntable_camera: self.arcball_camera, self.arcball_camera: self.fly_camera}
+            camera_toggle    = {self.fly_camera: self.turntable_camera, self.turntable_camera: self.arcball_camera, self.arcball_camera: self.fly_camera}
             self.view.camera = camera_toggle.get(self.view.camera, self.turntable_camera)
             print(f"Camera: {self.view.camera.name}")
             self.update_axis_view()
@@ -522,7 +522,7 @@ class ScriptScene:
             methods = ["mip", "translucent", "iso", "additive"]
             method  = methods[(methods.index(self.vis_volume_1.method) + 1) % 4]
             print("Volume rendering method:", method)
-            cmap = self.opaque_colormap if method in ["mip", "iso"] else self.translucent_colormap
+            cmap                     = self.opaque_colormap if method in ["mip", "iso"] else self.translucent_colormap
             self.vis_volume_1.method = method
             self.vis_volume_2.method = method
             self.vis_volume_1.cmap   = cmap
@@ -571,9 +571,9 @@ class ScriptScene:
         """Returns the scene record plus both visuals' method, colormap, threshold and visibility."""
 
         self.update_axis_view()
-        cameras = [self.turntable_camera, self.arcball_camera, self.fly_camera]
-        record  = recorder.scene_record(self.canvas, self.view, cameras, self.axis_view, self.axis_camera, self.axis, self.vis_volume_1, printed)
-        record["visuals"] = [{"method": v.method, "threshold": float(v.threshold), "visible": bool(v.visible), "clim": [float(c) for c in v.clim]} for v in (self.vis_volume_1, self.vis_volume_2)]
+        cameras             = [self.turntable_camera, self.arcball_camera, self.fly_camera]
+        record              = recorder.scene_record(self.canvas, self.view, cameras, self.axis_view, self.axis_camera, self.axis, self.vis_volume_1, printed)
+        record["visuals"]   = [{"method": v.method, "threshold": float(v.threshold), "visible": bool(v.visible), "clim": [float(c) for c in v.clim]} for v in (self.vis_volume_1, self.vis_volume_2)]
         record["colormaps"] = {"opaque": self.cmap_name(self.opaque_colormap), "translucent": self.cmap_name(self.translucent_colormap)}
         return record
 
@@ -585,8 +585,8 @@ class VispyScenarioBook:
     def drag(button: int, path: list, mods: list = ()) -> list:
         """Returns press, moves and release steps along ``path``."""
 
-        mods  = list(mods)
-        steps = [{"op": "press", "pos": path[0], "button": button, "buttons": [button], "mods": mods}]
+        mods   = list(mods)
+        steps  = [{"op": "press", "pos": path[0], "button": button, "buttons": [button], "mods": mods}]
         steps += [{"op": "move", "pos": pos, "buttons": [button], "mods": mods} for pos in path[1:]]
         steps.append({"op": "release", "pos": path[-1], "button": button, "buttons": [], "mods": mods})
         return steps
@@ -723,7 +723,7 @@ class VispyGoldenWriter:
     def script_volume(self) -> np.ndarray:
         """Returns a script-normalised volume built from the single-channel golden input."""
 
-        volume = self.volume_input("volume_single", "s02_volume_input").astype(np.float32)
+        volume     = self.volume_input("volume_single", "s02_volume_input").astype(np.float32)
         vmin, vmax = float(volume.min()), float(volume.max())
         return (volume - vmin) / (vmax - vmin)
 
@@ -764,10 +764,10 @@ class VispyGoldenWriter:
             self.scenario("script", ScriptScene(script), self.book.script(), script, "script"),
         ]
         document = {
-            "generator" : "webui/tools/tomovis_vispy_goldens.py",
-            "points"    : VispyStateRecorder.POINTS,
-            "axis_points": VispyStateRecorder.AXIS_POINTS,
-            "scenarios" : scenarios,
+            "generator"   : "webui/tools/tomovis_vispy_goldens.py",
+            "points"      : VispyStateRecorder.POINTS,
+            "axis_points" : VispyStateRecorder.AXIS_POINTS,
+            "scenarios"   : scenarios,
         }
         self.out.parent.mkdir(parents=True, exist_ok=True)
         self.out.write_text(json.dumps(document) + "\n")

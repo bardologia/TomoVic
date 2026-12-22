@@ -212,8 +212,8 @@ class FixtureWriter:
 
         path = self.root / "fusar_one_key_range.hd5"
         with h5py.File(path, "w") as h5f:
-            cube = SyntheticCube(13, self.BASE_SHAPE).amplitude()
-            dset = h5f.create_dataset("tomogram", data=cube)
+            cube                = SyntheticCube(13, self.BASE_SHAPE).amplitude()
+            dset                = h5f.create_dataset("tomogram", data=cube)
             dset.attrs["range"] = "[0.0, 45.0]"
         self._record(path.name, "one key, float32, range attribute only, no pixel spacings", cube, {"tomogram.range": "[0.0, 45.0]"})
 
@@ -236,7 +236,7 @@ class FixtureWriter:
             cube = SyntheticCube(14, self.SMALL_SHAPE).amplitude()
             h5f.create_dataset("DEM", data=np.zeros(self.SMALL_SHAPE[1:], dtype=np.float32))
             h5f.create_dataset("theta", data=np.ones(self.SMALL_SHAPE[1:], dtype=np.float32))
-            dset = h5f.create_dataset("tomogram", data=cube)
+            dset                = h5f.create_dataset("tomogram", data=cube)
             dset.attrs["range"] = "[-1.0, 1.0]"
         self._record(path.name, "the three layers PyRAT writes (DEM, theta, tomogram): the importer reads the one named tomogram, which is key index 2", cube, {"tomogram.range": "[-1.0, 1.0]"})
 
@@ -280,7 +280,7 @@ class FixtureWriter:
         np.save(self.root / "npy_float64.npy", cube)
         self._record("npy_float64.npy", "float64 single channel", cube, {})
 
-        cube = SyntheticCube(33, (12, 20, 16)).complex()
+        cube            = SyntheticCube(33, (12, 20, 16)).complex()
         cube[3, 5, 7]   = complex(np.nan, 0.0)
         cube[6, 2, 9]   = complex(np.inf, 0.0)
         cube[8, 11, 3]  = complex(0.0, -np.inf)
@@ -382,10 +382,10 @@ class RealisticCube:
         path   = self.root / "realistic_traun_hv.hd5"
 
         with h5py.File(path, "w") as h5f:
-            dset = h5f.create_dataset("tomogram", data=crop)
+            dset                = h5f.create_dataset("tomogram", data=crop)
             dset.attrs["range"] = self.HEIGHT_RANGE
-            h5f.attrs["ps_az"] = self.PS_AZ
-            h5f.attrs["ps_rg"] = self.PS_RG
+            h5f.attrs["ps_az"]  = self.PS_AZ
+            h5f.attrs["ps_rg"]  = self.PS_RG
         return path
 
     def write_rgb(self) -> Path:

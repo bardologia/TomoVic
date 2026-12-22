@@ -256,8 +256,8 @@ class DatasetBridge:
             records  = sorted(self.workspace.records.values(), key=lambda record: record.opened_at, reverse=True)
             datasets = []
             for record in records:
-                group   = "workspace" if record.imported else "other folders"
-                payload = self.payload(record)
+                group                 = "workspace" if record.imported else "other folders"
+                payload               = self.payload(record)
                 payload["under_base"] = root is not None and Path(record.id).is_relative_to(root)
                 payload["strip"]      = {"id": record.id, "run": record.name, "group": group, "stamp": ""}
                 datasets.append(payload)

@@ -223,7 +223,7 @@ class ProcessingConfig:
     def __post_init__(self) -> None:
         """Names the run subdirectory from the tomogram tag and current timestamp."""
         if self.paths.run_subdirectory is None:
-            timestamp = RunTag.now()
+            timestamp                   = RunTag.now()
             self.paths.run_subdirectory = f"run_{self.tomogram_tag}_{timestamp}"
 
 @dataclass

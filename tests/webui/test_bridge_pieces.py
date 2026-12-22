@@ -389,8 +389,8 @@ class Messages:
     def other_footprint(case) -> tuple:
         """A geocoded run whose crop spans another footprint."""
 
-        run_dir = case.run(with_geo=True)
-        layout  = json.loads((run_dir / "data" / "dataset.json").read_text())
+        run_dir               = case.run(with_geo=True)
+        layout                = json.loads((run_dir / "data" / "dataset.json").read_text())
         layout["global_crop"] = [0, 4, 0, N_RG]
         (run_dir / "data" / "dataset.json").write_text(json.dumps(layout))
         return "geometry", {"run": str(run_dir)}, f"run_a covers 4 x {N_RG} pixels but cube.npy is {N_AZ} x {N_RG}; geometry can only be copied from a run with the same footprint."
@@ -448,7 +448,7 @@ def test_runs_are_never_written(tmp_path):
 def test_adds_wait_for_preparation_and_for_a_cube_load(tmp_path):
     """409 while the import is preparing and while the Cube page is loading it."""
 
-    harness = BridgeHarness(tmp_path, start=False)
+    harness                 = BridgeHarness(tmp_path, start=False)
     harness.bridge.preparer = StalledPreparer(harness.workspace, harness.logger, harness.bridge.prepared)
     harness.bridge.start()
     harness.bridge.tomovis_imported("window-a", "npy", str(INPUTS / "npy_real.npy"))

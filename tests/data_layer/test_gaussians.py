@@ -84,7 +84,7 @@ def test_evaluate_batch_sums_components():
 
 def test_evaluate_slice_matches_manual():
     """Verifies the single-height slice evaluation matches the analytic value per pixel."""
-    params = np.zeros((6, 2, 2), dtype=np.float32)
+    params    = np.zeros((6, 2, 2), dtype=np.float32)
     params[0] = 2.0
     params[1] = 1.0
     params[2] = 2.0
@@ -117,10 +117,10 @@ def test_evaluate_pixel_peak_values():
 
 def test_reconstruct_batch_shape_and_dtype():
     """Verifies batch reconstruction returns float32 curves of shape (batch, heights)."""
-    gauss = np.zeros((4, 2, 3), dtype=np.float32)
+    gauss          = np.zeros((4, 2, 3), dtype=np.float32)
     gauss[:, :, 0] = 1.0
     gauss[:, :, 2] = 1.0
-    x = np.linspace(-3.0, 3.0, 50).astype(np.float32)
+    x              = np.linspace(-3.0, 3.0, 50).astype(np.float32)
 
     out = GaussianReconstructor.reconstruct_batch(gauss, x)
 
@@ -151,10 +151,10 @@ def test_evaluate_slice_on_real_parameters(parameters, param_extraction_meta):
 @pytest.mark.real_data
 def test_evaluate_pixel_on_real_parameters(parameters, param_extraction_meta):
     """Verifies a real pixel's components sum to the finite total curve."""
-    k_max  = param_extraction_meta["k_max"]
+    k_max        = param_extraction_meta["k_max"]
     h_min, h_max = param_extraction_meta["height_range"]
-    h      = np.linspace(h_min, h_max, 100)
-    params = np.asarray(parameters[:, 0, 0]).astype(np.float32)
+    h            = np.linspace(h_min, h_max, 100)
+    params       = np.asarray(parameters[:, 0, 0]).astype(np.float32)
 
     total, comps = GaussianMixture.evaluate_pixel(params, h, n_gaussians=k_max)
 

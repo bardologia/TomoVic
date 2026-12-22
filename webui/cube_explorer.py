@@ -26,15 +26,15 @@ import time
 import traceback
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime      import datetime
-from email.message import EmailMessage
-from pathlib       import Path
+from datetime           import datetime
+from email.message      import EmailMessage
+from pathlib            import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 
 from catalog_roots                  import CatalogRoots, RunScanner
 from globe_drape                    import FootprintImage
@@ -273,8 +273,8 @@ class LoadProgress:
     def advance(self, path: Path, n_bytes: int) -> None:
         """Books bytes of one file as read and publishes the fraction done."""
         with self.lock:
-            key        = str(path)
-            self.done += int(n_bytes)
+            key                 = str(path)
+            self.done          += int(n_bytes)
             self.files[key][0] += int(n_bytes)
             if self.files[key][0] >= self.files[key][1]:
                 del self.files[key]
@@ -519,7 +519,7 @@ class StampReader:
         if not path.is_file():
             raise FileNotFoundError(f"config_state.json missing in {self.run_dir / 'meta'}; rerun preprocessing to regenerate it")
 
-        state = json.loads(path.read_text(encoding="utf-8"))
+        state     = json.loads(path.read_text(encoding="utf-8"))
         low, high = state["tomogram_config"]["height_range"]
         return float(low), float(high)
 
@@ -852,9 +852,9 @@ class CubeExplorer:
 
         sources = {}
         for source, entry in entries.items():
-            order   = np.argsort(entry["x_axis"])
-            heights = np.asarray(entry["x_axis"])[order]
-            values  = entry["cube"][:, az, rg][order]
+            order           = np.argsort(entry["x_axis"])
+            heights         = np.asarray(entry["x_axis"])[order]
+            values          = entry["cube"][:, az, rg][order]
             sources[source] = {"heights": heights.tolist(), "values": values.astype(float).tolist()}
 
         return {"ok": True, "az": az, "rg": rg, "sources": sources}
@@ -909,11 +909,11 @@ class CubeExplorer:
             return None
 
         n_elev, n_az, n_rg = entry["cube"].shape
-        az = int(np.clip(az, 0, n_az - 1))
-        rg = int(np.clip(rg, 0, n_rg - 1))
+        az                 = int(np.clip(az, 0, n_az - 1))
+        rg                 = int(np.clip(rg, 0, n_rg - 1))
 
         data, heights, vmin, vmax = self._cut(entry, axis, az, rg, space)
-        track = self._slice_dem_track(cube_id, axis, az, rg) if dem else None
+        track                     = self._slice_dem_track(cube_id, axis, az, rg) if dem else None
 
         return self._cut_png(entry, data, heights, vmin, vmax, cmap, track)
 
@@ -946,12 +946,12 @@ class CubeExplorer:
 
         if space == "normalized":
             if entry.get("diverging"):
-                peak = float(np.nanmax(np.abs(data))) if np.isfinite(data).any() else 0.0
-                data = data / (peak if peak > 1e-12 else 1.0)
+                peak       = float(np.nanmax(np.abs(data))) if np.isfinite(data).any() else 0.0
+                data       = data / (peak if peak > 1e-12 else 1.0)
                 vmin, vmax = -1.0, 1.0
             else:
-                peak = float(np.nanmax(data)) if np.isfinite(data).any() else 0.0
-                data = data / (peak if peak > 1e-12 else 1.0)
+                peak       = float(np.nanmax(data)) if np.isfinite(data).any() else 0.0
+                data       = data / (peak if peak > 1e-12 else 1.0)
                 vmin, vmax = 0.0, 1.0
         else:
             vmin, vmax = entry["vmin"], entry["vmax"]
@@ -1092,7 +1092,7 @@ class CubeExplorer:
         block   = np.asarray(cube[:, ::strides[1], ::strides[2]], dtype=np.float32)[::strides[0]]
 
         if entry.get("diverging"):
-            peak = max(abs(entry["vmin"]), abs(entry["vmax"]), 1e-12)
+            peak       = max(abs(entry["vmin"]), abs(entry["vmax"]), 1e-12)
             vmin, vmax = -peak, peak
         else:
             vmin, vmax = float(entry["vmin"]), float(entry["vmax"])
@@ -1476,13 +1476,13 @@ class CubeExplorer:
             return None
 
         n_elev, n_az, n_rg = entry["cube"].shape
-        points = self._clip_points(points, n_az, n_rg)
+        points             = self._clip_points(points, n_az, n_rg)
         if points is None:
             return None
 
-        az_idx, rg_idx = self._path_indices(points)
+        az_idx, rg_idx            = self._path_indices(points)
         data, heights, vmin, vmax = self._transect_cut(entry, az_idx, rg_idx, space)
-        track = self._transect_dem_track(cube_id, az_idx, rg_idx) if dem else None
+        track                     = self._transect_dem_track(cube_id, az_idx, rg_idx) if dem else None
 
         return self._cut_png(entry, data, heights, vmin, vmax, cmap, track)
 
@@ -1517,16 +1517,16 @@ class CubeExplorer:
             return {"ok": False, "error": "a transect needs at least two distinct points"}
 
         (az0, rg0), (az1, rg1) = points[0], points[-1]
-        via     = f"_via{len(points) - 2}" if len(points) > 2 else ""
-        rel     = Path("figures") / "cube_transects" / f"az{az0:04d}_rg{rg0:04d}_to_az{az1:04d}_rg{rg1:04d}{via}"
-        out_dir = reader.save_dir / rel
+        via                    = f"_via{len(points) - 2}" if len(points) > 2 else ""
+        rel                    = Path("figures") / "cube_transects" / f"az{az0:04d}_rg{rg0:04d}_to_az{az1:04d}_rg{rg1:04d}{via}"
+        out_dir                = reader.save_dir / rel
 
         az_idx, rg_idx = self._path_indices(points)
         track          = self._transect_dem_track(cube_id, az_idx, rg_idx) if dem else None
 
         files = []
         for source in meta["sources"]:
-            entry = entries[source]
+            entry                     = entries[source]
             data, heights, vmin, vmax = self._transect_cut(entry, az_idx, rg_idx, space)
             if track is not None:
                 data, heights = self._terrain_shift(data, heights, track, fill=self._terrain_fill(entry, vmin))
@@ -1644,7 +1644,7 @@ class CubeExplorer:
         files = []
         for source in meta["sources"]:
             for axis in ("range", "azimuth"):
-                track = tracks.get(axis)
+                track                     = tracks.get(axis)
                 data, heights, vmin, vmax = self._cut(entries[source], axis, az, rg, space)
                 if track is not None:
                     data, heights = self._terrain_shift(data, heights, track, fill=self._terrain_fill(entries[source], vmin))
@@ -1695,9 +1695,9 @@ class CubeExplorer:
         if space != "normalized":
             return data, entry["vmin"], entry["vmax"]
 
-        peak = np.abs(data).max(axis=0, keepdims=True) if entry.get("diverging") else data.max(axis=0, keepdims=True)
-        safe = np.where(peak > 1e-12, peak, 1.0)
-        data = (data / safe).astype(np.float32)
+        peak       = np.abs(data).max(axis=0, keepdims=True) if entry.get("diverging") else data.max(axis=0, keepdims=True)
+        safe       = np.where(peak > 1e-12, peak, 1.0)
+        data       = (data / safe).astype(np.float32)
         vmin, vmax = (-1.0, 1.0) if entry.get("diverging") else (0.0, 1.0)
         return data, vmin, vmax
 
@@ -2445,7 +2445,7 @@ class CubeExplorer:
         if start < 0 or look.size != n_rg:
             raise ValueError(f"{field_path} covers range indices [{field.range_start}, {field.range_start + field.n_range}) but the tomogram needs [{start + field.range_start}, {start + field.range_start + n_rg})")
 
-        incidence = float(np.mean(look))
+        incidence                = float(np.mean(look))
         spacing["incidence_deg"] = float(np.degrees(incidence))
         spacing["ground_rg"]     = spacing["rg"] / math.sin(incidence)
         return spacing
@@ -3151,7 +3151,7 @@ class SliceCollector:
             if absent:
                 raise ValueError(f"basket entry {entry} lacks {absent}")
 
-            item = {key: str(entry[key]) for key in self.ITEM_KEYS}
+            item                   = {key: str(entry[key]) for key in self.ITEM_KEYS}
             item["az"], item["rg"] = int(entry["az"]), int(entry["rg"])
 
             if item["source"] not in self.SOURCES:

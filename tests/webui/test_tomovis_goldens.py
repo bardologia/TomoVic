@@ -32,7 +32,7 @@ import h5py
 import numpy as np
 import pytest
 
-from tests.webui.conftest import REPO_ROOT
+from tests.webui.conftest  import REPO_ROOT
 from tomovis.figure_host   import TomoVisRc
 from tomovis.window        import TomoVisWindow
 from web_logger            import WebLogger
@@ -415,7 +415,7 @@ class GoldenComparison:
     def attributes(self, label: str, window: TomoVisWindow, golden: dict) -> None:
         """Compares the window attributes."""
 
-        mine = window.attributes()
+        mine         = window.attributes()
         mine["bins"] = SnapshotProbe.plain(getattr(window, "bins", None))
         for name, value in golden.items():
             if name == "data_summary":
@@ -602,9 +602,9 @@ def test_numeric_hd5_attributes_import_with_the_d2_parser(tmp_path):
 def test_four_channel_cube_imports_as_three_channels(tmp_path):
     """E-005: a 4-channel npy import keeps channels 0, 1, 3 with nChannels 3, as import_four_channels_as_three injects it."""
 
-    replay, differences = replay_scenario("import_npy_channels_4", tmp_path)
-    target              = GoldenFile("import_four_channels_as_three")
-    compare             = GoldenComparison(target)
+    replay, differences            = replay_scenario("import_npy_channels_4", tmp_path)
+    target                         = GoldenFile("import_four_channels_as_three")
+    compare                        = GoldenComparison(target)
     replay.dialogs, replay.printed = [], []
 
     compare.step("4-channel import vs injected", replay, dict(target.steps[1], action="inject"), False, compare_dialogs=False)

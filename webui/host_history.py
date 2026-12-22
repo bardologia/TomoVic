@@ -74,7 +74,7 @@ class HostHistoryLog(BucketedTelemetryLog):
         try:
             for line in open("/proc/net/dev").read().splitlines()[2:]:
                 name, _, counters = line.partition(":")
-                name = name.strip()
+                name              = name.strip()
                 if name == "lo" or not counters:
                     continue
                 fields = counters.split()

@@ -105,7 +105,7 @@ def server(tmp_path):
     httpd    = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
     bridge.start()
     httpd.router = RequestRouter(logger, [TomoVisRouter(sessions, TomoVisImportWatch(bridge, logger), logger)])
-    worker   = threading.Thread(target=httpd.serve_forever, daemon=True)
+    worker       = threading.Thread(target=httpd.serve_forever, daemon=True)
     worker.start()
     try:
         yield TomoVisClient(httpd.server_address[1]), logger, sessions
@@ -124,8 +124,8 @@ def test_session_event_and_envelope_layout(server):
 
     assert (request["kind"], request["title"], request["filters"]) == ("file", "Open File", ["Numpy (*.npy)"])
 
-    status, raw = client.post("event", {"sid": sid, "seq": 7, "event": {"type": "dialog_result", "token": request["token"], "accepted": True, "path": str(INPUTS / "npy_real.npy")}})
-    length      = struct.unpack("<I", raw[4:8])[0]
+    status, raw   = client.post("event", {"sid": sid, "seq": 7, "event": {"type": "dialog_result", "token": request["token"], "accepted": True, "path": str(INPUTS / "npy_real.npy")}})
+    length        = struct.unpack("<I", raw[4:8])[0]
     header, blobs = client.unpack(raw)
 
     assert status == 200 and raw[:4] == b"TVE1"
@@ -195,7 +195,7 @@ def test_matplotlib_window_export(server):
     sid          = client.session()
     plot         = {"curves": [{"x": [0, 1, 2], "y": [1, 3, 2], "pen": {"color": [1, 1, 1, 1], "width": 1, "style": "solid"}, "symbol": None, "symbolSize": 10, "symbolPen": [0.8, 0.8, 0.8, 1], "symbolBrush": [0.4, 0.4, 0.4, 1]}], "xlabel": "x", "ylabel": "y", "title": "", "xrange": [0, 2], "yrange": [1, 3]}
 
-    status, raw = client.post("figure", {"sid": sid, "figure": "export:1", "op": "export_matplotlib", "plot": plot})
+    status, raw   = client.post("figure", {"sid": sid, "figure": "export:1", "op": "export_matplotlib", "plot": plot})
     header, blobs = client.unpack(raw)
 
     assert status == 200 and header["figure"] == "export:1"

@@ -48,7 +48,7 @@ class LaunchLayout:
     TEMPLATES = {}
 
     LAYOUTS = {
-        "pre_process": {
+        "pre_process"                  : {
             "sections": [
                 {"key": "config", "title": "Configuration", "panels": [
                     {"kind": "fields", "groups": [
@@ -61,7 +61,7 @@ class LaunchLayout:
                 ]},
             ],
         },
-        "extract_params": {
+        "extract_params"               : {
             "sections": [
                 {"key": "config", "title": "Configuration", "panels": [
                     {"kind": "fields", "groups": [
@@ -104,7 +104,7 @@ class LaunchLayout:
                 ]},
             ],
         },
-        "extract_polarimetry": {
+        "extract_polarimetry"          : {
             "sections": [
                 {"key": "config", "title": "Configuration", "panels": [
                     {"kind": "fields", "groups": [
@@ -118,7 +118,7 @@ class LaunchLayout:
                 ]},
             ],
         },
-        "analyze_preprocessing": {
+        "analyze_preprocessing"        : {
             "sections": [
                 {"key": "config", "title": "Configuration", "panels": [
                     {"kind": "fields", "groups": [
@@ -130,7 +130,7 @@ class LaunchLayout:
                 ]},
             ],
         },
-        "analyze_param_extraction": {
+        "analyze_param_extraction"     : {
             "sections": [
                 {"key": "config", "title": "Configuration", "panels": [
                     {"kind": "fields", "groups": [
@@ -143,7 +143,7 @@ class LaunchLayout:
                 ]},
             ],
         },
-        "compare_preprocessing_trials": {
+        "compare_preprocessing_trials" : {
             "sections": [
                 {"key": "config", "title": "Configuration", "panels": [
                     {"kind": "fields", "groups": [
@@ -482,7 +482,7 @@ class LaunchLayout:
 
         legacy = layout.get("legacy")
         if legacy:
-            section_keys = {section["key"] for section in layout["sections"]}
+            section_keys     = {section["key"] for section in layout["sections"]}
             unknown_sections = sorted(set(legacy["sections"]) - section_keys)
             unknown_expose   = sorted(set(legacy["expose"]) - known)
             unknown_preset   = sorted(set(legacy["preset"]) - known)

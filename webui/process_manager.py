@@ -61,11 +61,11 @@ class JobStream:
         Args:
             logger : Console logger for truncation warnings.
         """
-        self.logger      = logger
-        self.buffer      = deque(maxlen=4000)
-        self.subscribers = []
-        self.dropped     = 0
-        self.lock        = threading.Lock()
+        self.logger        = logger
+        self.buffer        = deque(maxlen=4000)
+        self.subscribers   = []
+        self.dropped       = 0
+        self.lock          = threading.Lock()
         self.event_counter = 0
 
     def publish(self, event: dict) -> None:
@@ -76,7 +76,7 @@ class JobStream:
         """
         with self.lock:
             self.event_counter += 1
-            event["id"] = self.event_counter
+            event["id"]         = self.event_counter
             self.buffer.append(event)
             overflowed = 0
             for sub in list(self.subscribers):
@@ -1009,10 +1009,10 @@ class ProcessManager:
             name = args[index][2:]
             if index + 1 < len(args) and not args[index + 1].startswith("--"):
                 overrides[name] = args[index + 1]
-                index += 2
+                index          += 2
             else:
                 overrides[name] = "True"
-                index += 1
+                index          += 1
         return overrides
 
     def _pid_log_path(self, pid: int) -> Path | None:

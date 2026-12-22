@@ -12,7 +12,7 @@ def main() -> None:
     """Parses the CLI overrides, logs the queue and runs preprocessing inference."""
     EnvironmentPinner.threads()
 
-    from configuration.sar.processing_config           import PreprocessInferenceConfig
+    from configuration.sar.processing_config            import PreprocessInferenceConfig
     from pipelines.processing.generation.inference      import PreprocessingInferenceScheduler
     from tools.runtime.config_cli                       import ConfigCli
     from tools.monitoring.logger                        import Logger

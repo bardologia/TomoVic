@@ -121,9 +121,9 @@ class PgAffineSlice:
         if order == 0:
             xinds = np.round(x).astype(int)
             for ax in range(md):
-                mask = (xinds[..., ax] >= 0) & (xinds[..., ax] <= data.shape[ax] - 1)
+                mask                  = (xinds[..., ax] >= 0) & (xinds[..., ax] <= data.shape[ax] - 1)
                 xinds[..., ax][~mask] = 0
-                totalMask &= mask
+                totalMask            &= mask
             result = data[tuple([xinds[..., i] for i in range(xinds.shape[-1])])]
 
         else:
@@ -133,7 +133,7 @@ class PgAffineSlice:
             indexes   = np.concatenate([xmin[np.newaxis, ...], xmax[np.newaxis, ...]])
             fieldInds = []
             for ax in range(md):
-                mask = (xmin[..., ax] >= 0) & (x[..., ax] <= data.shape[ax] - 1)
+                mask       = (xmin[..., ax] >= 0) & (x[..., ax] <= data.shape[ax] - 1)
                 totalMask &= mask
 
                 mask &= (xmax[..., ax] < data.shape[ax])

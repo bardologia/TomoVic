@@ -16,8 +16,8 @@ from scipy.ndimage import binary_fill_holes
 
 from globe_drape import FootprintImage
 
-PIXEL_M = 10.0
-LON0, LAT0 = 12.6, 47.8
+PIXEL_M       = 10.0
+LON0, LAT0    = 12.6, 47.8
 M_PER_DEG_LON = FootprintImage.METRES_PER_DEG_LON * np.cos(np.radians(LAT0))
 M_PER_DEG_LAT = FootprintImage.METRES_PER_DEG_LAT
 
@@ -48,7 +48,7 @@ class RotatedGeocoder:
 
 def _image(n_az: int, n_rg: int) -> np.ndarray:
     """Returns an image whose red channel encodes the azimuth row and green the range column."""
-    image = np.zeros((n_az, n_rg, 3), dtype=np.float32)
+    image         = np.zeros((n_az, n_rg, 3), dtype=np.float32)
     image[..., 0] = np.linspace(0.0, 1.0, n_az)[:, None]
     image[..., 1] = np.linspace(0.0, 1.0, n_rg)[None, :]
     return image
@@ -60,7 +60,7 @@ def test_rotated_footprint_is_north_up_and_transparent_outside(tmp_path):
     dem        = np.full((n_az, n_rg), 500.0)
     resampler  = FootprintImage(RotatedGeocoder(45.0), dem, 0, 0)
 
-    rgba, rect = resampler.render(_image(n_az, n_rg), 128, (1, 1))
+    rgba, rect               = resampler.render(_image(n_az, n_rg), 128, (1, 1))
     west, south, east, north = rect
 
     assert rgba.shape[2] == 4 and rgba.shape[1] == 128
@@ -72,9 +72,9 @@ def test_rotated_footprint_is_north_up_and_transparent_outside(tmp_path):
     assert west <= lon.min() and east >= lon.max() and south <= lat.min() and north >= lat.max()
 
     rows_with_colour = np.where(rgba[..., 3].max(axis=1) == 255)[0]
-    top_row = rgba[rows_with_colour[0]]
-    cols    = np.where(top_row[:, 3] == 255)[0]
-    top_pixel = top_row[cols[len(cols) // 2]]
+    top_row          = rgba[rows_with_colour[0]]
+    cols             = np.where(top_row[:, 3] == 255)[0]
+    top_pixel        = top_row[cols[len(cols) // 2]]
     assert top_pixel[0] > 200 and top_pixel[1] > 200
 
 

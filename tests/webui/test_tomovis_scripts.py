@@ -6,7 +6,7 @@ import h5py
 import numpy as np
 import pytest
 
-from tests.webui.conftest import REPO_ROOT
+from tests.webui.conftest  import REPO_ROOT
 from tomovis.scripts       import SlicerMatplotlibScript, VolumeRenderingScript
 from tomovis.window        import TomoVisConsole
 from web_logger            import WebLogger

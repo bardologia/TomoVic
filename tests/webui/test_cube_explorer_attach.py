@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 
 from cube_explorer import CubeExplorer
 from web_logger    import WebLogger
@@ -186,8 +186,8 @@ def test_transect_cut_geometry(tmp_path):
     """Checks the transect cut spans the longer axis, carries the full height range in metres and starts at the cube corner."""
     explorer, cube_id = loaded_run(tmp_path)
 
-    entry = explorer._entry(cube_id, "full")
-    az_idx, rg_idx = explorer._path_indices([(0, 0), (N_AZ - 1, N_RG - 1)])
+    entry                     = explorer._entry(cube_id, "full")
+    az_idx, rg_idx            = explorer._path_indices([(0, 0), (N_AZ - 1, N_RG - 1)])
     data, heights, vmin, vmax = explorer._transect_cut(entry, az_idx, rg_idx, "physical")
 
     assert data.shape == (N_ELEV, max(N_AZ, N_RG))

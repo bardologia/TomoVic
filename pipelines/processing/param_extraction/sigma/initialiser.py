@@ -62,9 +62,9 @@ class PeakInitialiser:
             shape (chunk_N, K).
         """
         chunk_N, H = raw_chunk.shape
-        amps = np.zeros((chunk_N, K), dtype=np.float32)
-        mus  = np.zeros((chunk_N, K), dtype=np.float32)
-        sigs = np.full ((chunk_N, K), sigma_guess, dtype=np.float32)
+        amps       = np.zeros((chunk_N, K), dtype=np.float32)
+        mus        = np.zeros((chunk_N, K), dtype=np.float32)
+        sigs       = np.full ((chunk_N, K), sigma_guess, dtype=np.float32)
 
         for n in range(chunk_N):
             raw  = raw_chunk[n]
@@ -85,15 +85,15 @@ class PeakInitialiser:
                     extra    = []
 
                     for p in peaks:
-                        lo = max(0, p - min_dist)
-                        hi = min(H, p + min_dist + 1)
+                        lo              = max(0, p - min_dist)
+                        hi              = min(H, p + min_dist + 1)
                         residual[lo:hi] = 0.0
 
                     for _ in range(K - len(peaks)):
                         ei = int(np.argmax(residual))
                         extra.append(ei)
-                        lo = max(0, ei - min_dist)
-                        hi = min(H, ei + min_dist + 1)
+                        lo              = max(0, ei - min_dist)
+                        hi              = min(H, ei + min_dist + 1)
                         residual[lo:hi] = 0.0
 
                     idxs = np.concatenate([peaks, np.array(extra, dtype=int)])

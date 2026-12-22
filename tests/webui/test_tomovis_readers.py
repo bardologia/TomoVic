@@ -18,7 +18,7 @@ import h5py
 import numpy as np
 import pytest
 
-from tests.webui.conftest import REPO_ROOT
+from tests.webui.conftest  import REPO_ROOT
 from tomovis.cube_readers  import CubeReaders, H5Attributes
 from tomovis.window        import TomoVisWindow
 from web_logger            import WebLogger

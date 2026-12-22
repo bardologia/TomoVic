@@ -138,7 +138,7 @@ class DatasetBrowser:
                     "n_seeds"        : 0,
                 }
 
-            unit = units[parent]
+            unit                   = units[parent]
             unit["has_checkpoint"] = unit["has_checkpoint"] and entry["has_checkpoint"]
             unit["has_inference"]  = unit["has_inference"] and entry["has_inference"]
             unit["n_seeds"]       += 1

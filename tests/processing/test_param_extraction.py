@@ -1295,7 +1295,7 @@ def test_r2_statistics_count_fitted_pixels_with_a_constant_reference(logger, tmp
     height_axis = np.linspace(HEIGHT_RANGE[0], HEIGHT_RANGE[1], n_elev, dtype=np.float32)
     profile     = np.exp(-0.5 * ((height_axis - 30.0) / 6.0) ** 2).astype(np.float32)
 
-    tomogram = np.tile(profile[:, None, None], (1, n_az, n_rg)).astype(np.complex64)
+    tomogram          = np.tile(profile[:, None, None], (1, n_az, n_rg)).astype(np.complex64)
     tomogram[:, 0, 0] = 0.0
 
     params = np.zeros((3 * K_MAX, n_az, n_rg), dtype=np.float32)
@@ -1516,7 +1516,7 @@ def test_aliasing_curve_matches_the_broadcast_fraction(tmp_path, logger):
 @pytest.mark.parametrize("n_pixels", [250_000, 399_999, 400_001, 1_000_000])
 def test_pixel_subsample_never_exceeds_the_quantile_cap(tmp_path, logger, n_pixels):
     """Verifies the pixel subsample stays within the quantile-computation cap for any pixel count."""
-    analyzer = _resolution_analyzer(tmp_path, logger)
+    analyzer                = _resolution_analyzer(tmp_path, logger)
     analyzer.table.n_pixels = n_pixels
 
     assert analyzer.pixel_subsample().shape[0] <= ResolutionAnalyzer.MAX_QUANTILE_PIXELS

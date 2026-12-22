@@ -90,11 +90,11 @@ class ContentionMonitor:
         self.throttle   = throttle
         self.politeness = politeness
         self.lock       = threading.Lock()
-        self.uid      = os.getuid()
-        self.page     = os.sysconf("SC_PAGE_SIZE")
-        self.cores    = os.cpu_count() or 1
-        self.device   = self._resolve_device()
-        self.sources  = {"psi": UserSlices.host_available(), "cgroup": UserSlices.available(), "slice": UserSlices.self_slice_uid() == self.uid, "device": self.device}
+        self.uid        = os.getuid()
+        self.page       = os.sysconf("SC_PAGE_SIZE")
+        self.cores      = os.cpu_count() or 1
+        self.device     = self._resolve_device()
+        self.sources    = {"psi": UserSlices.host_available(), "cgroup": UserSlices.available(), "slice": UserSlices.self_slice_uid() == self.uid, "device": self.device}
 
         self.signals   = {}
         self.active    = {}
@@ -650,9 +650,9 @@ class ContentionMonitor:
 
         self.last_nuke   = now
         self.nuke_streak = 0
-        detail  = reasons[0] if reasons else "severe self-caused stall"
-        result  = self.nuke.nuke()
-        message = f"AUTO-NUKE fired after {self.NUKE_SUSTAIN * self.INTERVAL:.0f}s slowing other users ({detail}); terminated {result.get('signalled', 0)}, force-killed {result.get('killed', 0)}"
+        detail           = reasons[0] if reasons else "severe self-caused stall"
+        result           = self.nuke.nuke()
+        message          = f"AUTO-NUKE fired after {self.NUKE_SUSTAIN * self.INTERVAL:.0f}s slowing other users ({detail}); terminated {result.get('signalled', 0)}, force-killed {result.get('killed', 0)}"
 
         with self.lock:
             self.events.append({"kind": "auto_nuke", "level": "danger", "message": message, "time": datetime.now().isoformat(timespec="seconds")})

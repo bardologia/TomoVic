@@ -84,8 +84,8 @@ class FootprintImage:
         lat         = np.asarray(lat, dtype=np.float64)
 
         scale_lon, scale_lat = self._local_frame(lon[3:], lat[3:])
-        x = lon * scale_lon
-        y = lat * scale_lat
+        x                    = lon * scale_lon
+        y                    = lat * scale_lat
 
         spacing_az = max(float(math.hypot(x[1] - x[0], y[1] - y[0])), 1e-6)
         spacing_rg = max(float(math.hypot(x[2] - x[0], y[2] - y[0])), 1e-6)
@@ -253,7 +253,7 @@ class FootprintImage:
         inside = geometry["inside"]
         colour = image[geometry["az"], geometry["rg"]]
 
-        rgba            = np.zeros((inside.size, 4), dtype=np.uint8)
+        rgba             = np.zeros((inside.size, 4), dtype=np.uint8)
         rgba[inside, :3] = np.clip(np.round(colour * 255.0), 0, 255).astype(np.uint8)
         rgba[inside, 3]  = 255
 

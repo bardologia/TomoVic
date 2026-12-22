@@ -32,7 +32,7 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 sys.dont_write_bytecode       = True
 
 import numpy as np
-from PIL import Image
+from PIL   import Image
 from PyQt5 import QtGui, QtWidgets
 
 
@@ -61,8 +61,8 @@ class QtFormatCases:
         rng    = np.random.default_rng(self.SEED)
         images = {}
         for name, (width, height, alpha, noise) in self.CASES.items():
-            y, x = np.mgrid[0:height, 0:width]
-            rgba = np.zeros((height, width, 4), np.uint8)
+            y, x         = np.mgrid[0:height, 0:width]
+            rgba         = np.zeros((height, width, 4), np.uint8)
             rgba[..., 0] = x * 255 // max(width - 1, 1)
             rgba[..., 1] = y * 255 // max(height - 1, 1)
             rgba[..., 2] = rng.integers(0, 256, (height, width)) if noise else ((x + y) % 7) * 36

@@ -178,11 +178,11 @@ def test_the_dataset_listing(tmp_path):
     harness = BridgeHarness(tmp_path)
     run_dir = make_preproc_run(tmp_path / "runs")
     harness.open_runs_root(tmp_path / "runs")
-    record  = harness.imported("npy", INPUTS / "npy_real.npy")
+    record           = harness.imported("npy", INPUTS / "npy_real.npy")
     record.opened_at = "2000-01-01T00:00:00"
     harness.bridge.use(str(run_dir))
 
-    listing = harness.bridge.datasets_payload(str(tmp_path / "runs"))
+    listing       = harness.bridge.datasets_payload(str(tmp_path / "runs"))
     first, second = listing["datasets"]
 
     assert listing["current_id"] == str(run_dir.resolve())

@@ -251,8 +251,8 @@ def _write_slc(pass_directory: Path, name: str, n_azimuth: int, n_range: int) ->
     directory = pass_directory / "RGI" / "RGI-SR"
     directory.mkdir(parents=True, exist_ok=True)
 
-    header = np.zeros(1000, dtype=np.uint8)
-    header[:4] = np.frombuffer(b"RAT2", dtype=np.uint8)
+    header        = np.zeros(1000, dtype=np.uint8)
+    header[:4]    = np.frombuffer(b"RAT2", dtype=np.uint8)
     header[8:12]  = np.frombuffer(np.array([2], dtype="<i4").tobytes(), dtype=np.uint8)
     header[16:24] = np.frombuffer(np.array([n_range, n_azimuth], dtype="<i4").tobytes(), dtype=np.uint8)
     header[48:52] = np.frombuffer(np.array([6], dtype="<i4").tobytes(), dtype=np.uint8)

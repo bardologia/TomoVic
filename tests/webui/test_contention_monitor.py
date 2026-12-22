@@ -107,7 +107,7 @@ class FakeHost:
         (base / "io.pressure").write_text(self.pressure(*io))
 
 
-ME       = os.getuid()
+ME        = os.getuid()
 NEIGHBOUR = 424242
 
 

@@ -42,7 +42,7 @@ def _classes() -> dict:
         heads = list(CLASS_HEAD.finditer(text))
 
         for index, head in enumerate(heads):
-            stop = heads[index + 1].start() if index + 1 < len(heads) else len(text)
+            stop                 = heads[index + 1].start() if index + 1 < len(heads) else len(text)
             found[head.group(1)] = (text[head.start():stop], head.group(2))
 
     return found

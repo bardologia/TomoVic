@@ -19,10 +19,10 @@ from dataclasses import dataclass
 from datetime    import datetime, timedelta
 from pathlib     import Path
 
-from tools.data.io                 import FileIO
-from tools.monitoring.logger       import Logger
+from tools.data.io                  import FileIO
+from tools.monitoring.logger        import Logger
 from tools.orchestration.log_mirror import LogMirrorTrimmer
-from tools.runtime.cuda_mask       import InheritedCudaMask
+from tools.runtime.cuda_mask        import InheritedCudaMask
 
 
 @dataclass
@@ -295,7 +295,7 @@ class GpuProgressFile:
         self.durations     : list[float] = []
         self.done          = 0
         self.failed        = 0
-        self.failed_units  : list[str] = []
+        self.failed_units  : list[str]   = []
         self.preempted     = 0
         self.last_write    = float("-inf")
         self.written_units = None
@@ -565,9 +565,9 @@ class GpuQueue:
         self.trimmer              = trimmer
         self.resume_hint          = resume_hint
         self.progress             : GpuProgressFile | None = None
-        self.running              : list[dict] = []
-        self.retiring             : set[int] = set()
-        self.results              : list[GpuJobResult] = []
+        self.running              : list[dict]             = []
+        self.retiring             : set[int]               = set()
+        self.results              : list[GpuJobResult]     = []
 
     def _install_signal_handlers(self) -> dict:
         """Traps SIGTERM and SIGINT and returns the handlers that were replaced."""

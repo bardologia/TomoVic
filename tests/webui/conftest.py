@@ -37,7 +37,7 @@ from system_monitor  import ActiveUsers, SystemHistory, SystemMonitor
 from web_logger      import WebLogger
 
 N_ELEV, N_AZ, N_RG, N_SLOTS = 5, 8, 6, 2
-ACTIVITY_THRESHOLD           = 1e-4
+ACTIVITY_THRESHOLD          = 1e-4
 
 SLEEP_LONG = "import time\ntime.sleep(30)\n"
 ARGS_DUMP  = "import pathlib, sys\npathlib.Path('argv.txt').write_text(' '.join(sys.argv[1:]))\n"

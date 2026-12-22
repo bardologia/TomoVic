@@ -28,8 +28,8 @@ class TestWgs84:
 
     def test_geodetic_ecef_round_trip(self):
         """Verifies geodetic to ECEF and back recovers longitude, latitude and height."""
-        lon = np.array([12.61, 12.70, -70.0, 0.0, 179.5])
-        lat = np.array([47.84, 47.89, -33.0, 0.0, -89.0])
+        lon    = np.array([12.61, 12.70, -70.0, 0.0, 179.5])
+        lat    = np.array([47.84, 47.89, -33.0, 0.0, -89.0])
         height = np.array([684.0, 715.0, -30.0, 0.0, 4000.0])
 
         x, y, z = Wgs84.geodetic_to_ecef(lon, lat, height)

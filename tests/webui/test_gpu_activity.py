@@ -57,7 +57,7 @@ def test_a_busy_sample_is_attributed_to_this_user(log):
     log.monitor.reading = occupancy(80.0, "me")
     log.sample()
 
-    gpus = {gpu["index"]: gpu for gpu in log.state()["gpus"]}
+    gpus   = {gpu["index"]: gpu for gpu in log.state()["gpus"]}
     bucket = gpus[0]["buckets"][-1]
 
     assert bucket["busy"]    == 1.0
@@ -72,7 +72,7 @@ def test_work_by_another_user_is_kept_apart(log):
     log.monitor.reading = occupancy(60.0, "neighbour")
     log.sample()
 
-    gpus = {gpu["index"]: gpu for gpu in log.state()["gpus"]}
+    gpus   = {gpu["index"]: gpu for gpu in log.state()["gpus"]}
     bucket = gpus[0]["buckets"][-1]
 
     assert bucket["mine"]    == 0.0
@@ -85,7 +85,7 @@ def test_an_idle_device_records_an_idle_bucket(log):
     log.monitor.reading = occupancy(80.0, "me", util_b=1.0)
     log.sample()
 
-    gpus = {gpu["index"]: gpu for gpu in log.state()["gpus"]}
+    gpus   = {gpu["index"]: gpu for gpu in log.state()["gpus"]}
     bucket = gpus[1]["buckets"][-1]
 
     assert bucket["busy"]    == 0.0
@@ -107,7 +107,7 @@ def test_samples_within_one_bucket_average(log):
 
 def test_buckets_older_than_the_retention_are_dropped(log):
     """A bucket seeded a month and a half back is pruned by the next sample."""
-    stale = int((log.state()["now"] - 1.5 * GpuActivityLog.RETENTION_S) // GpuActivityLog.BUCKET_S) * GpuActivityLog.BUCKET_S
+    stale              = int((log.state()["now"] - 1.5 * GpuActivityLog.RETENTION_S) // GpuActivityLog.BUCKET_S) * GpuActivityLog.BUCKET_S
     log.buckets[stale] = {"gpus": {"0": {"name": "GPU A", "n": 1, "busy": 1, "mine": 1, "others": 0, "util": 90.0, "holders": ["me"]}}}
 
     log.monitor.reading = occupancy(80.0, "me")
@@ -118,11 +118,11 @@ def test_buckets_older_than_the_retention_are_dropped(log):
 
 def test_week_span_merges_raw_buckets_into_hour_slots(log):
     """Two raw buckets inside the same hour merge into one hour-wide display bucket."""
-    now  = int(time.time())
-    slot = int(now // 3600) * 3600
+    now                     = int(time.time())
+    slot                    = int(now // 3600) * 3600
     log.buckets[slot]       = {"gpus": {"0": {"name": "GPU A", "n": 1, "busy": 1, "mine": 1, "others": 0, "util": 80.0, "holders": ["me"]}}}
     log.buckets[slot + 300] = {"gpus": {"0": {"name": "GPU A", "n": 1, "busy": 0, "mine": 0, "others": 0, "util": 0.0,  "holders": []}}}
-    log.names["0"] = "GPU A"
+    log.names["0"]          = "GPU A"
 
     state  = log.state("week")
     bucket = state["gpus"][0]["buckets"][-1]
@@ -137,9 +137,9 @@ def test_week_span_merges_raw_buckets_into_hour_slots(log):
 
 def test_day_span_hides_what_the_month_span_keeps(log):
     """A bucket from three days ago is absent from the day view but present in the month view."""
-    old = int((time.time() - 3 * 86400) // GpuActivityLog.BUCKET_S) * GpuActivityLog.BUCKET_S
+    old              = int((time.time() - 3 * 86400) // GpuActivityLog.BUCKET_S) * GpuActivityLog.BUCKET_S
     log.buckets[old] = {"gpus": {"0": {"name": "GPU A", "n": 1, "busy": 1, "mine": 1, "others": 0, "util": 90.0, "holders": ["me"]}}}
-    log.names["0"] = "GPU A"
+    log.names["0"]   = "GPU A"
 
     assert log.state("day")["gpus"] == [] or all(b["t"] != old for b in log.state("day")["gpus"][0]["buckets"])
     assert any(b["t"] == int(old // (4 * 3600)) * (4 * 3600) for b in log.state("month")["gpus"][0]["buckets"])

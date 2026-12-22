@@ -353,7 +353,7 @@ class SigmaFittingExtractor:
         self._n_devices   = n_devices
         self.backend      = backend
         self.devices      = list(active_devices)
-        self.outcome      : Optional[ExtractionOutcome] = None
+        self.outcome      : Optional[ExtractionOutcome]   = None
         self.bound_shares : Dict[tuple, Dict[str, float]] = {}
 
         self.logger.section("[GPU Parameter Extractor]")
@@ -577,13 +577,13 @@ class SigmaFittingExtractor:
 
         for K in range(1, self.k_max + 1):
             amps_raw, mus, sigs_init = inits[K]
-            amps_norm  = amps_raw / scale_all[:, None]
-            final_amps = np.empty((N_act, K), dtype=np.float32)
-            final_mus  = np.empty((N_act, K), dtype=np.float32)
-            final_sigs = np.empty((N_act, K), dtype=np.float32)
-            final_mse  = np.empty(N_act,      dtype=np.float32)
-            loss_curve = np.zeros(self.adam_steps, dtype=np.float64)
-            improving  = 0
+            amps_norm                = amps_raw / scale_all[:, None]
+            final_amps               = np.empty((N_act, K), dtype=np.float32)
+            final_mus                = np.empty((N_act, K), dtype=np.float32)
+            final_sigs               = np.empty((N_act, K), dtype=np.float32)
+            final_mse                = np.empty(N_act,      dtype=np.float32)
+            loss_curve               = np.zeros(self.adam_steps, dtype=np.float64)
+            improving                = 0
 
             pending = None
             for i_start in range(0, N_act, B):
@@ -609,16 +609,16 @@ class SigmaFittingExtractor:
 
                 if pending is not None:
                     chunk_curve, chunk_improving = self._materialize_chunk(pending, final_amps, final_mus, final_sigs, final_mse)
-                    loss_curve += chunk_curve
-                    improving  += chunk_improving
+                    loss_curve                  += chunk_curve
+                    improving                   += chunk_improving
                 pending = (out_a, out_m, out_s, out_e, out_l, out_k, i_start, i_end)
 
                 fit_progress.advance(batch_tag, mode, K, i_start // B + 1, n_chunks)
 
             if pending is not None:
                 chunk_curve, chunk_improving = self._materialize_chunk(pending, final_amps, final_mus, final_sigs, final_mse)
-                loss_curve += chunk_curve
-                improving  += chunk_improving
+                loss_curve                  += chunk_curve
+                improving                   += chunk_improving
 
             gpu_results[K] = (final_amps, final_mus, final_sigs, final_mse)
             convergence.add(mode, K, loss_curve, N_act, improving)
@@ -688,7 +688,7 @@ class SigmaFittingExtractor:
 
         t_init                   = perf_counter()
         amps_km, mus_km, sigs_km = self._peak_initialiser.run(prof_raw_all, height_axis, self.k_max, self.prominence_frac, self.sigma_init_divisor)
-        inits = {K: (amps_km[:, :K].copy(), mus_km[:, :K].copy(), sigs_km[:, :K].copy()) for K in range(1, self.k_max + 1)}
+        inits                    = {K: (amps_km[:, :K].copy(), mus_km[:, :K].copy(), sigs_km[:, :K].copy()) for K in range(1, self.k_max + 1)}
 
         self.logger.subsection(f"Init shared for all {self.k_max} K values and {len(self.modes)} modes")
         self.logger.subsection(f"Init elapsed : {perf_counter() - t_init:.1f}s")
@@ -810,7 +810,7 @@ class SigmaFittingExtractor:
                         profiles_flat, profiles_norm, safe_scale, active, r_end = prefetch_future.result()
                         self.logger.subsection(f"Load wait : {perf_counter() - t_wait:.1f}s")
 
-                        r_start = r
+                        r_start      = r
                         batch_index += 1
                         batch_tag    = f"Batch {batch_index}/{n_batches}"
 

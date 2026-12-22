@@ -73,10 +73,10 @@ def _clean_pixels(tomogram: np.ndarray, z: np.ndarray, az: np.ndarray, rg: np.nd
     concentration = np.empty(argmax.shape)
     for i in range(argmax.shape[0]):
         for j in range(argmax.shape[1]):
-            a = argmax[i, j]
+            a                   = argmax[i, j]
             concentration[i, j] = profile[max(0, a - window):min(n_elev, a + window + 1), i, j].sum() / max(total[i, j], 1e-12)
 
-    clean = (concentration > 0.55) & (total > np.percentile(total, 40))
+    clean  = (concentration > 0.55) & (total > np.percentile(total, 40))
     ys, xs = np.where(clean)
 
     return ys, xs, peak_z

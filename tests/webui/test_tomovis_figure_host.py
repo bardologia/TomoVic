@@ -10,7 +10,7 @@ from __future__ import annotations
 import io
 
 import matplotlib as mpl
-import numpy as np
+import numpy      as np
 import pytest
 from PIL import Image
 
@@ -251,9 +251,9 @@ def test_figure_options_list_axes_and_apply_a_halved_maximum(plotted):
         else:
             values.append([[field["value"] for field in page["fields"] if field["kind"] not in ("separator", "comment")] for page in section["pages"]])
 
-    image_fields = [field for field in form["sections"][1]["pages"][0]["fields"] if field["kind"] not in ("separator", "comment")]
-    high_index   = [field["label"] for field in image_fields].index("Max. value")
-    high         = float(values[1][0][high_index])
+    image_fields             = [field for field in form["sections"][1]["pages"][0]["fields"] if field["kind"] not in ("separator", "comment")]
+    high_index               = [field["label"] for field in image_fields].index("Max. value")
+    high                     = float(values[1][0][high_index])
     values[1][0][high_index] = repr(high / 2)
 
     plot.handle("options_apply", {"axes": 0, "values": values})

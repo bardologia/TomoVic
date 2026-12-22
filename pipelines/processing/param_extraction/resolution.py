@@ -291,10 +291,10 @@ class ResolutionAnalyzer:
             for q in self.QUANTILE_KEYS:
                 scales[f"{name}_q{q}"] = float(np.percentile(sample, q)) if sample.size else float("nan")
 
-        scales["kz_width_median"]     = float(1.0 / max(scales["sigma_q50"], 1e-9))
+        scales["kz_width_median"]      = float(1.0 / max(scales["sigma_q50"], 1e-9))
         scales["kz_separation_median"] = float(np.pi / max(scales["separation_q50"], 1e-9)) if separations.size else float("nan")
-        scales["kz_unambiguous_p95"]  = float(2.0 * np.pi / max(scales["extent_q95"], 1e-9))
-        scales["kz_unambiguous_p50"]  = float(2.0 * np.pi / max(scales["extent_q50"], 1e-9))
+        scales["kz_unambiguous_p95"]   = float(2.0 * np.pi / max(scales["extent_q95"], 1e-9))
+        scales["kz_unambiguous_p50"]   = float(2.0 * np.pi / max(scales["extent_q50"], 1e-9))
 
         return scales
 

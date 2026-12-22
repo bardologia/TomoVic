@@ -71,7 +71,7 @@ def test_save_closes_figure(plotter, tmp_path):
 
 def test_shared_clim_basic():
     """Verifies the shared colour limits are the requested percentiles of the data."""
-    arr = np.linspace(0.0, 100.0, 1000).astype(np.float32)
+    arr    = np.linspace(0.0, 100.0, 1000).astype(np.float32)
     lo, hi = PlotBase._shared_clim(arr, q_low=1.0, q_high=99.0)
     assert lo < hi
     assert lo == pytest.approx(np.percentile(arr, 1.0))
@@ -80,7 +80,7 @@ def test_shared_clim_basic():
 
 def test_shared_clim_ignores_nan():
     """Verifies NaN samples are excluded from the percentile computation."""
-    arr = np.array([1.0, 2.0, 3.0, np.nan, 4.0], dtype=np.float32)
+    arr    = np.array([1.0, 2.0, 3.0, np.nan, 4.0], dtype=np.float32)
     lo, hi = PlotBase._shared_clim(arr, q_low=0.0, q_high=100.0)
     assert lo == pytest.approx(1.0)
     assert hi == pytest.approx(4.0)
@@ -88,8 +88,8 @@ def test_shared_clim_ignores_nan():
 
 def test_shared_clim_multiple_arrays():
     """Verifies limits span the pooled samples of several arrays."""
-    a = np.array([0.0, 1.0])
-    b = np.array([5.0, 10.0])
+    a      = np.array([0.0, 1.0])
+    b      = np.array([5.0, 10.0])
     lo, hi = PlotBase._shared_clim(a, b, q_low=0.0, q_high=100.0)
     assert lo == pytest.approx(0.0)
     assert hi == pytest.approx(10.0)
@@ -123,7 +123,7 @@ def test_cmap_with_bad_sets_bad_color():
 
 def test_amplitude_clim_is_three_times_mean():
     """Verifies amplitude limits run from zero to three times the mean."""
-    arr = np.array([1.0, 2.0, 3.0], dtype=np.float32)
+    arr    = np.array([1.0, 2.0, 3.0], dtype=np.float32)
     lo, hi = PlotBase._amplitude_clim(arr)
     assert lo == 0.0
     assert hi == pytest.approx(6.0)
@@ -131,7 +131,7 @@ def test_amplitude_clim_is_three_times_mean():
 
 def test_amplitude_clim_ignores_nonfinite():
     """Verifies NaN and infinite samples are excluded from the amplitude mean."""
-    arr = np.array([1.0, 3.0, np.nan, np.inf], dtype=np.float32)
+    arr    = np.array([1.0, 3.0, np.nan, np.inf], dtype=np.float32)
     lo, hi = PlotBase._amplitude_clim(arr)
     assert lo == 0.0
     assert hi == pytest.approx(6.0)
@@ -139,8 +139,8 @@ def test_amplitude_clim_ignores_nonfinite():
 
 def test_amplitude_clim_multiple_arrays():
     """Verifies the amplitude mean pools the samples of several arrays."""
-    a = np.array([1.0, 1.0])
-    b = np.array([3.0, 3.0])
+    a      = np.array([1.0, 1.0])
+    b      = np.array([3.0, 3.0])
     lo, hi = PlotBase._amplitude_clim(a, b)
     assert hi == pytest.approx(6.0)
 
@@ -212,8 +212,8 @@ def test_subsample_deterministic_seed():
 
 def test_paired_subsample_aligns_finite_mask():
     """Verifies paired subsampling keeps only positions finite in both arrays."""
-    a = np.array([1.0, np.nan, 3.0, 4.0])
-    b = np.array([10.0, 20.0, np.nan, 40.0])
+    a            = np.array([1.0, np.nan, 3.0, 4.0])
+    b            = np.array([10.0, 20.0, np.nan, 40.0])
     out_a, out_b = PlotBase._paired_subsample([a, b], n_max=100)
     assert out_a.size == out_b.size == 2
     assert np.array_equal(out_a, [1.0, 4.0])
@@ -222,16 +222,16 @@ def test_paired_subsample_aligns_finite_mask():
 
 def test_paired_subsample_truncates_to_n_max():
     """Verifies paired subsampling truncates both arrays to the same n_max length."""
-    a = np.arange(500.0)
-    b = np.arange(500.0)
+    a            = np.arange(500.0)
+    b            = np.arange(500.0)
     out_a, out_b = PlotBase._paired_subsample([a, b], n_max=30)
     assert out_a.size == out_b.size == 30
 
 
 def test_binned_median_shapes():
     """Verifies the binned median returns one centre and one median per bin."""
-    x = np.linspace(0.0, 1.0, 5000)
-    y = 2.0 * x
+    x                = np.linspace(0.0, 1.0, 5000)
+    y                = 2.0 * x
     centers, medians = PlotBase._binned_median(x, y, n_bins=10, min_count=10)
     assert centers.shape == (10,)
     assert medians.shape == (10,)
@@ -239,17 +239,17 @@ def test_binned_median_shapes():
 
 def test_binned_median_tracks_signal():
     """Verifies the binned medians follow a linear relation between the two variables."""
-    x = np.linspace(0.0, 1.0, 5000)
-    y = 3.0 * x
+    x                = np.linspace(0.0, 1.0, 5000)
+    y                = 3.0 * x
     centers, medians = PlotBase._binned_median(x, y, n_bins=10, min_count=10)
-    valid = np.isfinite(medians)
+    valid            = np.isfinite(medians)
     assert np.allclose(medians[valid], 3.0 * centers[valid], atol=0.1)
 
 
 def test_binned_median_sparse_bins_nan():
     """Verifies bins below the minimum count yield NaN medians."""
-    x = np.linspace(0.0, 1.0, 20)
-    y = x.copy()
+    x                = np.linspace(0.0, 1.0, 20)
+    y                = x.copy()
     centers, medians = PlotBase._binned_median(x, y, n_bins=10, min_count=1000)
     assert np.all(np.isnan(medians))
 
@@ -382,7 +382,7 @@ def test_imshow_real_dem_window(plotter, dem_full, small_window, tmp_path):
 @pytest.mark.real_data
 def test_shared_clim_real_tomogram_intensity(tomogram_full, small_window):
     """Verifies percentile colour limits on a real tomogram layer are finite and ordered."""
-    layer = np.abs(np.asarray(tomogram_full[0][small_window]))
+    layer  = np.abs(np.asarray(tomogram_full[0][small_window]))
     lo, hi = PlotBase._shared_clim(layer, q_low=5.0, q_high=95.0)
     assert lo <= hi
     assert np.isfinite(lo) and np.isfinite(hi)

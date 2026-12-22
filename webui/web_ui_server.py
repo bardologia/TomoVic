@@ -125,7 +125,7 @@ class WebUIServer:
         self.unix_socket = unix_socket
         self.gate        = AccessGate(access_key) if access_key else None
         self.logger      = WebLogger()
-        self.paths  = ProjectPaths(root)
+        self.paths       = ProjectPaths(root)
 
         self.resolver       = ScriptConfigResolver(self.paths)
         self.catalog        = ScriptCatalog(self.paths, self.resolver)

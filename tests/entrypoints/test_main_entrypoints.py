@@ -158,7 +158,7 @@ def test_import_does_not_pin_threads(name, main_on_path, frozen_env, monkeypatch
 def test_entry_config_constructs_from_defaults(name):
     """Every CLI entry config class constructs from its defaults alone."""
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     config = config_class()
 
@@ -169,7 +169,7 @@ def test_entry_config_constructs_from_defaults(name):
 def test_config_cli_builds_parser_for_entry_config(name):
     """ConfigCli builds an argument parser for every CLI entry config."""
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     cli = ConfigCli(config_class(), description=f"{name} cli")
 
@@ -180,7 +180,7 @@ def test_config_cli_builds_parser_for_entry_config(name):
 def test_config_cli_help_config_exits_zero(name):
     """Passing --help-config exits with status zero for every CLI entry config."""
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     cli = ConfigCli(config_class())
 
@@ -194,7 +194,7 @@ def test_config_cli_help_config_exits_zero(name):
 def test_config_cli_apply_no_args_returns_unmodified_config(name):
     """Applying an empty argument list returns the very same config object."""
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     config = config_class()
     result = ConfigCli(config).apply([])

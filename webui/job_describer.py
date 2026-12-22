@@ -29,35 +29,35 @@ class JobDescriber:
     UNSET_VALUES  = ("", "None", "none", "null", "[]", "{}", "()")
 
     SPECS = {
-        "pre_process": [
+        "pre_process"                  : [
             ("dataset",   "dataset_name",       "opt"),
             ("windows",   "win_list",           "list"),
             ("tracks",    "track_selection",    "text"),
             ("pol",       "polarisation",       "text"),
             ("",          "beamforming_method", "text"),
         ],
-        "extract_params": [
+        "extract_params"               : [
             ("datasets", "dataset_filter",    "list", "all datasets"),
             ("K",        "fit_k_values",      "list"),
             ("lambda",   "fit_lambda_values", "list"),
             ("modes",    "fit_modes",         "list"),
             ("suffix",   "output_suffix",     "opt"),
         ],
-        "extract_polarimetry": [
+        "extract_polarimetry"          : [
             ("datasets",  "dataset_filter",    "list", "all datasets"),
             ("env",       "tomogram_env_name", "text"),
             ("threads",   "pyrat_threads",     "text"),
             ("overwrite", "overwrite",         "flag"),
         ],
-        "analyze_preprocessing": [
+        "analyze_preprocessing"        : [
             ("trials", "run_tags", "list", "all trials"),
             ("root",   "runs_dir", "opt_tail"),
         ],
-        "analyze_param_extraction": [
+        "analyze_param_extraction"     : [
             ("trials", "run_tags",   "list", "all trials"),
             ("root",   "params_dir", "opt_tail"),
         ],
-        "compare_preprocessing_trials": [
+        "compare_preprocessing_trials" : [
             ("trials", "run_tags", "list", "all trials"),
             ("root",   "runs_dir", "opt_tail"),
         ],

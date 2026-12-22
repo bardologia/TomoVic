@@ -66,8 +66,8 @@ def sent(notifier, monkeypatch):
 def capture_server():
     """Yields the base URL of a throwaway HTTP server recording pushes into CaptureHandler.requests."""
     CaptureHandler.requests = []
-    server = ThreadingHTTPServer(("127.0.0.1", 0), CaptureHandler)
-    worker = threading.Thread(target=server.serve_forever, daemon=True)
+    server                  = ThreadingHTTPServer(("127.0.0.1", 0), CaptureHandler)
+    worker                  = threading.Thread(target=server.serve_forever, daemon=True)
     worker.start()
     yield f"http://127.0.0.1:{server.server_address[1]}"
     server.shutdown()

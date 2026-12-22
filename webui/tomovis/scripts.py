@@ -23,9 +23,9 @@ from __future__ import annotations
 import ast
 
 import h5py
-import matplotlib as mpl
+import matplotlib    as mpl
 import matplotlib.cm as cm
-import numpy as np
+import numpy         as np
 from matplotlib.backend_bases import key_press_handler
 
 from tomovis.figure_host import TomoVisFigure, TomoVisRc
@@ -206,9 +206,9 @@ class SlicerMatplotlibScript:
 
         ax.imshow(
             d2Norm[..., ax.index],
-            cmap=cm.jet,
-            extent=extent,
-            aspect="auto",
+            cmap   = cm.jet,
+            extent = extent,
+            aspect = "auto",
         )
 
         ax.set_xlabel("x", fontsize=20)

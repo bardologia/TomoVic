@@ -244,8 +244,8 @@ def test_subscribe_on_an_unknown_channel_is_refused_as_stale(hub):
 
 def test_subscribe_main_stream_replays_after_the_given_id(hub):
     """Subscribing a job's main stream attaches it under the job id and honours `after`."""
-    backend = FakeBackend()
-    stream  = JobStream(hub.logger)
+    backend                  = FakeBackend()
+    stream                   = JobStream(hub.logger)
     backend.streams["job-1"] = stream
     for index in range(4):
         stream.publish({"type": "chunk", "data": f"c{index}"})
@@ -267,8 +267,8 @@ def test_subscribe_unknown_job_reports_the_error(hub):
 
 def test_subscribe_unit_tail_ignores_after_and_releases_on_unsubscribe(hub):
     """A unit tail replays from its top whatever `after` says, and unsubscribing stops the tail."""
-    backend = FakeBackend()
-    tail    = unit_tail(hub.logger, "line 1", "line 2")
+    backend                     = FakeBackend()
+    tail                        = unit_tail(hub.logger, "line 1", "line 2")
     backend.units[("job-1", 3)] = tail
 
     channel = hub.open("page-1")
@@ -352,11 +352,11 @@ def test_stream_route_requires_the_channel_parameter(hub):
 
 def test_stream_route_sends_hello_then_tagged_events_until_the_channel_closes(hub):
     """The pump opens the channel, writes the hello frame with the boot token, forwards tagged events and exits on close."""
-    router  = JobRouter(None, None, None, hub)
-    backend = FakeBackend()
-    stream  = JobStream(hub.logger)
+    router                   = JobRouter(None, None, None, hub)
+    backend                  = FakeBackend()
+    stream                   = JobStream(hub.logger)
     backend.streams["job-1"] = stream
-    handler = FakeHandler("GET", "/api/stream?channel=page-1")
+    handler                  = FakeHandler("GET", "/api/stream?channel=page-1")
 
     worker = pump_in_thread(router, handler)
     assert wait_until(lambda: hub.channel("page-1") is not None)
@@ -420,11 +420,11 @@ def test_stream_route_reconnect_replaces_the_channel_and_ends_the_old_pump(hub):
 
 def test_stream_route_releases_the_channel_when_the_client_breaks_the_pipe(hub):
     """A broken pipe while writing ends the pump and releases the channel and its subscriptions."""
-    router  = JobRouter(None, None, None, hub)
-    backend = FakeBackend()
-    stream  = JobStream(hub.logger)
+    router                   = JobRouter(None, None, None, hub)
+    backend                  = FakeBackend()
+    stream                   = JobStream(hub.logger)
     backend.streams["job-1"] = stream
-    handler = FakeHandler("GET", "/api/stream?channel=page-1")
+    handler                  = FakeHandler("GET", "/api/stream?channel=page-1")
 
     worker = pump_in_thread(router, handler)
     assert wait_until(lambda: hub.channel("page-1") is not None)
@@ -488,9 +488,9 @@ def test_subscribe_route_attaches_through_the_process_manager(hub):
 
 def test_unsubscribe_route_detaches_and_reports_the_attachment(hub):
     """Unsubscribing an attached key answers attached True, a second time attached False."""
-    backend = FakeBackend()
+    backend                  = FakeBackend()
     backend.streams["job-1"] = JobStream(hub.logger)
-    router = JobRouter(None, backend, None, hub)
+    router                   = JobRouter(None, backend, None, hub)
     hub.open("page-1")
     post(router, "/api/stream/page-1/subscribe", {"job_id": "job-1"})
 

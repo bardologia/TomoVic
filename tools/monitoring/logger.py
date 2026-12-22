@@ -55,8 +55,8 @@ class LiveMonitor:
             console : Console the panel is rendered on.
             title   : Panel title.
         """
-        self.console = console
-        self.title   = title
+        self.console  = console
+        self.title    = title
         self._metrics : dict[str, Any] = {}
         self._live    : Optional[Live] = None
 
@@ -158,9 +158,9 @@ def _make_progress(console: Console, transient: bool = False) -> Progress:
         TaskProgressColumn(),
         TimeElapsedColumn(),
         TimeRemainingColumn(),
-        console=console,
-        transient=transient,
-        refresh_per_second=PROGRESS_REFRESH_HZ,
+        console            = console,
+        transient          = transient,
+        refresh_per_second = PROGRESS_REFRESH_HZ,
     )
 
 
@@ -211,10 +211,10 @@ class Logger:
         self.start_time = datetime.now()
         self.config     = config
 
-        self._section_started: Optional[datetime] = None
+        self._section_started : Optional[datetime] = None
         self._adopted         : list[str]          = []
 
-        self.console: Console = get_console()
+        self.console          : Console = get_console()
         self.logger           = logging.getLogger(name)
         self.logger.propagate = False
         if self.logger.hasHandlers():

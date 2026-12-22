@@ -146,7 +146,7 @@ class GoldenWriter:
         digest = self.digest(value)
         if digest in self.hashes:
             return self.hashes[digest]
-        key = f"s{step:02d}_{name}"
+        key                 = f"s{step:02d}_{name}"
         self.arrays[key]    = np.ascontiguousarray(value)
         self.hashes[digest] = key
         return key
@@ -252,9 +252,9 @@ class GoldenWriter:
         """
 
         self.document["window_size"] = list(window_size)
-        json_path = self.goldens / f"{self.name}.json.gz"
-        npz_path  = self.goldens / f"{self.name}.npz"
-        payload   = json.dumps(self.document, separators=(",", ":")).encode("utf-8")
+        json_path                    = self.goldens / f"{self.name}.json.gz"
+        npz_path                     = self.goldens / f"{self.name}.npz"
+        payload                      = json.dumps(self.document, separators=(",", ":")).encode("utf-8")
         json_path.write_bytes(gzip.compress(payload, compresslevel=9, mtime=0))
         self.write_npz(npz_path)
         return json_path, npz_path

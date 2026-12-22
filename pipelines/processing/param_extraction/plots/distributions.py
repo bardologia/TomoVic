@@ -68,15 +68,15 @@ class DistributionPlotter(PlotBase):
             self.logger.warning("R² distribution plots skipped: no finite values")
             return {}
 
-        qs    = [10, 25, 50, 75, 90]
-        pvals = np.percentile(valid, qs)
+        qs       = [10, 25, 50, 75, 90]
+        pvals    = np.percentile(valid, qs)
         pcolors  = ["#9467bd", "#1f77b4", "#2ca02c", "#ff7f0e", "#d62728"]
         stats_tx = f"mean={summary['r2_mean']:.4f},  median={summary['r2_median']:.4f},  negative fraction={summary['r2_neg_frac']:.3f}"
         saved    : Dict[str, Path] = {}
 
         fig, ax = plt.subplots(figsize=(6.4, 4.5))
-        lo = float(np.percentile(valid, 0.5))
-        hi = float(np.percentile(valid, 99.5))
+        lo      = float(np.percentile(valid, 0.5))
+        hi      = float(np.percentile(valid, 99.5))
         ax.hist(valid, bins=120, range=(lo, hi), density=True, color="#1f77b4", alpha=0.60, edgecolor="none", label="PDF")
 
         if valid.size > 2:
@@ -97,8 +97,8 @@ class DistributionPlotter(PlotBase):
         saved["r2_pdf"] = self._save(fig, out_dir / "r2_pdf.png")
 
         fig, ax = plt.subplots(figsize=(6.4, 4.5))
-        cdf_x = np.sort(valid)
-        cdf_y = np.arange(1, valid.size + 1) / valid.size
+        cdf_x   = np.sort(valid)
+        cdf_y   = np.arange(1, valid.size + 1) / valid.size
         ax.plot(cdf_x, cdf_y, color="#1f77b4", lw=1.4)
 
         for q, pv, pc in zip(qs, pvals, pcolors):

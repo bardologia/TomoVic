@@ -153,7 +153,7 @@ class BridgeClient:
     def event(self, sid: str, event: dict) -> dict:
         """Sends one window event and returns the answer header."""
 
-        self.seq += 1
+        self.seq      += 1
         status, header = self.request("POST", "/api/tomovis/event", {"sid": sid, "seq": self.seq, "event": event})
         assert status == 200, (status, header)
         return header
@@ -230,10 +230,10 @@ class BridgeServer:
             harness : Bridge harness the routers serve.
         """
 
-        self.harness  = harness
-        self.sessions = TomoVisSessions(harness.logger)
-        self.watch    = TomoVisImportWatch(harness.bridge, harness.logger)
-        self.httpd    = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+        self.harness      = harness
+        self.sessions     = TomoVisSessions(harness.logger)
+        self.watch        = TomoVisImportWatch(harness.bridge, harness.logger)
+        self.httpd        = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
         self.httpd.router = RequestRouter(harness.logger, [TomoVisRouter(self.sessions, self.watch, harness.logger), WorkspaceRouter(harness.bridge), CubeRouter(harness.cubes)])
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.client = BridgeClient(self.httpd.server_address[1])

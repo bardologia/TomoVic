@@ -9,7 +9,7 @@ data/dataset.json, which is what makes the Cube tab offer the Pauli view.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib     import Path
 
 import numpy as np
 

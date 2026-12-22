@@ -58,9 +58,9 @@ sys.path.insert(0, str(options.tomovis.resolve()))
 
 import numpy as np
 import vispy
-from PyQt5 import QtWidgets
+from PyQt5       import QtWidgets
 from vispy.color import get_colormap, get_colormaps
-from web_logger import WebLogger
+from web_logger  import WebLogger
 
 
 class GlslEs300:
@@ -108,8 +108,8 @@ class GlslEs300:
         text = self.REMARK.sub("", glsl)
         for old, new in self.REPLACEMENTS:
             text = text.replace(old, new)
-        name = self.function_name(glsl)
-        text = re.sub(rf"\b{name}\s*\(\s*float\s+t\s*\)", f"{self.name}(float t)", text, count=1)
+        name  = self.function_name(glsl)
+        text  = re.sub(rf"\b{name}\s*\(\s*float\s+t\s*\)", f"{self.name}(float t)", text, count=1)
         lines = [line.rstrip() for line in text.strip("\n").splitlines()]
         return "\n".join(line for line in lines if line.strip())
 

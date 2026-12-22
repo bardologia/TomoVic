@@ -48,8 +48,8 @@ def test_oversized_mirror_is_emptied_and_its_tail_kept(tmp_path):
     """A mirror past the limit is truncated to zero bytes and its last bytes survive in the .tail companion."""
     mirror = tmp_path / "w00.log"
     _fill(mirror, 256 * KILOBYTE)
-    last   = mirror.read_bytes()[-KILOBYTE:]
-    logger = RecordingLogger()
+    last    = mirror.read_bytes()[-KILOBYTE:]
+    logger  = RecordingLogger()
     trimmer = LogMirrorTrimmer(max_bytes=64 * KILOBYTE, tail_bytes=KILOBYTE, logger=logger)
 
     assert trimmer.trim([mirror]) == [mirror]
@@ -74,9 +74,9 @@ def test_non_positive_limits_are_rejected(max_bytes, tail_bytes):
 
 def test_writer_carries_on_after_the_trim_and_the_file_goes_sparse(tmp_path):
     """Emptying a mirror under a live writer frees its blocks; the writer keeps its offset, so later bytes land after a hole."""
-    mirror = tmp_path / "w00.log"
-    handle = open(mirror, "w", encoding="utf-8")
-    writer = subprocess.Popen([sys.executable, "-u", "-c", "import sys, time\nfor i in range(400):\n    sys.stdout.write('x' * 1023 + '\\n')\n    sys.stdout.flush()\n    time.sleep(0.002)\nprint('after', flush=True)"], stdout=handle, stderr=subprocess.STDOUT)
+    mirror  = tmp_path / "w00.log"
+    handle  = open(mirror, "w", encoding="utf-8")
+    writer  = subprocess.Popen([sys.executable, "-u", "-c", "import sys, time\nfor i in range(400):\n    sys.stdout.write('x' * 1023 + '\\n')\n    sys.stdout.flush()\n    time.sleep(0.002)\nprint('after', flush=True)"], stdout=handle, stderr=subprocess.STDOUT)
     trimmer = LogMirrorTrimmer(max_bytes=128 * KILOBYTE, tail_bytes=KILOBYTE, logger=SilentLogger())
     emptied = []
 

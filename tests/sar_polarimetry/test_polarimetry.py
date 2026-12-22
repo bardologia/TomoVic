@@ -145,7 +145,7 @@ def test_copolar_powers_follow_the_co_polar_channels():
 
 def test_fractions_dominant_decibel_and_no_data():
     """Checks fractions sum to one, the dominant index follows the largest power, a zero pixel reads as no data and the decibel floor holds."""
-    powers = np.zeros((3, 2, 3), dtype=np.float32)
+    powers          = np.zeros((3, 2, 3), dtype=np.float32)
     powers[0, 0, 0] = 3.0
     powers[1, 0, 1] = 2.0
     powers[2, 1, 0] = 1.0
@@ -169,7 +169,7 @@ def test_fractions_dominant_decibel_and_no_data():
 
 def test_stretch_bounds_shared_and_per_channel():
     """Checks shared bounds pool every component and per-channel bounds follow each component."""
-    powers_db = np.zeros((3, 10, 10), dtype=np.float32)
+    powers_db    = np.zeros((3, 10, 10), dtype=np.float32)
     powers_db[0] = np.linspace(-30.0, -20.0, 100).reshape(10, 10)
     powers_db[1] = np.linspace(-10.0, 0.0, 100).reshape(10, 10)
     powers_db[2] = np.linspace(-50.0, -40.0, 100).reshape(10, 10)
@@ -186,8 +186,8 @@ def test_stretch_bounds_shared_and_per_channel():
 
 def test_stretch_bounds_ignore_no_data_margin():
     """Checks a zero-filled margin wider than the percentile tail leaves the bounds of the interior untouched, and an all-empty map is refused."""
-    rng    = np.random.default_rng(9)
-    stack  = _channels(rng, 3, shape=(20, 20))
+    rng              = np.random.default_rng(9)
+    stack            = _channels(rng, 3, shape=(20, 20))
     stack[:, :, 15:] = 0.0
 
     decomposer = PauliDecomposer((1, 1))
@@ -220,7 +220,7 @@ def test_stretch_bounds_widen_degenerate_range():
 
 def test_composite_channel_mapping():
     """Checks double bounce paints red, volume green and surface blue."""
-    powers_db = np.full((3, 1, 3), -40.0, dtype=np.float32)
+    powers_db          = np.full((3, 1, 3), -40.0, dtype=np.float32)
     powers_db[1, 0, 0] = 0.0
     powers_db[2, 0, 1] = 0.0
     powers_db[0, 0, 2] = 0.0

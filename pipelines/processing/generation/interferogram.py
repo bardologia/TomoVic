@@ -26,7 +26,7 @@ from tools.monitoring.logger              import Logger
 from tools.data.regions                   import CropRegion
 from pipelines.processing.generation.base import GeneratorBase
 from tools.baselines                      import BaselineExtractor, TrackBaselines, TrackProfiles
-from tools.sar.track_parameters            import TrackParameterCollector, TrackParameters
+from tools.sar.track_parameters           import TrackParameterCollector, TrackParameters
 
 
 class SecondaryAmplitudeAudit:
@@ -146,8 +146,8 @@ class InterferogramProcessor:
             config : Processing configuration for this stack.
             logger : Logger for initialization and stage output.
         """
-        self.config           = config
-        self.logger           = logger
+        self.config              = config
+        self.logger              = logger
         self.track_baselines     = None
         self.track_profiles      = None
         self.track_parameters    = None

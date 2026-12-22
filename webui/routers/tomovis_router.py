@@ -233,7 +233,7 @@ class TomoVisRouter(SubRouter):
                 return
 
             messages, frames = figure.drain(f"figure:{name}:")
-            header = {"seq": body.get("seq"), "figure": name, "messages": messages, "result": result, "dialogs": figure.drainDialogs()}
+            header           = {"seq": body.get("seq"), "figure": name, "messages": messages, "result": result, "dialogs": figure.drainDialogs()}
             exchange.send_bytes(self.envelope.pack(header, frames))
 
     def tables(self, exchange: HttpExchange) -> None:
@@ -408,6 +408,6 @@ class TomoVisRouter(SubRouter):
             except (OSError, ValueError, KeyError) as error:
                 exchange.send_json({"error": str(error)}, 400)
                 return
-            header = {key: loaded[key] for key in ("shape", "z_range", "ps_az", "ps_rg", "resolution")}
+            header            = {key: loaded[key] for key in ("shape", "z_range", "ps_az", "ps_rg", "resolution")}
             header["printed"] = console.drain()
             exchange.send_bytes(self.envelope.pack(header, {"volume_1": loaded["volume_1"], "volume_2": loaded["volume_2"]}))

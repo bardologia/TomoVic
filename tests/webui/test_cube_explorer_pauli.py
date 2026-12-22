@@ -19,7 +19,7 @@ import threading
 import time
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 import pytest
 
 from scipy.ndimage import uniform_filter
@@ -230,8 +230,8 @@ def test_pauli_map_colormap_guard(tmp_path):
 
 def test_pauli_no_data_margin_is_masked(tmp_path):
     """Checks zero-filled columns count as no data: excluded from the summary counts, reported as no dominant mechanism and painted black in the dominant map."""
-    run_dir = make_preproc_run(tmp_path)
-    stack   = add_polarimetry(run_dir)
+    run_dir                = make_preproc_run(tmp_path)
+    stack                  = add_polarimetry(run_dir)
     stack[:, :, N_RG - 2:] = 0.0
     np.save(run_dir / "data" / "primary_polarimetric.npy", stack)
 
@@ -283,8 +283,8 @@ def test_spacing_adds_incidence_and_ground_range_from_the_geometry_field(tmp_pat
 
 def test_spacing_reads_the_look_angles_of_the_cropped_columns(tmp_path):
     """Checks a geometry field covering a wider scene is indexed at the run's global crop, and one that misses the crop fails the load."""
-    run_dir = make_preproc_run(tmp_path, with_spacing=True)
-    layout  = json.loads((run_dir / "data" / "dataset.json").read_text())
+    run_dir               = make_preproc_run(tmp_path, with_spacing=True)
+    layout                = json.loads((run_dir / "data" / "dataset.json").read_text())
     layout["global_crop"] = [0, N_AZ, 3, 3 + N_RG]
     (run_dir / "data" / "dataset.json").write_text(json.dumps(layout))
 

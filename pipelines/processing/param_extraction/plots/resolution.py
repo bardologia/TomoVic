@@ -13,7 +13,7 @@ from typing  import Dict
 import matplotlib.pyplot as plt
 import numpy             as np
 
-from tools.monitoring.logger import Logger
+from tools.monitoring.logger  import Logger
 from tools.reporting.plotting import PlotBase
 
 

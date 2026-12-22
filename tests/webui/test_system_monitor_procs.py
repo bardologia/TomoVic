@@ -23,7 +23,7 @@ def test_own_process_thread_count_tracks_spawned_threads(monitor):
 
     try:
         monitor.PROC_LIMIT = 100000
-        row = next(r for r in monitor._procs({}) if r["pid"] == os.getpid())
+        row                = next(r for r in monitor._procs({}) if r["pid"] == os.getpid())
         assert row["threads"] >= 6
     finally:
         release.set()

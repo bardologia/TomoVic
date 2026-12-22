@@ -19,8 +19,8 @@ from ast       import literal_eval
 from itertools import chain
 from numbers   import Integral, Real
 
-from matplotlib       import cm, colors as mcolors, image as mimage, markers
-from matplotlib.dates import DateConverter, num2date
+from matplotlib        import cm, colors as mcolors, image as mimage, markers
+from matplotlib.dates  import DateConverter, num2date
 from matplotlib.figure import Figure
 
 from tomovis.events     import TomoVisEventError

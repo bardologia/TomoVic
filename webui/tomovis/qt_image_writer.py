@@ -76,11 +76,11 @@ class QtPixels:
             (H, W, 4) uint8 unpremultiplied image; fully transparent pixels become 0.
         """
 
-        channels = rgba.astype(np.int64)
-        alpha    = channels[..., 3]
-        colour   = (channels[..., :3] * cls.INV_PREMUL_FACTOR[alpha][..., None] + 0x8000) >> 16
-        colour   = np.where((alpha == 255)[..., None], channels[..., :3], colour)
-        out      = np.concatenate([colour, alpha[..., None]], axis=-1)
+        channels        = rgba.astype(np.int64)
+        alpha           = channels[..., 3]
+        colour          = (channels[..., :3] * cls.INV_PREMUL_FACTOR[alpha][..., None] + 0x8000) >> 16
+        colour          = np.where((alpha == 255)[..., None], channels[..., :3], colour)
+        out             = np.concatenate([colour, alpha[..., None]], axis=-1)
         out[alpha == 0] = 0
         return out.astype(np.uint8)
 
@@ -145,9 +145,9 @@ class QtPixels:
             (H, bytes_per_line) uint8 scan lines.
         """
 
-        height, width  = bits.shape
-        bytes_per_line = bytes_per_line or (width + 7) // 8
-        padded         = np.full((height, bytes_per_line * 8), pad_value, dtype=np.uint8)
+        height, width     = bits.shape
+        bytes_per_line    = bytes_per_line or (width + 7) // 8
+        padded            = np.full((height, bytes_per_line * 8), pad_value, dtype=np.uint8)
         padded[:, :width] = bits
         return np.packbits(padded, axis=1, bitorder="little" if lsb else "big")
 
@@ -250,10 +250,10 @@ class QtSmoothScale:
 
         total = 0
         for k in range(indices.shape[1]):
-            taken = np.take(values, indices[:, k], axis=axis)
-            shape = [1, 1, 1]
+            taken       = np.take(values, indices[:, k], axis=axis)
+            shape       = [1, 1, 1]
             shape[axis] = indices.shape[0]
-            total = total + taken * weights[:, k].reshape(shape)
+            total       = total + taken * weights[:, k].reshape(shape)
         return total
 
     @staticmethod
@@ -310,14 +310,14 @@ class QtSmoothScale:
             int64 array with the axis resampled to len(points).
         """
 
-        first    = np.asarray(points)
-        fraction = np.asarray(apoints, dtype=np.int64)
-        second   = np.minimum(first + 1, values.shape[axis] - 1)
-        a        = np.take(values, first, axis=axis)
-        b        = np.take(values, second, axis=axis)
-        shape    = [1, 1, 1]
+        first       = np.asarray(points)
+        fraction    = np.asarray(apoints, dtype=np.int64)
+        second      = np.minimum(first + 1, values.shape[axis] - 1)
+        a           = np.take(values, first, axis=axis)
+        b           = np.take(values, second, axis=axis)
+        shape       = [1, 1, 1]
         shape[axis] = len(points)
-        fraction = fraction.reshape(shape)
+        fraction    = fraction.reshape(shape)
         return np.where(fraction > 0, self.lerp(a, b, fraction), a)
 
     def upXY(self, source: np.ndarray, xpoints: list[int], ypoints: list[int], xapoints: list[int], yapoints: list[int]) -> np.ndarray:
@@ -491,30 +491,30 @@ class QtImageWriter:
             if cpp > 2:
                 if cpp > 3:
                     chars[3] = code[index % 64]
-                    index //= 64
+                    index  //= 64
                 chars[2] = code[index % 64]
-                index //= 64
+                index  //= 64
             if index == 0:
                 index = 64 * 44 + 21
             elif index == 64 * 44 + 21:
                 index = 0
             chars[1] = code[index % 64]
-            index //= 64
+            index  //= 64
         chars[0] = code[index]
         return "".join(chars)
 
     def xpm(self, rgba: np.ndarray) -> bytes | None:
         """write_xpm_image of an ARGB32 image: palette in QRgb order, "None" for alpha 0, codes in first-use order; the name is "dummy"."""
 
-        height, width = rgba.shape[:2]
-        channels      = rgba.astype(np.uint32)
-        keys          = (channels[..., 3] << 24) | (channels[..., 0] << 16) | (channels[..., 1] << 8) | channels[..., 2]
-        flat          = keys.ravel()
-        unique, first = np.unique(flat, return_index=True)
-        order         = np.argsort(first, kind="stable")
-        index_of      = np.empty(len(unique), dtype=np.int64)
+        height, width   = rgba.shape[:2]
+        channels        = rgba.astype(np.uint32)
+        keys            = (channels[..., 3] << 24) | (channels[..., 0] << 16) | (channels[..., 1] << 8) | channels[..., 2]
+        flat            = keys.ravel()
+        unique, first   = np.unique(flat, return_index=True)
+        order           = np.argsort(first, kind="stable")
+        index_of        = np.empty(len(unique), dtype=np.int64)
         index_of[order] = np.arange(len(unique))
-        ncolors       = len(unique)
+        ncolors         = len(unique)
 
         cpp = 1
         k   = 64
@@ -554,12 +554,12 @@ class QtImageWriter:
         rest is zero, so a zero lowest group (a multiple of 128) is dropped.
         """
 
-        tmp     = number & 0x7F
+        tmp      = number & 0x7F
         number >>= 7
         while number:
-            group   = number & 0x7F
+            group    = number & 0x7F
             number >>= 7
-            tmp     = (tmp << 8) | (group | 0x80)
+            tmp      = (tmp << 8) | (group | 0x80)
         out = []
         while tmp:
             out.append(tmp & 0xFF)
@@ -581,15 +581,15 @@ class QtImageWriter:
             image  = QtPixels.unpremultiply(self.scaler.scale(rgba, dw, dh))
         height, width = image.shape[:2]
 
-        bpl_bmp     = ((width * 32 + 31) // 32) * 4
-        mask_bpl    = ((width + 31) // 32) * 4
-        transparent = (image[..., 3] == 0).astype(np.uint8)
-        filled      = QtPixels.packBits(transparent, pad_value=1)
-        mask        = np.zeros((height, mask_bpl), dtype=np.uint8)
+        bpl_bmp                   = ((width * 32 + 31) // 32) * 4
+        mask_bpl                  = ((width + 31) // 32) * 4
+        transparent               = (image[..., 3] == 0).astype(np.uint8)
+        filled                    = QtPixels.packBits(transparent, pad_value=1)
+        mask                      = np.zeros((height, mask_bpl), dtype=np.uint8)
         mask[:, :filled.shape[1]] = filled
-        pixels      = image[..., [2, 1, 0, 3]][::-1].tobytes()
-        data        = pixels + mask[::-1].tobytes()
-        size        = 40 + bpl_bmp * height + mask_bpl * height
+        pixels                    = image[..., [2, 1, 0, 3]][::-1].tobytes()
+        data                      = pixels + mask[::-1].tobytes()
+        size                      = 40 + bpl_bmp * height + mask_bpl * height
 
         header = struct.pack("<HHH", 0, 1, 1)
         entry  = struct.pack("<BBBBHHII", width if width < 256 else 0, height if height < 256 else 0, 0, 0, 1, 32, size, 6 + 16)
@@ -607,7 +607,7 @@ class QtImageWriter:
         pow2 = 0
         while pow2 < 10 and (size >> 1):
             size >>= 1
-            pow2 += 1
+            pow2  += 1
         new_size = 1 << pow2
         old_size = 16 if min_size < 16 else min_size
         image    = rgba

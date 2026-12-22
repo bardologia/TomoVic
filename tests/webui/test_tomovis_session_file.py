@@ -13,7 +13,7 @@ import h5py
 import numpy as np
 import pytest
 
-from tests.webui.test_tomovis_goldens import FIXTURES, GoldenFile, GoldenReplay
+from tests.webui.test_tomovis_goldens  import FIXTURES, GoldenFile, GoldenReplay
 from tomovis.session_file              import SessionFile
 from tomovis.window                    import TomoVisWindow
 from web_logger                        import WebLogger
@@ -139,7 +139,7 @@ def test_metadata_restore_stops_at_the_first_failing_step(tmp_path):
         group = target.create_group("metadata")
         for key, value in source["metadata"].attrs.items():
             group.attrs[key] = value
-        group.attrs["x_res"] = "not a number"
+        group.attrs["x_res"]      = "not a number"
         group.attrs["cmap_index"] = 4
 
     window = TomoVisWindow(WebLogger("tomovis-test"))

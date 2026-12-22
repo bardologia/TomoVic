@@ -23,7 +23,7 @@ import traceback
 import h5py
 import numpy as np
 from matplotlib.colors import to_rgba
-from PyQt5 import QtCore, QtGui, QtWidgets
+from PyQt5             import QtCore, QtGui, QtWidgets
 
 from fixtures import NumpyLegacyNames
 
@@ -380,8 +380,8 @@ class FigureProbe:
             })
 
         for index, line in enumerate(ax.get_lines()):
-            x_key = f"{prefix}line{index}_x"
-            y_key = f"{prefix}line{index}_y"
+            x_key         = f"{prefix}line{index}_x"
+            y_key         = f"{prefix}line{index}_y"
             arrays[x_key] = np.asarray(line.get_xdata(), dtype=np.float64)
             arrays[y_key] = np.asarray(line.get_ydata(), dtype=np.float64)
             record["lines"].append({
@@ -424,7 +424,7 @@ class FigureProbe:
             return scalars, arrays, None
 
         widget.canvas.draw()
-        render = np.asarray(widget.canvas.buffer_rgba()).copy()
+        render                  = np.asarray(widget.canvas.buffer_rgba()).copy()
         scalars["render_shape"] = list(render.shape)
         return scalars, arrays, render
 
@@ -438,7 +438,7 @@ class StateProbe:
         colormaps : vispy colormap name to object, used to name the 3D colormaps.
     """
 
-    ARRAY_ATTRIBUTES = ("img", "d2", "aux", "d2Norm", "rgbArray", "z_axis", "data")
+    ARRAY_ATTRIBUTES  = ("img", "d2", "aux", "d2Norm", "rgbArray", "z_axis", "data")
     SCALAR_ATTRIBUTES = ("nChannels", "x_label", "z_label", "x_min", "x_max", "x_label_view", "x_view_min", "x_view_max", "z_range", "z_view_range", "x_res", "y_res", "cmap", "subplot", "roiFlag", "tab2_plotted", "tab3_plotted", "volume_rendered")
 
     def __init__(self, colormaps: dict) -> None:
@@ -510,37 +510,37 @@ class StateProbe:
         state = {}
 
         for name in ("openFile", "saveFile", "openFUSAR", "openRAT", "openUAVSAR", "openNpy", "allChMenu", "ch1Menu", "ch2Menu", "ch3Menu"):
-            action = getattr(window, name)
+            action      = getattr(window, name)
             state[name] = {"enabled": action.isEnabled(), "checked": action.isChecked(), "text": action.text(), "shortcut": action.shortcut().toString()}
         state["ChMenu"] = {"enabled": window.ChMenu.isEnabled(), "title": window.ChMenu.title()}
 
         for name in ("tab1Slider", "tab2Slider", "isoThresholdTab4Slider"):
-            slider = getattr(window, name)
+            slider      = getattr(window, name)
             state[name] = {"enabled": slider.isEnabled(), "minimum": slider.minimum(), "maximum": slider.maximum(), "value": slider.value()}
 
         state["tab1SpinBox"] = {"enabled": window.tab1SpinBox.isEnabled(), "minimum": window.tab1SpinBox.minimum(), "maximum": window.tab1SpinBox.maximum(), "value": window.tab1SpinBox.value()}
         state["tab2SpinBox"] = {"enabled": window.tab2SpinBox.isEnabled(), "minimum": window.tab2SpinBox.minimum(), "maximum": window.tab2SpinBox.maximum(), "value": window.tab2SpinBox.value(), "decimals": window.tab2SpinBox.decimals(), "text": window.tab2SpinBox.text()}
 
         for name in ("tab1ChkBox", "tab2ChkBox1", "tab2ChkBox2", "tab2ChkBox3", "tab2ChkBox4", "turntableCameraTab4Button", "flyCameraTab4Button", "arcballCameraTab4Button", "mipProjectionTab4Button", "isoProjectionTab4Button", "translucentProjectionTab4Button", "additiveProjectionTab4Button"):
-            box = getattr(window, name)
+            box         = getattr(window, name)
             state[name] = {"enabled": box.isEnabled(), "checked": box.isChecked()}
 
         for name in ("tab1PlayButton", "tab1SetButton", "tab1PlotButton", "tab2AxesButton", "tab2PlotButton", "tab2ClearButton", "tab3ClearButton", "colormapTab4Button", "resetCamerasTab4Button", "channelTab4Button"):
-            button = getattr(window, name)
+            button      = getattr(window, name)
             state[name] = {"enabled": button.isEnabled(), "text": button.text()}
 
         for name in ("tab1ComboBox", "tab2ComboBox"):
-            combo = getattr(window, name)
+            combo       = getattr(window, name)
             state[name] = {"enabled": combo.isEnabled(), "index": combo.currentIndex(), "text": combo.currentText(), "count": combo.count()}
 
         for index in range(1, 7):
             edit = getattr(window, f"tab1QLineEdit{index}")
             state[f"tab1QLineEdit{index}"] = {"enabled": edit.isEnabled(), "text": edit.text(), "placeholder": edit.placeholderText()}
 
-        state["tabWidget"] = {"index": window.tabWidget.currentIndex(), "count": window.tabWidget.count(), "titles": [window.tabWidget.tabText(i) for i in range(window.tabWidget.count())]}
-        state["imv1"]      = {"current": "imv1_1" if window.imv1.currentWidget() is window.imv1_1 else "imv1_2"}
-        state["imv2"]      = {"current": "imv2_1" if window.imv2.currentWidget() is window.imv2_1 else "imv2_2"}
-        state["tab1Timer"] = {"active": window.tab1Timer.isActive(), "interval": window.tab1Timer.interval()}
+        state["tabWidget"]  = {"index": window.tabWidget.currentIndex(), "count": window.tabWidget.count(), "titles": [window.tabWidget.tabText(i) for i in range(window.tabWidget.count())]}
+        state["imv1"]       = {"current": "imv1_1" if window.imv1.currentWidget() is window.imv1_1 else "imv1_2"}
+        state["imv2"]       = {"current": "imv2_1" if window.imv2.currentWidget() is window.imv2_1 else "imv2_2"}
+        state["tab1Timer"]  = {"active": window.tab1Timer.isActive(), "interval": window.tab1Timer.interval()}
         state["slice_line"] = {"visible": window.slice_line.isVisible(), "value": float(window.slice_line.value()), "view": self.holder(window, window.slice_line)}
         state["roi_1"]      = {"view": self.holder(window, window.roi_1)}
         return state
@@ -556,7 +556,7 @@ class StateProbe:
         """
 
         ax, ay, bx, by, theta, length = window.computeLinePar()
-        roi_state = window.roi_1.getState()
+        roi_state                     = window.roi_1.getState()
         record    = {
             "Ax"          : ax,
             "Ay"          : ay,
@@ -1213,9 +1213,9 @@ class TomoVisSession:
             Result of the action, dialog events, captured stdout lines and slot exceptions.
         """
 
-        method = getattr(self, f"act_{action}")
-        output = io.StringIO()
-        result = None
+        method            = getattr(self, f"act_{action}")
+        output            = io.StringIO()
+        result            = None
         self.errors.armed = True
         with contextlib.redirect_stdout(output):
             try:

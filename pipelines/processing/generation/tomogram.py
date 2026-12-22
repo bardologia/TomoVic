@@ -369,8 +369,8 @@ class TomogramProcessor:
 
         dem_shapes      : list[Tuple[int, ...]] = []
         tomogram_shapes : list[Tuple[int, ...]] = []
-        dem_dtype      = None
-        tomogram_dtype = None
+        dem_dtype       = None
+        tomogram_dtype  = None
 
         for partial_file_path in partial_file_paths:
             with h5py.File(str(partial_file_path), "r") as hdf5_file:
@@ -411,7 +411,7 @@ class TomogramProcessor:
             dem_width      = dem_chunk.shape[0]
             tomogram_width = tomogram_chunk.shape[1]
 
-            combined_dem[dem_offset:dem_offset + dem_width]                 = dem_chunk
+            combined_dem[dem_offset:dem_offset + dem_width]                        = dem_chunk
             combined_tomogram[:, tomogram_offset:tomogram_offset + tomogram_width] = tomogram_chunk
 
             audit.add_strip(tomogram_offset, dem_chunk, tomogram_chunk)

@@ -67,7 +67,7 @@ def test_local_slices_relative_to_global():
 
 def test_local_slices_identity_when_equal():
     """Verifies a region taken against itself yields slices from zero."""
-    glob = CropRegion(0, 50, 0, 50)
+    glob   = CropRegion(0, 50, 0, 50)
     az, rg = glob.local_slices(glob)
 
     assert az == slice(0, 50)

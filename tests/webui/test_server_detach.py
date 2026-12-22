@@ -180,7 +180,7 @@ def test_detach_survives_termination_signals(server):
     for signum in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
         proc.send_signal(signum)
 
-    t0 = time.time()
+    t0       = time.time()
     log_text = ""
     while time.time() - t0 < 3.0:
         log_text = Path(result["log_path"]).read_text()

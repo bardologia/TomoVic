@@ -20,32 +20,32 @@ class ScriptCatalog:
     """
 
     META = {
-        "pre_process": {
+        "pre_process"                  : {
             "title"     : "Pre-process",
             "category"  : "Data",
             "purpose"   : "Ingest raw F-SAR products, beamform the tomogram, and form interferograms.",
         },
-        "extract_params": {
+        "extract_params"               : {
             "title"     : "Extract Parameters",
             "category"  : "Data",
             "purpose"   : "Fit per-pixel Gaussian mixtures to the focused tomogram, producing the parametrized tomogram stored as a parameter run inside each dataset. Sweeps every permutation of the selected datasets, K values, lambda values, and fit modes.",
         },
-        "extract_polarimetry": {
+        "extract_polarimetry"          : {
             "title"     : "Extract Polarimetry",
             "category"  : "Data",
             "purpose"   : "Read the primary pass of each selected dataset again in every polarisation through PyRat, over the dataset's own crop, symmetrise the cross-polar channels, check the result against the dataset's single-polarisation primary, and store it as the Pauli-ready polarimetric primary the Cube tab decomposes into surface, double-bounce and volume scattering.",
         },
-        "analyze_preprocessing": {
+        "analyze_preprocessing"        : {
             "title"     : "Analyze Preprocessing",
             "category"  : "Analysis",
             "purpose"   : "Render the stack-overview plots (SLC amplitudes, flattened interferograms, DEM) for one or more preprocessing trials, decoupled from the tomogram/interferogram generation step.",
         },
-        "analyze_param_extraction": {
+        "analyze_param_extraction"     : {
             "title"     : "Analyze Param Extraction",
             "category"  : "Analysis",
             "purpose"   : "Recompute the Gaussian-fit metrics, summary, and diagnostic plots for one or more parametrized-tomogram runs, decoupled from the GPU fitting step.",
         },
-        "compare_preprocessing_trials": {
+        "compare_preprocessing_trials" : {
             "title"     : "Compare Preprocessing",
             "category"  : "Analysis",
             "purpose"   : "Compare preprocessing trials that differ by multilook window size. Surfaces the bias-variance trade-off per window (contrast, residual speckle, spurious peaks, azimuth correlation length) as descriptive tables and plots, without forcing a single winner.",

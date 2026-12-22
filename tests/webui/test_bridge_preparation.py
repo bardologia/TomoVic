@@ -85,7 +85,7 @@ def test_a_c_ordered_3d_npy_is_linked_with_a_standin_primary(tmp_path):
 def test_the_link_exists_as_soon_as_an_npy_is_registered(tmp_path):
     """A C-ordered .npy gets its TomoVis link inside the import request, before any preparation ran."""
 
-    harness = BridgeHarness(tmp_path, start=False)
+    harness                 = BridgeHarness(tmp_path, start=False)
     harness.bridge.preparer = StalledPreparer(harness.workspace, harness.logger, harness.bridge.prepared)
     harness.bridge.start()
     harness.bridge.tomovis_imported("window-a", "npy", str(INPUTS / "npy_real.npy"))
@@ -252,7 +252,7 @@ def test_slabs_equal_the_whole_array(tmp_path, monkeypatch):
 def test_interrupted_preparations_are_resubmitted_at_start(tmp_path):
     """A record left in state "preparing" by a stopped console is prepared from its source by the next start()."""
 
-    stalled = BridgeHarness(tmp_path, start=False)
+    stalled                 = BridgeHarness(tmp_path, start=False)
     stalled.bridge.preparer = StalledPreparer(stalled.workspace, stalled.logger, stalled.bridge.prepared)
     stalled.bridge.start()
     stalled.bridge.tomovis_imported("window-a", "hd5", str(INPUTS / "fusar_two_key_elev.hd5"))
@@ -270,9 +270,9 @@ def test_interrupted_preparations_are_resubmitted_at_start(tmp_path):
 def test_re_importing_a_failed_dataset_retries(tmp_path):
     """An import in state error is prepared again when the same file is imported again."""
 
-    source  = FixtureCopies(tmp_path / "user").copy(INPUTS / "fusar_two_key_elev.hd5")
-    harness = BridgeHarness(tmp_path)
-    record  = harness.imported("hd5", source)
+    source       = FixtureCopies(tmp_path / "user").copy(INPUTS / "fusar_two_key_elev.hd5")
+    harness      = BridgeHarness(tmp_path)
+    record       = harness.imported("hd5", source)
     record.state = "error"
     record.save()
 

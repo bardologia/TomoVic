@@ -185,7 +185,7 @@ class SystemMonitor:
         total = 0.0
 
         for key, (busy, whole) in CpuCounters.read().items():
-            prev = self.prev_cpu.get(key)
+            prev               = self.prev_cpu.get(key)
             self.prev_cpu[key] = (busy, whole)
 
             pct = 0.0

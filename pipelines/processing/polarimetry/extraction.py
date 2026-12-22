@@ -12,7 +12,7 @@ sidecar and the result JSON named by the specification.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib     import Path
 
 import numpy as np
 

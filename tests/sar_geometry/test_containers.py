@@ -162,7 +162,7 @@ def test_describe_includes_reference_and_track_count():
 
 def test_describe_window_formatted_when_present():
     """Verifies an azimuth window is described as a half-open interval."""
-    table = _table()
+    table                = _table()
     table.azimuth_window = (1000, 2000)
 
     assert table.describe()["Azimuth window"] == "[1000, 2000)"

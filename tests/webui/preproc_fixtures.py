@@ -215,7 +215,7 @@ def loaded_run(base: Path, **kwargs) -> tuple[CubeExplorer, str]:
     Returns:
         Tuple of the explorer and the loaded cube id.
     """
-    run_dir = make_preproc_run(base, **kwargs)
+    run_dir           = make_preproc_run(base, **kwargs)
     explorer, run_ids = open_runs(base, expected=1)
 
     assert run_ids == [str(run_dir)]

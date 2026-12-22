@@ -195,8 +195,8 @@ class MetricsBarPlotter(PlotBase):
         saved["penalised_score_decomposition"] = self._save(fig, out_dir / "penalised_score_decomposition.png")
 
         fig, ax = plt.subplots(figsize=(6.4, 4.8))
-        wins = [per_k_summary[f"k{k}_win_fraction"] for k in k_vals]
-        bars = ax.bar(k_vals, wins, color=palette, alpha=0.80, edgecolor="white", lw=0.5)
+        wins    = [per_k_summary[f"k{k}_win_fraction"] for k in k_vals]
+        bars    = ax.bar(k_vals, wins, color=palette, alpha=0.80, edgecolor="white", lw=0.5)
         ax.set_xticks(k_vals)
         ax.set_xticklabels([f"$K={k}$" for k in k_vals])
         ax.set_xlabel(r"model order $K$")

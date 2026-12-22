@@ -60,9 +60,9 @@ class CpuCounters:
         for line in lines:
             if not line.startswith("cpu"):
                 continue
-            parts = line.split()
-            vals  = [int(v) for v in parts[1:9]]
-            busy  = sum(vals) - vals[3] - vals[4]
+            parts              = line.split()
+            vals               = [int(v) for v in parts[1:9]]
+            busy               = sum(vals) - vals[3] - vals[4]
             counters[parts[0]] = (busy, sum(vals))
 
         return counters

@@ -827,7 +827,7 @@ def test_compute_interferograms_audits_every_secondary_amplitude(tmp_path, monke
     processor = InterferogramProcessor(config, recorder)
 
     config.tomogram_config.max_amplitude_clip = 1.0
-    primary, secondaries, interferograms = processor._compute_interferograms(tomography, ["PS04", "PS06"])
+    primary, secondaries, interferograms      = processor._compute_interferograms(tomography, ["PS04", "PS06"])
 
     assert processor.secondary_amplitude == {"clip": 1.0, "passes": [
         {"pass": "PS04", "samples": 6, "clipped": 2, "zero": 1, "nonfinite": 0},
@@ -907,7 +907,7 @@ def test_divide_crop_tables_the_subsection_azimuth_ranges(tmp_path):
 def test_job_label_names_the_azimuth_lines():
     """A subsection job is labelled with its suffix and the azimuth lines it covers, so completion and failure lines carry both."""
     from pipelines.processing.generation.tomogram import TomogramProcessor
-    from tools.sar.tomogram_worker                 import PyRatJob
+    from tools.sar.tomogram_worker                import PyRatJob
 
     job = PyRatJob(
         pyrat_root_path       = "/pyrat",

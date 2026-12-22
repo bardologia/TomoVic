@@ -116,7 +116,7 @@ def test_missing_config_field_raises():
 
 def test_renamed_config_field_raises():
     """Verifies a renamed poll-interval field is rejected by name rather than silently defaulted."""
-    cfg = FakeConfig()
+    cfg                 = FakeConfig()
     cfg.poll_interval_s = cfg.poll_interval_sec
     del cfg.poll_interval_sec
 

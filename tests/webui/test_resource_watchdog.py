@@ -262,7 +262,7 @@ def test_state_reports_the_limits_it_enforces(watchdog):
 def test_the_event_log_is_bounded(watchdog):
     """The event log keeps only the most recent 20 entries."""
     for _ in range(60):
-        watchdog.last_kill = 0.0
+        watchdog.last_kill           = 0.0
         watchdog.streaks["ram_kill"] = ResourceWatchdog.SUSTAIN["ram_kill"] - 1
         watchdog._check_kill(ResourceWatchdog.RAM_KILL + 1.0)
 
