@@ -33,7 +33,7 @@ class DistributionPlotter(PlotBase):
         save_dpi      : Resolution the PNGs are written at.
     """
 
-    def __init__(self, n_gaussians : int, logger : Logger, amp_threshold : float, fig_dpi : int = 150, save_dpi : int = 300) -> None:
+    def __init__(self, n_gaussians: int, logger: Logger, amp_threshold: float, fig_dpi: int = 150, save_dpi: int = 300) -> None:
         """Configures the distribution plotter.
 
         Args:
@@ -49,7 +49,7 @@ class DistributionPlotter(PlotBase):
         self.fig_dpi       = fig_dpi
         self.save_dpi      = save_dpi
 
-    def plot_r2_distribution(self, r2_map : np.ndarray, summary : dict, out_dir : Path) -> Dict[str, Path]:
+    def plot_r2_distribution(self, r2_map: np.ndarray, summary: dict, out_dir: Path) -> Dict[str, Path]:
         """Saves the R-squared histogram with KDE and its empirical CDF.
 
         Args:
@@ -117,7 +117,7 @@ class DistributionPlotter(PlotBase):
 
         return saved
 
-    def plot_parameter_distributions(self, parameters_array : np.ndarray, out_dir : Path) -> Dict[str, Path]:
+    def plot_parameter_distributions(self, parameters_array: np.ndarray, out_dir: Path) -> Dict[str, Path]:
         """Saves one violin figure per parameter family across the Gaussian slots.
 
         Args:
@@ -178,7 +178,7 @@ class DistributionPlotter(PlotBase):
 
         return saved
 
-    def plot_param_joint_distributions(self, parameters_array : np.ndarray, out_dir : Path) -> Dict[str, Path]:
+    def plot_param_joint_distributions(self, parameters_array: np.ndarray, out_dir: Path) -> Dict[str, Path]:
         """Saves hexbin densities of the parameter pairs, pooling every slot.
 
         Args:
@@ -232,7 +232,7 @@ class DistributionPlotter(PlotBase):
 
         return saved
 
-    def plot_k_ambiguity_distribution(self, metrics_dict : dict, per_k_summary : dict, out_dir : Path) -> Dict[str, Path]:
+    def plot_k_ambiguity_distribution(self, metrics_dict: dict, per_k_summary: dict, out_dir: Path) -> Dict[str, Path]:
         """Saves the relative selection-margin histogram and its split by selected order.
 
         Args:

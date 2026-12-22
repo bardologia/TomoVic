@@ -33,7 +33,7 @@ class ContrastEstimator:
         range_chunk    : Number of range bins processed per streaming chunk.
     """
 
-    def __init__(self, logger : Logger, floor_fraction : float = 0.25, range_chunk : int = 512) -> None:
+    def __init__(self, logger: Logger, floor_fraction: float = 0.25, range_chunk: int = 512) -> None:
         """Configures the contrast estimator.
 
         Args:
@@ -46,7 +46,7 @@ class ContrastEstimator:
         self.range_chunk    = range_chunk
 
     @staticmethod
-    def contrast_from_amplitude(amp : np.ndarray, floor_fraction : float) -> Tuple[np.ndarray, np.ndarray]:
+    def contrast_from_amplitude(amp: np.ndarray, floor_fraction: float) -> Tuple[np.ndarray, np.ndarray]:
         """Returns the peak-to-floor contrast and the profile peak of an amplitude block.
 
         Args:
@@ -69,13 +69,13 @@ class ContrastEstimator:
 
         return contrast, peak.astype(np.float32)
 
-    def chunk_contrast(self, amp : np.ndarray) -> np.ndarray:
+    def chunk_contrast(self, amp: np.ndarray) -> np.ndarray:
         """Returns the contrast in dB of one amplitude chunk of shape (height, azimuth, range)."""
         contrast, _ = self.contrast_from_amplitude(amp, self.floor_fraction)
 
         return contrast
 
-    def run(self, tomogram : np.ndarray) -> np.ndarray:
+    def run(self, tomogram: np.ndarray) -> np.ndarray:
         """Computes the contrast map of a whole tomogram in range chunks.
 
         Args:
@@ -107,7 +107,7 @@ class KSelectionDiagnostics:
         ambiguity_threshold : Relative margin below which a pixel counts as ambiguous.
     """
 
-    def __init__(self, k_max : int, logger : Logger, ambiguity_threshold : float = 0.05) -> None:
+    def __init__(self, k_max: int, logger: Logger, ambiguity_threshold: float = 0.05) -> None:
         """Configures the model-order diagnostics.
 
         Args:
@@ -119,7 +119,7 @@ class KSelectionDiagnostics:
         self.logger              = logger
         self.ambiguity_threshold = ambiguity_threshold
 
-    def _compute_margin_maps(self, penalised_per_k : np.ndarray, best_k_map : np.ndarray) -> Dict[str, np.ndarray]:
+    def _compute_margin_maps(self, penalised_per_k: np.ndarray, best_k_map: np.ndarray) -> Dict[str, np.ndarray]:
         """Computes how far the winning model order sits from its competitors.
 
         Args:
@@ -162,7 +162,7 @@ class KSelectionDiagnostics:
             "k_relative_margin_map" : rel_margin,
         }
 
-    def _compute_per_k_summary(self, mse_per_k : np.ndarray, penalised_per_k : np.ndarray, best_k_map : np.ndarray) -> Dict[str, float]:
+    def _compute_per_k_summary(self, mse_per_k: np.ndarray, penalised_per_k: np.ndarray, best_k_map: np.ndarray) -> Dict[str, float]:
         """Summarises the residual, penalty and win rate of each model order.
 
         Args:
@@ -197,7 +197,7 @@ class KSelectionDiagnostics:
 
         return summary
 
-    def run(self, diagnostics : dict) -> Tuple[Dict[str, np.ndarray], Dict[str, float]]:
+    def run(self, diagnostics: dict) -> Tuple[Dict[str, np.ndarray], Dict[str, float]]:
         """Derives the margin maps and per-order summary from the fitter diagnostics.
 
         Args:
@@ -242,7 +242,7 @@ class ParameterMapBuilder:
         amp_threshold : Amplitude above which a Gaussian slot counts as active.
     """
 
-    def __init__(self, n_gaussians : int, amp_threshold : float) -> None:
+    def __init__(self, n_gaussians: int, amp_threshold: float) -> None:
         """Fixes the slot count and the activity threshold the maps are derived with.
 
         Args:
@@ -366,7 +366,7 @@ class FitBoundCensus:
     RELATIVE_TOLERANCE = 1e-4
     WARN_FRACTION      = 0.05
 
-    def __init__(self, height_axis : np.ndarray, activity_threshold : float) -> None:
+    def __init__(self, height_axis: np.ndarray, activity_threshold: float) -> None:
         """Derives the fitter's clamp bounds from the height axis.
 
         Args:
@@ -382,7 +382,7 @@ class FitBoundCensus:
         self.mu_upper           = float(height_axis[-1])
         self.mu_tolerance       = self.RELATIVE_TOLERANCE * h_span
 
-    def count(self, amplitudes : np.ndarray, means : np.ndarray, sigmas : np.ndarray) -> Dict[str, int]:
+    def count(self, amplitudes: np.ndarray, means: np.ndarray, sigmas: np.ndarray) -> Dict[str, int]:
         """Counts the active slots and those on each bound.
 
         Args:
@@ -402,7 +402,7 @@ class FitBoundCensus:
             "mu_at_bound"    : int((active & ((means <= self.mu_lower + self.mu_tolerance) | (means >= self.mu_upper - self.mu_tolerance))).sum()),
         }
 
-    def count_rows(self, parameters : np.ndarray) -> Dict[str, int]:
+    def count_rows(self, parameters: np.ndarray) -> Dict[str, int]:
         """Counts a flattened batch whose rows interleave amplitude, mean and sigma per slot.
 
         Args:
@@ -410,7 +410,7 @@ class FitBoundCensus:
         """
         return self.count(parameters[:, 0::3], parameters[:, 1::3], parameters[:, 2::3])
 
-    def count_stack(self, parameters_array : np.ndarray, n_gaussians : int) -> Dict[str, int]:
+    def count_stack(self, parameters_array: np.ndarray, n_gaussians: int) -> Dict[str, int]:
         """Counts a parameter stack slot by slot, holding one slot's maps at a time.
 
         Args:
@@ -427,13 +427,13 @@ class FitBoundCensus:
         return totals
 
     @staticmethod
-    def add(totals : Dict[str, int], counts : Dict[str, int]) -> None:
+    def add(totals: Dict[str, int], counts: Dict[str, int]) -> None:
         """Adds one batch's counts into running totals in place."""
         for key, value in counts.items():
             totals[key] = totals.get(key, 0) + value
 
     @staticmethod
-    def fractions(counts : Dict[str, int]) -> Dict[str, float]:
+    def fractions(counts: Dict[str, int]) -> Dict[str, float]:
         """Returns each bound count as a share of the active slots, NaN when no slot is active.
 
         Returns:
@@ -446,7 +446,7 @@ class FitBoundCensus:
             for key in ("sigma_at_lower", "sigma_at_upper", "mu_at_bound")
         }
 
-    def report(self, counts : Dict[str, int], logger : Logger, label : str) -> None:
+    def report(self, counts: Dict[str, int], logger: Logger, label: str) -> None:
         """Logs the bound shares and warns for every share above WARN_FRACTION.
 
         Args:
@@ -482,7 +482,7 @@ class FittingMetricsCalculator:
 
     LOG_EVERY_SECONDS = 120.0
 
-    def __init__(self, n_gaussians : int, logger : Logger, threshold_factor : float, truncation_index : int, amp_threshold : float, range_chunk : int = 128) -> None:
+    def __init__(self, n_gaussians: int, logger: Logger, threshold_factor: float, truncation_index: int, amp_threshold: float, range_chunk: int = 128) -> None:
         """Configures the metrics calculator to mirror the fitter's preprocessing.
 
         Args:
@@ -509,7 +509,7 @@ class FittingMetricsCalculator:
         """Returns the tomogram of shape (height, azimuth, range) as a read-only memory map."""
         return np.load(str(tomogram_path), mmap_mode="r", allow_pickle=False)
 
-    def _reconstruct_slice(self, parameters_array : np.ndarray, h_val : float) -> np.ndarray:
+    def _reconstruct_slice(self, parameters_array: np.ndarray, h_val: float) -> np.ndarray:
         """Evaluates the fitted mixture at one height.
 
         Args:
@@ -521,7 +521,7 @@ class FittingMetricsCalculator:
         """
         return GaussianMixture.evaluate_slice(parameters_array, h_val, self.n_gaussians)
 
-    def _contrast_and_r2_maps(self, tomogram : np.ndarray, parameters_array : np.ndarray, height_axis : np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    def _contrast_and_r2_maps(self, tomogram: np.ndarray, parameters_array: np.ndarray, height_axis: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
         """Streams the tomogram to build the contrast and reconstruction-quality maps.
 
         Args:
@@ -570,7 +570,7 @@ class FittingMetricsCalculator:
         self.logger.subsection(f"Streamed {n_chunks} range chunks in {perf_counter() - started:.1f}s")
         return contrast_db, r2_map
 
-    def _compute_global_summary(self, r2_map : np.ndarray, activity_map : np.ndarray) -> Dict[str, float]:
+    def _compute_global_summary(self, r2_map: np.ndarray, activity_map: np.ndarray) -> Dict[str, float]:
         """Summarises fit quality and the distribution of active-slot counts.
 
         Args:
@@ -607,7 +607,7 @@ class FittingMetricsCalculator:
 
         return summary
 
-    def _compute_snr_summary(self, snr_db_map : np.ndarray, r2_map : np.ndarray, best_k_map : Optional[np.ndarray], max_samples : int = 1_000_000) -> Dict[str, float]:
+    def _compute_snr_summary(self, snr_db_map: np.ndarray, r2_map: np.ndarray, best_k_map: Optional[np.ndarray], max_samples: int = 1_000_000) -> Dict[str, float]:
         """Summarises the contrast distribution and its relation to fit quality.
 
         Args:
@@ -654,7 +654,7 @@ class FittingMetricsCalculator:
 
         return summary
 
-    def run(self, parameters_array : np.ndarray, metadata : dict, tomogram_path : Path, diagnostics : Optional[dict] = None) -> dict:
+    def run(self, parameters_array: np.ndarray, metadata: dict, tomogram_path: Path, diagnostics: Optional[dict] = None) -> dict:
         """Computes every fit-quality map and summary for one parameter run.
 
         Args:

@@ -19,7 +19,7 @@ class SigmaScan:
     """Loss and masked Adam loop for one batch of profiles."""
 
     @staticmethod
-    def mark_step(n_steps : int) -> int:
+    def mark_step(n_steps: int) -> int:
         """Returns the step whose per-pixel loss is kept, where the last tenth of the Adam steps begins."""
         return n_steps - max(1, n_steps // 10)
 

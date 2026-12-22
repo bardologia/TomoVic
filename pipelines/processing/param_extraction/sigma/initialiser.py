@@ -22,7 +22,7 @@ class PeakInitialiser:
         n_workers : Number of worker processes; 1 keeps the work in-process.
     """
 
-    def __init__(self, n_workers : int = 1) -> None:
+    def __init__(self, n_workers: int = 1) -> None:
         """Creates the initialiser and warms its process pool when parallel.
 
         Args:
@@ -42,7 +42,7 @@ class PeakInitialiser:
             list(self._pool.map(abs, range(self.n_workers)))
 
     @staticmethod
-    def _prominence_worker(raw_chunk : np.ndarray, height_axis : np.ndarray, K : int, sigma_guess : float, min_dist : int, prominence_frac : float) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def _prominence_worker(raw_chunk: np.ndarray, height_axis: np.ndarray, K: int, sigma_guess: float, min_dist: int, prominence_frac: float) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Initialises one chunk of profiles from their prominent peaks.
 
         Peaks are ranked by prominence; when fewer than K are found the
@@ -108,7 +108,7 @@ class PeakInitialiser:
         return amps, mus, sigs
 
     @staticmethod
-    def sigma_base(height_axis : np.ndarray, K : int) -> float:
+    def sigma_base(height_axis: np.ndarray, K: int) -> float:
         """Returns the heuristic initial sigma in metres before any division.
 
         Args:
@@ -125,7 +125,7 @@ class PeakInitialiser:
         return max(2.0 * dh, h_span / (8.0 * K))
 
     @classmethod
-    def sigma_guess(cls, height_axis : np.ndarray, K : int, sigma_divisor : float) -> float:
+    def sigma_guess(cls, height_axis: np.ndarray, K: int, sigma_divisor: float) -> float:
         """Returns the initial sigma in metres after applying the divisor.
 
         Args:
@@ -141,7 +141,7 @@ class PeakInitialiser:
 
         return cls.sigma_base(height_axis, K) / float(sigma_divisor)
 
-    def run(self, prof_raw : np.ndarray, height_axis : np.ndarray, K : int, prominence_frac : float = 0.05, sigma_divisor : float = 1.0) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def run(self, prof_raw: np.ndarray, height_axis: np.ndarray, K: int, prominence_frac: float = 0.05, sigma_divisor: float = 1.0) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Initialises every profile, splitting the work across the pool.
 
         Args:

@@ -41,7 +41,7 @@ class PixelExampleBase(PlotBase):
 
     SEED = 42
 
-    def __init__(self, n_gaussians : int, logger : Logger, n_fits_per_k : int, amp_threshold : float, fig_dpi : int = 150, save_dpi : int = 300) -> None:
+    def __init__(self, n_gaussians: int, logger: Logger, n_fits_per_k: int, amp_threshold: float, fig_dpi: int = 150, save_dpi: int = 300) -> None:
         """Fixes the slot count, the sample size per group and the drawing threshold.
 
         Args:
@@ -59,7 +59,7 @@ class PixelExampleBase(PlotBase):
         self.fig_dpi       = fig_dpi
         self.save_dpi      = save_dpi
 
-    def _select_pixels_by_group(self, group_map : np.ndarray, eligible : np.ndarray) -> Dict[int, np.ndarray]:
+    def _select_pixels_by_group(self, group_map: np.ndarray, eligible: np.ndarray) -> Dict[int, np.ndarray]:
         """Samples example pixel coordinates for every group value from 1 to the slot count.
 
         Args:
@@ -90,13 +90,13 @@ class PixelExampleBase(PlotBase):
         return groups
 
     @staticmethod
-    def _all_pixels(pixels_by_group : Dict[int, np.ndarray]) -> np.ndarray:
+    def _all_pixels(pixels_by_group: Dict[int, np.ndarray]) -> np.ndarray:
         """Concatenates the sampled pixels of every group into one (n_pixels, 2) array."""
         non_empty = [px for px in pixels_by_group.values() if px.shape[0] > 0]
 
         return np.concatenate(non_empty, axis=0) if non_empty else np.empty((0, 2), dtype=np.int32)
 
-    def _read_raw_profiles(self, tomogram_path : Path, all_pixels : np.ndarray) -> Dict[Tuple[int, int], np.ndarray]:
+    def _read_raw_profiles(self, tomogram_path: Path, all_pixels: np.ndarray) -> Dict[Tuple[int, int], np.ndarray]:
         """Reads the raw amplitude profile of each sampled pixel from the memory-mapped tomogram.
 
         Args:
@@ -117,7 +117,7 @@ class PixelExampleBase(PlotBase):
 
         return raw_profiles
 
-    def _reconstruct_pixel(self, params : np.ndarray, height_axis : np.ndarray) -> Tuple[np.ndarray, List[np.ndarray]]:
+    def _reconstruct_pixel(self, params: np.ndarray, height_axis: np.ndarray) -> Tuple[np.ndarray, List[np.ndarray]]:
         """Evaluates one pixel's mixture and its individual components.
 
         Args:
@@ -129,7 +129,7 @@ class PixelExampleBase(PlotBase):
         """
         return GaussianMixture.evaluate_pixel(params, height_axis, self.n_gaussians)
 
-    def _draw_components(self, ax : plt.Axes, height_axis : np.ndarray, comps : List[np.ndarray], params : np.ndarray, comp_colors : list) -> None:
+    def _draw_components(self, ax: plt.Axes, height_axis: np.ndarray, comps: List[np.ndarray], params: np.ndarray, comp_colors: list) -> None:
         """Fills and outlines every component whose amplitude clears the drawing threshold.
 
         Args:
@@ -144,7 +144,7 @@ class PixelExampleBase(PlotBase):
                 ax.fill_between(height_axis, comp, alpha=0.20, color=comp_colors[k], zorder=2)
                 ax.plot(height_axis, comp, color=comp_colors[k], lw=0.9, alpha=0.85, label=f"$g_{{{k + 1}}}$")
 
-    def _plot_pixel_residual(self, height_axis : np.ndarray, residual : np.ndarray, title : str, ylabel : str, path : Path) -> Path:
+    def _plot_pixel_residual(self, height_axis: np.ndarray, residual: np.ndarray, title: str, ylabel: str, path: Path) -> Path:
         """Saves one pixel's signed residual against elevation.
 
         Args:
@@ -172,7 +172,7 @@ class PixelExampleBase(PlotBase):
         return self._save(fig, path)
 
     @staticmethod
-    def _group_dir(out_dir : Path, K : int) -> Path:
+    def _group_dir(out_dir: Path, K: int) -> Path:
         """Creates and returns the ``k<K>`` subdirectory the group's figures are written to."""
         k_dir = out_dir / f"k{K}"
         k_dir.mkdir(parents=True, exist_ok=True)
@@ -206,7 +206,7 @@ class ExampleFitPlotter(PixelExampleBase):
         self.threshold_factor = threshold_factor
         self.truncation_index = truncation_index
 
-    def _extract_pixel_profiles(self, tomogram_path : Path, all_pixels : np.ndarray) -> Dict[Tuple[int, int], Tuple[np.ndarray, np.ndarray]]:
+    def _extract_pixel_profiles(self, tomogram_path: Path, all_pixels: np.ndarray) -> Dict[Tuple[int, int], Tuple[np.ndarray, np.ndarray]]:
         """Reads the raw and preprocessed elevation profile of each sampled pixel.
 
         Args:

@@ -260,11 +260,11 @@ class ParameterIO:
         logger : Logger for the read and write reports.
     """
 
-    def __init__(self, logger : Logger) -> None:
+    def __init__(self, logger: Logger) -> None:
         """Binds the reader/writer to a logger."""
         self.logger = logger
 
-    def save_params(self, parameters_array : np.ndarray, npy_path : Path) -> Path:
+    def save_params(self, parameters_array: np.ndarray, npy_path: Path) -> Path:
         """Saves the fitted parameter stack as a contiguous .npy file.
 
         Args:
@@ -281,12 +281,12 @@ class ParameterIO:
 
         return npy_path
 
-    def load_params(self, npy_path : Path) -> np.ndarray:
+    def load_params(self, npy_path: Path) -> np.ndarray:
         """Loads a parameter stack of shape (3 * k_max, azimuth, range) as float32."""
         self.logger.subsection("Loading saved parameters for metrics and plots")
         return np.load(str(npy_path)).astype(np.float32, copy=False)
 
-    def save_diagnostics(self, diagnostics : dict, npz_path : Path) -> Path:
+    def save_diagnostics(self, diagnostics: dict, npz_path: Path) -> Path:
         """Saves the fit diagnostics arrays into a single .npz archive.
 
         Args:
@@ -303,12 +303,12 @@ class ParameterIO:
 
         return npz_path
 
-    def load_diagnostics(self, npz_path : Path) -> dict:
+    def load_diagnostics(self, npz_path: Path) -> dict:
         """Returns every array stored in the fit diagnostics .npz archive."""
         self.logger.subsection("Loading fit diagnostics for metrics and plots")
         with np.load(str(npz_path)) as data:
             return {key: data[key] for key in data.files}
 
-    def load_metadata(self, meta_path : Path) -> dict:
+    def load_metadata(self, meta_path: Path) -> dict:
         """Returns the run metadata dictionary read from the given JSON path."""
         return FileIO.load_json(meta_path)

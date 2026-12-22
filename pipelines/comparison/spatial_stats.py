@@ -134,7 +134,7 @@ class ContrastEstimator:
         range_chunk: Number of range bins processed per streaming chunk.
     """
 
-    def __init__(self, logger : Logger, floor_fraction : float = 0.25, range_chunk : int = 512) -> None:
+    def __init__(self, logger: Logger, floor_fraction: float = 0.25, range_chunk: int = 512) -> None:
         """Configures the contrast estimator.
 
         Args:
@@ -147,7 +147,7 @@ class ContrastEstimator:
         self.range_chunk    = range_chunk
 
     @staticmethod
-    def contrast_from_amplitude(amp : np.ndarray, floor_fraction : float) -> Tuple[np.ndarray, np.ndarray]:
+    def contrast_from_amplitude(amp: np.ndarray, floor_fraction: float) -> Tuple[np.ndarray, np.ndarray]:
         """Returns the peak-to-floor contrast and the profile peak of an amplitude block.
 
         Args:
@@ -171,13 +171,13 @@ class ContrastEstimator:
 
         return contrast, peak.astype(np.float32)
 
-    def chunk_contrast(self, amp : np.ndarray) -> np.ndarray:
+    def chunk_contrast(self, amp: np.ndarray) -> np.ndarray:
         """Returns the contrast in dB of one amplitude chunk of shape (height, azimuth, range)."""
         contrast, _ = self.contrast_from_amplitude(amp, self.floor_fraction)
 
         return contrast
 
-    def run(self, tomogram : np.ndarray) -> np.ndarray:
+    def run(self, tomogram: np.ndarray) -> np.ndarray:
         """Computes the contrast map of a whole tomogram in range chunks.
 
         Args:

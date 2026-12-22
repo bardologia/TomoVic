@@ -28,7 +28,7 @@ class SpatialMapPlotter(PlotBase):
         save_dpi    : Resolution the PNGs are written at.
     """
 
-    def __init__(self, n_gaussians : int, logger : Logger, fig_dpi : int = 150, save_dpi : int = 300) -> None:
+    def __init__(self, n_gaussians: int, logger: Logger, fig_dpi: int = 150, save_dpi: int = 300) -> None:
         """Configures the spatial map plotter.
 
         Args:
@@ -42,7 +42,7 @@ class SpatialMapPlotter(PlotBase):
         self.fig_dpi     = fig_dpi
         self.save_dpi    = save_dpi
 
-    def plot_discrete_k_map(self, k_map : np.ndarray, title : str, cbar_label : str, out_path : Path) -> Path:
+    def plot_discrete_k_map(self, k_map: np.ndarray, title: str, cbar_label: str, out_path: Path) -> Path:
         """Saves a discretely coloured map of an integer model-order field.
 
         Args:
@@ -125,7 +125,7 @@ class SpatialMapPlotter(PlotBase):
 
         return saved
 
-    def plot_activity_map(self, activity_map : np.ndarray, amp_threshold : float, out_dir : Path) -> Path:
+    def plot_activity_map(self, activity_map: np.ndarray, amp_threshold: float, out_dir: Path) -> Path:
         """Saves the discrete map of active Gaussian slots per pixel.
 
         Args:
@@ -145,7 +145,7 @@ class SpatialMapPlotter(PlotBase):
             out_dir / "n_gaussians_map.png",
         )
 
-    def plot_parameter_maps(self, maps_dict : Dict[str, np.ndarray], out_dir : Path) -> Dict[str, Path]:
+    def plot_parameter_maps(self, maps_dict: Dict[str, np.ndarray], out_dir: Path) -> Dict[str, Path]:
         """Saves the masked per-slot amplitude, centroid, spread and separation maps.
 
         Args:
@@ -204,7 +204,7 @@ class SpatialMapPlotter(PlotBase):
 
         return saved
 
-    def plot_r2_spatial_map(self, r2_map : np.ndarray, out_path : Path) -> Path:
+    def plot_r2_spatial_map(self, r2_map: np.ndarray, out_path: Path) -> Path:
         """Saves the per-pixel fit-quality map, with the colour floor at its 1st percentile.
 
         Args:
@@ -233,7 +233,7 @@ class SpatialMapPlotter(PlotBase):
             path           = out_path,
         )
 
-    def plot_snr_map(self, snr_db_map : np.ndarray, out_path : Path) -> Path:
+    def plot_snr_map(self, snr_db_map: np.ndarray, out_path: Path) -> Path:
         """Saves the per-pixel peak-to-floor contrast map, clipped to its 1st-99th percentiles.
 
         Args:

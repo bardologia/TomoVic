@@ -92,7 +92,7 @@ class FittingResultPlotter(PlotBase):
             d.mkdir(parents=True, exist_ok=True)
         return dirs
 
-    def _run_spatial_maps(self, metrics_dict : dict, r2_map : np.ndarray, activity_map : np.ndarray, dirs : Dict[str, Path]) -> Dict[str, Path]:
+    def _run_spatial_maps(self, metrics_dict: dict, r2_map: np.ndarray, activity_map: np.ndarray, dirs: Dict[str, Path]) -> Dict[str, Path]:
         """Saves the colour maps of activity, model order, fit quality and parameters.
 
         Args:
@@ -124,7 +124,7 @@ class FittingResultPlotter(PlotBase):
 
         return saved
 
-    def _run_distributions(self, parameters_array : np.ndarray, r2_map : np.ndarray, summary : dict, dirs : Dict[str, Path]) -> Dict[str, Path]:
+    def _run_distributions(self, parameters_array: np.ndarray, r2_map: np.ndarray, summary: dict, dirs: Dict[str, Path]) -> Dict[str, Path]:
         """Saves the R-squared, per-slot and joint parameter distribution figures.
 
         Args:
@@ -149,7 +149,7 @@ class FittingResultPlotter(PlotBase):
 
         return saved
 
-    def _run_metrics_and_snr(self, metrics_dict : dict, r2_map : np.ndarray, summary : dict, dirs : Dict[str, Path]) -> Dict[str, Path]:
+    def _run_metrics_and_snr(self, metrics_dict: dict, r2_map: np.ndarray, summary: dict, dirs: Dict[str, Path]) -> Dict[str, Path]:
         """Saves the summary bars, the contrast map and the model-order ambiguity figures.
 
         Args:
@@ -205,7 +205,7 @@ class FittingResultPlotter(PlotBase):
 
         return saved
 
-    def _run_example_fits(self, parameters_array : np.ndarray, metrics_dict : dict, r2_map : np.ndarray, height_axis : np.ndarray, tomogram_path : Path, dirs : Dict[str, Path]) -> Dict[str, Path]:
+    def _run_example_fits(self, parameters_array: np.ndarray, metrics_dict: dict, r2_map: np.ndarray, height_axis: np.ndarray, tomogram_path: Path, dirs: Dict[str, Path]) -> Dict[str, Path]:
         """Saves the per-pixel example fits, skipped when no selected-order map exists.
 
         Args:
@@ -231,7 +231,7 @@ class FittingResultPlotter(PlotBase):
 
         return saved
 
-    def run(self, parameters_array : np.ndarray, metrics_dict : dict, metadata : dict, tomogram_path : Path) -> Dict[str, Path]:
+    def run(self, parameters_array: np.ndarray, metrics_dict: dict, metadata: dict, tomogram_path: Path) -> Dict[str, Path]:
         """Renders every figure of the fit report.
 
         Args:

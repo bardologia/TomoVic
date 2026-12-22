@@ -32,7 +32,7 @@ class MetricsBarPlotter(PlotBase):
         save_dpi: Resolution the PNGs are written at.
     """
 
-    def __init__(self, n_gaussians : int, logger : Logger, fig_dpi : int = 150, save_dpi : int = 300) -> None:
+    def __init__(self, n_gaussians: int, logger: Logger, fig_dpi: int = 150, save_dpi: int = 300) -> None:
         """Configures the metrics plotter.
 
         Args:
@@ -46,7 +46,7 @@ class MetricsBarPlotter(PlotBase):
         self.fig_dpi     = fig_dpi
         self.save_dpi    = save_dpi
 
-    def _plot_r2_percentiles(self, summary : dict, out_dir : Path) -> Dict[str, Path]:
+    def _plot_r2_percentiles(self, summary: dict, out_dir: Path) -> Dict[str, Path]:
         """Saves a bar chart of the R-squared percentiles with the mean marked.
 
         Args:
@@ -89,7 +89,7 @@ class MetricsBarPlotter(PlotBase):
 
         return {"r2_percentiles": self._save(fig, out_dir / "r2_percentiles.png")}
 
-    def _plot_active_count_distribution(self, summary : dict, out_dir : Path) -> Dict[str, Path]:
+    def _plot_active_count_distribution(self, summary: dict, out_dir: Path) -> Dict[str, Path]:
         """Saves the share of fitted pixels carrying each active-Gaussian count.
 
         Args:
@@ -130,7 +130,7 @@ class MetricsBarPlotter(PlotBase):
 
         return {"active_count_distribution": self._save(fig, out_dir / "active_count_distribution.png")}
 
-    def plot_global_metrics_summary(self, summary : dict, out_dir : Path) -> Dict[str, Path]:
+    def plot_global_metrics_summary(self, summary: dict, out_dir: Path) -> Dict[str, Path]:
         """Saves the R-squared percentile and active-count figures.
 
         Args:
@@ -147,7 +147,7 @@ class MetricsBarPlotter(PlotBase):
 
         return saved
 
-    def plot_mse_penalty_per_k(self, mse_per_k : np.ndarray, per_k_summary : dict, out_dir : Path) -> Dict[str, Path]:
+    def plot_mse_penalty_per_k(self, mse_per_k: np.ndarray, per_k_summary: dict, out_dir: Path) -> Dict[str, Path]:
         """Saves the per-order residual spread, penalty decomposition and win rate.
 
         Args:

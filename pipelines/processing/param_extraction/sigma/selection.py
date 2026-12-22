@@ -26,7 +26,7 @@ class BestKSelector:
         k_max : Largest mixture order considered.
     """
 
-    def __init__(self, k_max : int, logger : Logger) -> None:
+    def __init__(self, k_max: int, logger: Logger) -> None:
         """Stores the selection ceiling and the logger.
 
         Args:
@@ -36,7 +36,7 @@ class BestKSelector:
         self.k_max  = k_max
         self.logger = logger
 
-    def score(self, gpu_results : Dict[int, tuple], batch_tag : str = "") -> np.ndarray:
+    def score(self, gpu_results: Dict[int, tuple], batch_tag: str = "") -> np.ndarray:
         """Stacks the per-K fit errors into one array.
 
         Scoring runs on the extractor's background thread while the main

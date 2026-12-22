@@ -183,7 +183,7 @@ class AdamConvergence:
     IMPROVEMENT_RTOL     = 0.01
     WARN_IMPROVING_SHARE = 0.1
 
-    def __init__(self, modes : list, k_max : int, n_steps : int) -> None:
+    def __init__(self, modes: list, k_max: int, n_steps: int) -> None:
         """Zeroes the per-mode accumulators.
 
         Args:
@@ -197,7 +197,7 @@ class AdamConvergence:
         self.improving = {mode: np.zeros(k_max, dtype=np.int64) for mode in modes}
 
     @classmethod
-    def still_improving(cls, loss_mark : np.ndarray, final_mse : np.ndarray) -> int:
+    def still_improving(cls, loss_mark: np.ndarray, final_mse: np.ndarray) -> int:
         """Returns how many pixels lost more than IMPROVEMENT_RTOL of their loss over the last tenth of the steps.
 
         Args:
@@ -206,7 +206,7 @@ class AdamConvergence:
         """
         return int(((loss_mark - final_mse) > cls.IMPROVEMENT_RTOL * loss_mark).sum())
 
-    def describe(self, loss_curve : np.ndarray, n_pixels : int, n_improving : int) -> str:
+    def describe(self, loss_curve: np.ndarray, n_pixels: int, n_improving: int) -> str:
         """Returns the mean loss at the first, middle and last step and the still-improving share of one batch, mode and K.
 
         Args:
@@ -219,7 +219,7 @@ class AdamConvergence:
 
         return f"mean loss {mean[0]:.3e} at step 0, {mean[mid]:.3e} at step {mid}, {mean[-1]:.3e} at step {self.n_steps - 1}; {n_improving / max(n_pixels, 1):.1%} of pixels still improving by > {self.IMPROVEMENT_RTOL:.0%} over the last {self.n_steps - SigmaScan.mark_step(self.n_steps)} steps"
 
-    def add(self, mode : str, K : int, loss_curve : np.ndarray, n_pixels : int, n_improving : int) -> None:
+    def add(self, mode: str, K: int, loss_curve: np.ndarray, n_pixels: int, n_improving: int) -> None:
         """Adds one batch's sums for a mode and K to the totals.
 
         Args:
@@ -233,7 +233,7 @@ class AdamConvergence:
         self.pixels   [mode][K - 1] += n_pixels
         self.improving[mode][K - 1] += n_improving
 
-    def report(self, logger : Logger) -> None:
+    def report(self, logger: Logger) -> None:
         """Logs the still-improving share of every mode and K and warns above WARN_IMPROVING_SHARE.
 
         Args:
@@ -247,7 +247,7 @@ class AdamConvergence:
                 if share > self.WARN_IMPROVING_SHARE:
                     logger.warning(f"Mode {mode}, K={K}: {share:.1%} of the fitted pixels still lost more than {self.IMPROVEMENT_RTOL:.0%} of their loss over the last {self.n_steps - SigmaScan.mark_step(self.n_steps)} of {self.n_steps} Adam steps; adam_steps may be too few for this fit to converge")
 
-    def diagnostics(self, mode : str) -> Dict[str, np.ndarray]:
+    def diagnostics(self, mode: str) -> Dict[str, np.ndarray]:
         """Returns a mode's convergence arrays as saved into fit_diagnostics.npz.
 
         Returns:
@@ -536,7 +536,7 @@ class SigmaFittingExtractor:
         return pf, norm, scale, active, r_end
 
     @staticmethod
-    def _pad_rows(arr : np.ndarray, target : int) -> np.ndarray:
+    def _pad_rows(arr: np.ndarray, target: int) -> np.ndarray:
         """Zero-pads a 2-D array to exactly `target` rows."""
         pad = target - arr.shape[0]
         if pad == 0:
@@ -631,7 +631,7 @@ class SigmaFittingExtractor:
         return gpu_results
 
     @staticmethod
-    def _materialize_chunk(pending : tuple, final_amps : np.ndarray, final_mus : np.ndarray, final_sigs : np.ndarray, final_mse : np.ndarray) -> Tuple[np.ndarray, int]:
+    def _materialize_chunk(pending: tuple, final_amps: np.ndarray, final_mus: np.ndarray, final_sigs: np.ndarray, final_mse: np.ndarray) -> Tuple[np.ndarray, int]:
         """Copies one pending device chunk into the batch result arrays and returns its convergence sums.
 
         Args:
@@ -741,7 +741,7 @@ class SigmaFittingExtractor:
         self.logger.subsection(f"{batch_tag} | mode {mode} select+store elapsed : {perf_counter() - t_score:.1f}s")
 
     @staticmethod
-    def _throttle_scorings(futures : list, max_pending : int) -> None:
+    def _throttle_scorings(futures: list, max_pending: int) -> None:
         """Blocks until fewer than `max_pending` scoring futures are unfinished.
 
         Args:
