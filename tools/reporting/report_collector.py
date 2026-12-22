@@ -33,8 +33,7 @@ class RunReportLocator:
         """Returns the run's report paths, newest last.
 
         Returns:
-            Every matching report path, or only the newest when the config sets
-            latest_only.
+            Every matching report path, or only the newest when the config sets latest_only.
 
         Raises:
             FileNotFoundError : If the inference directory is missing, or holds no
@@ -165,8 +164,7 @@ class ReportCollection:
         """Collects every located report of the run.
 
         Returns:
-            Mapping with the run directory, collector directory, number of
-            reports collected and their destination paths.
+            Mapping with the run directory, collector directory, number of reports collected and their destination paths.
         """
         self.logger.subsection(f"Collecting reports: {Path(self.config.run_directory).name}")
 

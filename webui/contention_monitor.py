@@ -238,8 +238,7 @@ class ContentionMonitor:
             dt : Seconds elapsed since the previous sample.
 
         Returns:
-            Dictionary with "in_mbs" and "out_mbs" in MB/s; zeros on the first
-            sample or when /proc/vmstat cannot be read.
+            Dictionary with "in_mbs" and "out_mbs" in MB/s; zeros on the first sample or when /proc/vmstat cannot be read.
         """
         pin, pout = 0, 0
         try:
@@ -765,8 +764,7 @@ class ContentionMonitor:
         backed by a /dev node, then resolves that node through any symlink.
 
         Returns:
-            Device name such as "nvme0n1p2" or "dm-3", or None when no mount matches
-            or /proc/mounts is unreadable.
+            Device name such as "nvme0n1p2" or "dm-3", or None when no mount matches or /proc/mounts is unreadable.
         """
         target = self.paths.repo_root.resolve()
         best   = ("", None)

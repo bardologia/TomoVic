@@ -205,8 +205,7 @@ class ScriptConfigResolver:
             interpreter : Python interpreter to resolve under.
 
         Returns:
-            The resolution result, or `ok` False with an error when no configuration is
-            detected or the bootstrap fails.
+            The resolution result, or `ok` False with an error when no configuration is detected or the bootstrap fails.
 
         Raises:
             BaseException : Re-raises whatever the leading resolution raised, in the

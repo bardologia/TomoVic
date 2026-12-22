@@ -410,8 +410,7 @@ class SavedRunRouter(SubRouter):
             saved_id : Identifier of the saved run, from the wildcard path segment.
 
         Returns:
-            None. Answers 404 when the entry is unknown or points at entry points that
-            no longer exist.
+            None. Answers 404 when the entry is unknown or points at entry points that no longer exist.
         """
         entry = self.saved_runs.get(saved_id)
         if entry is None:

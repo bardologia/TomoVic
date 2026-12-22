@@ -88,8 +88,7 @@ class CoherenceEstimator:
                                before smoothing, or None.
 
         Returns:
-            Tuple of magnitude clipped to [0, 1] and phase in radians, both of
-            shape (azimuth, range).
+            Tuple of magnitude clipped to [0, 1] and phase in radians, both of shape (azimuth, range).
         """
         coherence = self._complex_coherence(primary, secondary, flattening_phase)
 
@@ -106,7 +105,6 @@ class CoherenceEstimator:
             interferogram     : Flattened complex interferogram of shape (azimuth, range).
 
         Returns:
-            Tuple of coherence magnitude in [0, 1] and phase in radians, both of
-            shape (azimuth, range).
+            Tuple of coherence magnitude in [0, 1] and phase in radians, both of shape (azimuth, range).
         """
         return self.estimate(primary_amplitude, np.conj(interferogram))

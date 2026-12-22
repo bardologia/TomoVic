@@ -52,8 +52,7 @@ class RunLauncher:
             queue       : Whether to enqueue the run instead of starting it immediately.
 
         Returns:
-            The process manager's launch result, or a failed result when the interpreter
-            is unknown.
+            The process manager's launch result, or a failed result when the interpreter is unknown.
         """
         error = self.interpreter_error(interpreter)
         if error:

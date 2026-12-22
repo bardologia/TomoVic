@@ -357,8 +357,7 @@ class InterferogramProcessor:
             dem_phase     : DEM-induced phase of the same shape, in radians.
 
         Returns:
-            Complex phasor of shape (azimuth, range) with unit magnitude, carrying the
-            flattened interferometric phase in radians.
+            Complex phasor of shape (azimuth, range) with unit magnitude, carrying the flattened interferometric phase in radians.
         """
         deramped_secondary = secondary_slc * np.exp(1.0j * dem_phase)
         phasor             = primary_slc * np.conj(deramped_secondary)

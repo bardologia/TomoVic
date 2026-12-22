@@ -254,8 +254,7 @@ class TrackProfiles:
             component : Either 'vertical' or 'horizontal'.
 
         Returns:
-            Profiles in metres with the reference pass subtracted, shape
-            (n_tracks, n_azimuth).
+            Profiles in metres with the reference pass subtracted, shape (n_tracks, n_azimuth).
 
         Raises:
             ValueError : If the component is neither 'vertical' nor 'horizontal'.

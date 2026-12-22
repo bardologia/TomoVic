@@ -58,8 +58,7 @@ class PeakInitialiser:
             prominence_frac : Peak prominence as a fraction of the profile max.
 
         Returns:
-            Tuple of amplitudes, means in metres and sigmas in metres, each of
-            shape (chunk_N, K).
+            Tuple of amplitudes, means in metres and sigmas in metres, each of shape (chunk_N, K).
         """
         chunk_N, H = raw_chunk.shape
         amps       = np.zeros((chunk_N, K), dtype=np.float32)
@@ -116,8 +115,7 @@ class PeakInitialiser:
             K           : Number of Gaussians the height span is shared by.
 
         Returns:
-            The larger of two height bins and one eighth of the span per
-            Gaussian, in metres.
+            The larger of two height bins and one eighth of the span per Gaussian, in metres.
         """
         h_span = float(height_axis[-1] - height_axis[0])
         dh     = float(height_axis[1] - height_axis[0])
@@ -152,8 +150,7 @@ class PeakInitialiser:
             sigma_divisor   : Divides the heuristic initial sigma.
 
         Returns:
-            Tuple of amplitudes, means in metres and sigmas in metres, each of
-            shape (N, K).
+            Tuple of amplitudes, means in metres and sigmas in metres, each of shape (N, K).
         """
         N, H        = prof_raw.shape
         dh          = float(height_axis[1] - height_axis[0])

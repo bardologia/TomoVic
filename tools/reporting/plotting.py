@@ -460,8 +460,7 @@ class PlotBase:
             min_count : Minimum samples a bin needs before its median is reported.
 
         Returns:
-            Tuple of (bin centres, medians), both of length n_bins, with NaN in
-            bins that hold fewer than min_count samples.
+            Tuple of (bin centres, medians), both of length n_bins, with NaN in bins that hold fewer than min_count samples.
         """
         edges   = np.linspace(float(x.min()), float(x.max()), n_bins + 1)
         centers = 0.5 * (edges[:-1] + edges[1:])

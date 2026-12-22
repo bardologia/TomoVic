@@ -22,8 +22,7 @@ class DatasetQueueResolver:
         """Returns the sorted dataset directories of the queue.
 
         Returns:
-            One path per selected preprocessing run, each verified to contain a
-            data/ sub-directory.
+            One path per selected preprocessing run, each verified to contain a data/ sub-directory.
 
         Raises:
             TypeError          : `dataset_filter` is not a list or tuple of names.

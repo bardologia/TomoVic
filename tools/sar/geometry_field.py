@@ -293,8 +293,7 @@ class GeometryFieldBuilder:
         """Returns the cropped slant-range and look-angle vectors of the reference track.
 
         Returns:
-            Tuple of slant range in metres and look angle in radians, both of
-            shape (n_range,).
+            Tuple of slant range in metres and look angle in radians, both of shape (n_range,).
 
         Raises:
             ValueError : If the crop extends past the stored slant-range vector, or the sensor height above terrain is inconsistent with it.
@@ -319,8 +318,7 @@ class GeometryFieldBuilder:
         """Returns horizontal and vertical baselines relative to the reference track.
 
         Returns:
-            Tuple of horizontal and vertical baselines in metres, both of shape
-            (n_tracks, n_azimuth) over the crop.
+            Tuple of horizontal and vertical baselines in metres, both of shape (n_tracks, n_azimuth) over the crop.
 
         Raises:
             ValueError : If the crop azimuth span is not covered by the profiles.
@@ -343,8 +341,7 @@ class GeometryFieldBuilder:
         """Assembles the geometry field over the crop.
 
         Returns:
-            Geometry field carrying the reference range geometry and the
-            per-azimuth baselines of every track.
+            Geometry field carrying the reference range geometry and the per-azimuth baselines of every track.
 
         Raises:
             ValueError : If the stack is left-looking, labels disagree, or the crop is not covered by the parameters and profiles.

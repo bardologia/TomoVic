@@ -104,8 +104,7 @@ class ParameterExtractor:
             height_range  : Elevation axis limits as (minimum, maximum), in metres.
 
         Returns:
-            Mapping from (mode, lambda) to the parameter stack of shape
-            (3 * k_max, azimuth, range) and its fit diagnostics.
+            Mapping from (mode, lambda) to the parameter stack of shape (3 * k_max, azimuth, range) and its fit diagnostics.
         """
         self.logger.section(f"[Extraction Start] Source: {tomogram_path.name}")
 
@@ -237,8 +236,7 @@ class ParamExtractionPipeline:
         """Fits every permutation in the group.
 
         Returns:
-            Mapping from (mode, lambda) to the parameter stack of shape
-            (3 * k_max, azimuth, range) and its fit diagnostics.
+            Mapping from (mode, lambda) to the parameter stack of shape (3 * k_max, azimuth, range) and its fit diagnostics.
         """
         self.logger.subsection("Extracting multi-Gaussian parameters (shared load + init across modes and lambdas)")
         return self.parameter_extractor.run(tomogram_path = self.tomogram_path, height_range = self.height_range)
@@ -265,8 +263,7 @@ class ParamExtractionPipeline:
             record           : Fit outcome keys recorded into the run metadata, from ``_run_record``, joined with this permutation's clamp-bound shares.
 
         Returns:
-            Mapping with the parameter, diagnostics and metadata paths, the output
-            directory and the source tomogram path.
+            Mapping with the parameter, diagnostics and metadata paths, the output directory and the source tomogram path.
 
         Raises:
             FileExistsError : If the output directory already holds a run and overwriting is off.

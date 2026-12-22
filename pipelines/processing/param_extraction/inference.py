@@ -203,8 +203,7 @@ class ParamRunInferencePipeline:
         stage of this analysis has finished.
 
         Returns:
-            Dictionary with the summary JSON path, the output directory and the
-            mapping of saved figure paths.
+            Dictionary with the summary JSON path, the output directory and the mapping of saved figure paths.
         """
         self._clear_previous_analysis()
 

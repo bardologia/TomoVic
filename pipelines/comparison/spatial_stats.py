@@ -47,8 +47,7 @@ class SpatialDispersion:
             block : Side length in pixels of the square tiles.
 
         Returns:
-            Median over tiles of standard deviation divided by mean, with tiles
-            whose mean is at or below EPSILON excluded.
+            Median over tiles of standard deviation divided by mean, with tiles whose mean is at or below EPSILON excluded.
         """
         tiles = SpatialDispersion._blocks(field, block)
 

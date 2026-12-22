@@ -853,8 +853,7 @@ class ProcessManager:
         """Adopts untracked project processes into the job table, rate-limited by a rescan window.
 
         Returns:
-            Number of processes adopted, and 0 when the rescan window has not
-            elapsed since the previous sweep.
+            Number of processes adopted, and 0 when the rescan window has not elapsed since the previous sweep.
         """
         now = time.monotonic()
         with self.lock:
@@ -1164,8 +1163,7 @@ class ProcessManager:
             job_id : Job whose record is polled for the spawned pid.
 
         Returns:
-            The pid once the spawn recorded it, or None when the job left the
-            pending and running states without ever getting one.
+            The pid once the spawn recorded it, or None when the job left the pending and running states without ever getting one.
         """
         deadline = time.monotonic() + 5.0
 
@@ -1627,8 +1625,7 @@ class ProcessNuke:
             grace : Seconds to wait after SIGTERM before force-killing survivors.
 
         Returns:
-            Mapping with "ok" True, the number "signalled" with SIGTERM and the
-            number "killed" with SIGKILL.
+            Mapping with "ok" True, the number "signalled" with SIGTERM and the number "killed" with SIGKILL.
         """
         targets = self.targets()
 

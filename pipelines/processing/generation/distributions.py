@@ -90,8 +90,7 @@ class ValueDistribution:
             finite : Flattened finite values of the field.
 
         Returns:
-            Array of n_bins + 1 edges, geometrically spaced under the log scale and
-            linearly spaced otherwise.
+            Array of n_bins + 1 edges, geometrically spaced under the log scale and linearly spaced otherwise.
 
         Raises:
             ValueError : If a log-scale histogram is requested without an explicit range and the field holds no strictly positive value.
@@ -360,8 +359,7 @@ class StackDistributionAnalyzer:
             out_dir : Directory receiving the figures.
 
         Returns:
-            Dict with the "amplitude" result on a log scale and the "phase" result in
-            radians over [-pi, pi].
+            Dict with the "amplitude" result on a log scale and the "phase" result in radians over [-pi, pi].
         """
         amplitude = np.abs(field).astype(np.float32)
         phase     = np.angle(field).astype(np.float32)

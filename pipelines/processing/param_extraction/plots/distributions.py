@@ -58,8 +58,7 @@ class DistributionPlotter(PlotBase):
             out_dir : Directory the figures are written to.
 
         Returns:
-            Mapping with the ``r2_pdf`` and ``r2_cdf`` figure paths; empty when no finite
-            value exists.
+            Mapping with the ``r2_pdf`` and ``r2_cdf`` figure paths; empty when no finite value exists.
         """
         flat  = r2_map.reshape(-1).astype(np.float64)
         valid = flat[np.isfinite(flat)]
@@ -125,8 +124,7 @@ class DistributionPlotter(PlotBase):
             out_dir          : Directory the figures are written to.
 
         Returns:
-            Mapping with the ``amp_dist``, ``mu_dist`` and ``sigma_dist`` figure paths,
-            omitting families with no active component.
+            Mapping with the ``amp_dist``, ``mu_dist`` and ``sigma_dist`` figure paths, omitting families with no active component.
         """
         specs = [
             ("amp",   r"amplitude $A_k$",             "amp"),
@@ -241,8 +239,7 @@ class DistributionPlotter(PlotBase):
             out_dir       : Directory the figures are written to.
 
         Returns:
-            Mapping with the ``k_ambiguity_distribution`` and ``k_ambiguity_by_k`` figure
-            paths; empty when no finite margin exists.
+            Mapping with the ``k_ambiguity_distribution`` and ``k_ambiguity_by_k`` figure paths; empty when no finite margin exists.
         """
         rel    = metrics_dict["k_relative_margin_map"].reshape(-1)
         best_k = metrics_dict["best_k_map"].reshape(-1)

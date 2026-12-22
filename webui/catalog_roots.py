@@ -93,8 +93,7 @@ class CatalogRoots:
             empty_error : Message returned when the path is blank.
 
         Returns:
-            Tuple of the resolved and registered root and an empty string, or None
-            and the validation error.
+            Tuple of the resolved and registered root and an empty string, or None and the validation error.
         """
         root, error = self.resolve(raw, empty_error)
         if error:

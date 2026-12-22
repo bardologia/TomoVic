@@ -56,8 +56,7 @@ class ConfigRegistry:
             path : Python source file inside the configuration package.
 
         Returns:
-            One entry per dataclass carrying at least one annotated field, with the
-            class name and its parsed fields.
+            One entry per dataclass carrying at least one annotated field, with the class name and its parsed fields.
         """
         tree = ast.parse(path.read_text(encoding="utf-8"))
 
@@ -93,8 +92,7 @@ class ConfigRegistry:
             node : Class definition to inspect.
 
         Returns:
-            One entry per annotated field with its name, unparsed annotation,
-            rendered default and zero-based group index.
+            One entry per annotated field with its name, unparsed annotation, rendered default and zero-based group index.
         """
         fields   = []
         group    = 0
@@ -225,8 +223,7 @@ class ConfigRegistry:
         """Returns the described config sections, reparsing only when the sources change.
 
         Returns:
-            The section groups from `_parse_sections`, served from cache while the
-            configuration directory signature is unchanged.
+            The section groups from `_parse_sections`, served from cache while the configuration directory signature is unchanged.
         """
         signature = self.paths.config_signature()
 

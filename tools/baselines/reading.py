@@ -31,8 +31,7 @@ class TrackReader:
             path : Path of the track file.
 
         Returns:
-            Raw track array of shape (>= 4, n_azimuth); rows 2 and 3 hold the
-            horizontal and vertical positions in metres.
+            Raw track array of shape (>= 4, n_azimuth); rows 2 and 3 hold the horizontal and vertical positions in metres.
 
         Raises:
             ValueError : If the file is not 2-dimensional or has too few rows.

@@ -505,8 +505,7 @@ class LaunchLayout:
             leaves : Resolved config leaves, each carrying a dotted ``path``.
 
         Returns:
-            The expanded layout with a ``mode`` of ``single`` when it holds one
-            section and no essentials, otherwise ``sections``.
+            The expanded layout with a ``mode`` of ``single`` when it holds one section and no essentials, otherwise ``sections``.
 
         Raises:
             LayoutError : If no layout is declared for the key, or the declared

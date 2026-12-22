@@ -808,8 +808,7 @@ class GpuQueue:
             gpu_id : Device index passed to the worker.
 
         Returns:
-            In-flight record with the job, gpu, process, open log handle and
-            monotonic start time.
+            In-flight record with the job, gpu, process, open log handle and monotonic start time.
         """
         job.log_path.parent.mkdir(parents=True, exist_ok=True)
 

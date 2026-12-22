@@ -54,8 +54,7 @@ class MetricsBarPlotter(PlotBase):
             out_dir : Directory the figure is written to.
 
         Returns:
-            Mapping with the ``r2_percentiles`` figure path; empty when every percentile
-            is non-finite.
+            Mapping with the ``r2_percentiles`` figure path; empty when every percentile is non-finite.
         """
         qs      = [10, 25, 50, 75, 90]
         pvals   = [summary[f"r2_p{q}"] for q in qs]
@@ -223,8 +222,7 @@ class MetricsBarPlotter(PlotBase):
             out_dir    : Directory the figure is written to.
 
         Returns:
-            Mapping with the ``snr_vs_r2`` figure path; empty when no pixel has both
-            quantities finite.
+            Mapping with the ``snr_vs_r2`` figure path; empty when no pixel has both quantities finite.
         """
         s, r = self._paired_subsample([snr_db_map, np.maximum(r2_map, -1.0)], 400_000)
 
@@ -288,8 +286,7 @@ class MetricsBarPlotter(PlotBase):
             out_dir        : Directory the figure is written to.
 
         Returns:
-            Mapping with the ``snr_vs_k_ambiguity`` figure path; empty when no pixel has
-            both quantities finite.
+            Mapping with the ``snr_vs_k_ambiguity`` figure path; empty when no pixel has both quantities finite.
         """
         s_m, rel = self._paired_subsample([snr_db_map, rel_margin_map], 400_000)
 

@@ -226,8 +226,7 @@ class WindowMetrics:
             azimuths : Number of azimuth lines, used to convert the pixel budget into a column budget.
 
         Returns:
-            Chunk start indices, evenly spread when the pixel budget forces a
-            subsample and complete otherwise.
+            Chunk start indices, evenly spread when the pixel budget forces a subsample and complete otherwise.
         """
         starts = list(range(0, ranges, self.range_chunk))
 

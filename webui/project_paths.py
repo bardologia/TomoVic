@@ -136,8 +136,7 @@ class ProjectPaths:
         running interpreter when it is not one of them.
 
         Returns:
-            List of entries with "label", "path" and a "current" flag marking
-            the interpreter this server runs under.
+            List of entries with "label", "path" and a "current" flag marking the interpreter this server runs under.
         """
         found   = []
         seen    = set()

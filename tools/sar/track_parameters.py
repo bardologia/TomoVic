@@ -287,8 +287,7 @@ class TrackParameters:
         """Splits the parameters into values shared by all tracks and per-track values.
 
         Returns:
-            Tuple of the shared parameter dictionary and a label-to-dictionary
-            mapping of the parameters that differ between tracks.
+            Tuple of the shared parameter dictionary and a label-to-dictionary mapping of the parameters that differ between tracks.
         """
         self._validate_key_sets()
 

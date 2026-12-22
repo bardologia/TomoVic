@@ -215,8 +215,7 @@ class SigmaAdamKernel:
             b2          : Adam second-moment decay.
 
         Returns:
-            Tuple of fitted amplitudes, means and sigmas of shape (B, K) and the
-            per-pixel MSE of shape (B,).
+            Tuple of fitted amplitudes, means and sigmas of shape (B, K) and the per-pixel MSE of shape (B,).
         """
         return self.fit(
             amps_init, mus_init, sigmas_init, height_axis, profiles,

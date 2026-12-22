@@ -214,8 +214,7 @@ class ResourceWatchdog:
         """Returns the free share and free space of the repository's filesystem.
 
         Returns:
-            Tuple of the free percentage and free gigabytes, or None when the
-            filesystem cannot be measured.
+            Tuple of the free percentage and free gigabytes, or None when the filesystem cannot be measured.
         """
         try:
             usage = shutil.disk_usage(self.paths.repo_root)

@@ -55,8 +55,7 @@ class StaticRouter(SubRouter):
             relative : Percent-encoded path of the asset relative to the static directory.
 
         Returns:
-            None. Answers 403 when the resolved path escapes the static directory and
-            404 when no such file exists.
+            None. Answers 403 when the resolved path escapes the static directory and 404 when no such file exists.
         """
         target = (self.paths.static_dir / unquote(relative)).resolve()
 

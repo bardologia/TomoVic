@@ -103,8 +103,7 @@ class JobNotifier:
         """Sends a test message synchronously and reports whether it reached the topic.
 
         Returns:
-            Mapping with "ok" True on delivery, or "ok" False with an "error"
-            when no topic is set or the send failed.
+            Mapping with "ok" True on delivery, or "ok" False with an "error" when no topic is set or the send failed.
         """
         with self.lock:
             if not self.settings["topic"]:
@@ -139,8 +138,7 @@ class JobNotifier:
             runtime_s : Job runtime in seconds.
 
         Returns:
-            Tuple of title, body and ntfy priority; a failed job is "high"
-            priority and a stopped or finished job is "default".
+            Tuple of title, body and ntfy priority; a failed job is "high" priority and a stopped or finished job is "default".
         """
         script = record.get("script") or "job"
         code   = record.get("exit_code")
@@ -186,8 +184,7 @@ class JobNotifier:
             priority : ntfy priority, sent as the Priority header.
 
         Returns:
-            None when the server accepted the message, otherwise the transport
-            error as text.
+            None when the server accepted the message, otherwise the transport error as text.
         """
         with self.lock:
             url = f"{self.settings['server']}/{self.settings['topic']}"

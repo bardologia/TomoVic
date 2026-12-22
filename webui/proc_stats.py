@@ -48,8 +48,7 @@ class CpuCounters:
         Idle and iowait jiffies are excluded from the busy figure.
 
         Returns:
-            Mapping from CPU name ("cpu", "cpu0", ...) to a (busy, total)
-            jiffy pair; empty when /proc/stat is unreadable.
+            Mapping from CPU name ("cpu", "cpu0", ...) to a (busy, total) jiffy pair; empty when /proc/stat is unreadable.
         """
         counters = {}
         try:
@@ -111,8 +110,7 @@ class PssCache:
             pid : Process id to sample.
 
         Returns:
-            Proportional set size in bytes, or None when the process is gone or
-            its smaps_rollup is not readable.
+            Proportional set size in bytes, or None when the process is gone or its smaps_rollup is not readable.
         """
         now = time.monotonic()
 
@@ -218,8 +216,7 @@ class ProcSweep:
         Processes that exit mid-sweep are skipped rather than raising.
 
         Returns:
-            List of mappings with "pid", the owning "uid", the parsed "stat"
-            fields, and "attributed" memory in bytes.
+            List of mappings with "pid", the owning "uid", the parsed "stat" fields, and "attributed" memory in bytes.
         """
         rows = []
 

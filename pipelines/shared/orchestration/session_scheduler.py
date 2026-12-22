@@ -58,8 +58,7 @@ class SequentialSessionScheduler:
         are logged even when a later one raises.
 
         Returns:
-            Mapping from each session's result key to the outputs dict its
-            runner produced.
+            Mapping from each session's result key to the outputs dict its runner produced.
 
         Raises:
             RuntimeError : If no session is planned and EMPTY_MESSAGE is set.

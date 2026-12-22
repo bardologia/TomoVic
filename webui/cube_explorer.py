@@ -199,8 +199,7 @@ class ParametrizedTomogram:
                     arrays, yielding the elevation profiles of the addressed pixels.
 
         Returns:
-            Float32 array with the elevation axis first, shaped by the spatial
-            parts of the index.
+            Float32 array with the elevation axis first, shaped by the spatial parts of the index.
 
         Raises:
             IndexError : If an integer elevation bin is out of range.
@@ -444,8 +443,7 @@ class StampReader:
             key : Artifact key inside the layout's ``artifacts`` block.
 
         Returns:
-            The artifact path, or None when the layout lists no such artifact or
-            the file does not exist.
+            The artifact path, or None when the layout lists no such artifact or the file does not exist.
         """
         name = self.layout()["artifacts"].get(key)
         if not name:
@@ -535,8 +533,7 @@ class StampReader:
         """Lists the parameter runs stored under the run's ``params`` directory.
 
         Returns:
-            Sorted names of the ``params`` subdirectories holding a
-            ``parameters.npy``; empty when the run stores no parameter runs.
+            Sorted names of the ``params`` subdirectories holding a ``parameters.npy``; empty when the run stores no parameter runs.
         """
         params_dir = self.run_dir / "params"
         if not params_dir.is_dir():
@@ -716,8 +713,7 @@ class CubeExplorer:
             cube_id : Preprocessing run directory path.
 
         Returns:
-            Dict with ``ok`` and the sorted parameter-run ``tags``, or ``ok``
-            False when the id is unknown.
+            Dict with ``ok`` and the sorted parameter-run ``tags``, or ``ok`` False when the id is unknown.
         """
         reader = self._open_source(cube_id)
         if reader is None:
@@ -818,8 +814,7 @@ class CubeExplorer:
             cube_id : Id of the loaded cube.
 
         Returns:
-            PNG bytes of the (azimuth, range) map, or None when that cube is not
-            the loaded one.
+            PNG bytes of the (azimuth, range) map, or None when that cube is not the loaded one.
         """
         with self.lock:
             if self.loaded is None or self.loaded["id"] != cube_id:
@@ -929,8 +924,7 @@ class CubeExplorer:
             cmap    : Colormap name; diverging sources always use coolwarm.
 
         Returns:
-            PNG bytes of the (azimuth, range) plane, or None when the cube is not
-            loaded or carries no such source.
+            PNG bytes of the (azimuth, range) plane, or None when the cube is not loaded or carries no such source.
         """
         entry = self._entry(cube_id, source)
         if entry is None:
@@ -1468,8 +1462,7 @@ class CubeExplorer:
             dem     : When True and the run carries a DEM, every sample column is shifted vertically by its median-referenced terrain height.
 
         Returns:
-            PNG bytes, or None when the cube carries no such source or the
-            polyline has fewer than two distinct vertices.
+            PNG bytes, or None when the cube carries no such source or the polyline has fewer than two distinct vertices.
         """
         entry = self._entry(cube_id, source)
         if entry is None:
@@ -1566,8 +1559,7 @@ class CubeExplorer:
             points : Ordered (azimuth, range) vertices, at least two.
 
         Returns:
-            Tuple of the integer azimuth and range index arrays along the whole
-            polyline, each interior vertex sampled once.
+            Tuple of the integer azimuth and range index arrays along the whole polyline, each interior vertex sampled once.
         """
         az_parts = []
         rg_parts = []
@@ -1715,8 +1707,7 @@ class CubeExplorer:
             rg      : Range pixel index of the range cut, already clipped.
 
         Returns:
-            Float64 median-referenced heights in metres, one per sample column of
-            the slice, or None when the cube carries no DEM.
+            Float64 median-referenced heights in metres, one per sample column of the slice, or None when the cube carries no DEM.
         """
         dem = self._dem_relative(cube_id)
         if dem is None:
@@ -1735,8 +1726,7 @@ class CubeExplorer:
             rg_idx  : Range pixel index of every sample along the line, already clipped.
 
         Returns:
-            Float64 median-referenced heights in metres, one per transect sample,
-            or None when the cube carries no DEM.
+            Float64 median-referenced heights in metres, one per transect sample, or None when the cube carries no DEM.
         """
         dem = self._dem_relative(cube_id)
         if dem is None:
@@ -1788,8 +1778,7 @@ class CubeExplorer:
             rg1 : Range pixel index of the end point.
 
         Returns:
-            Tuple of the integer azimuth and range index arrays, both of the same
-            length.
+            Tuple of the integer azimuth and range index arrays, both of the same length.
         """
         samples = int(max(abs(az1 - az0), abs(rg1 - rg0))) + 1
         az_idx  = np.round(np.linspace(az0, az1, samples)).astype(int)
@@ -2459,8 +2448,7 @@ class CubeExplorer:
             n_rg   : Range extent of the cube, in pixels.
 
         Returns:
-            Float32 terrain heights in metres of shape (n_az, n_rg), or None when
-            the run publishes no full DEM.
+            Float32 terrain heights in metres of shape (n_az, n_rg), or None when the run publishes no full DEM.
 
         Raises:
             ValueError : If the stored DEM does not match the tomogram footprint.
@@ -2813,8 +2801,7 @@ class CubeExplorer:
             n_rg   : Range extent of the cube, in pixels.
 
         Returns:
-            Float32 array of shape (n_az, n_rg) holding 20 log10 of the amplitude,
-            floored at AMPLITUDE_FLOOR before the logarithm.
+            Float32 array of shape (n_az, n_rg) holding 20 log10 of the amplitude, floored at AMPLITUDE_FLOOR before the logarithm.
 
         Raises:
             FileNotFoundError : If the run stores no primary SLC.
@@ -2978,8 +2965,7 @@ class SliceCollector:
             vmax    : Optional upper colour limit, honoured only in physical space.
 
         Returns:
-            PNG bytes, or None when the arguments are invalid or the cube carries
-            no such source.
+            PNG bytes, or None when the arguments are invalid or the cube carries no such source.
         """
         if source not in self.SOURCES or axis not in self.AXES or space not in self.SPACES:
             return None

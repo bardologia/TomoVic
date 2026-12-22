@@ -175,8 +175,7 @@ class SecondaryKzTable:
         """Returns the scene-mean absolute kz of every secondary pass, in rad/m.
 
         Returns:
-            Mapping from pass label to its mean absolute kz in rad/m, excluding the
-            reference pass.
+            Mapping from pass label to its mean absolute kz in rad/m, excluding the reference pass.
 
         Raises:
             FileNotFoundError : If the preprocessing geometry field is missing.
@@ -261,8 +260,7 @@ class ResolutionAnalyzer:
         """Measures how often the profile extent exceeds the height of ambiguity.
 
         Returns:
-            Tuple of the aliased pixel fraction of shape (kz_grid_points,) and the
-            per-pixel two-sigma vertical extents in metres.
+            Tuple of the aliased pixel fraction of shape (kz_grid_points,) and the per-pixel two-sigma vertical extents in metres.
         """
         extents   = self.table.vertical_extents()
         ambiguity = 2.0 * np.pi / self.kz_grid
@@ -310,8 +308,7 @@ class ResolutionAnalyzer:
             pass_table    : Mapping from pass label to its mean absolute kz, in rad/m.
 
         Returns:
-            List of rows with the pass label, its kz in rad/m and its predicted height
-            error in metres, sorted by increasing error.
+            List of rows with the pass label, its kz in rad/m and its predicted height error in metres, sorted by increasing error.
 
         Raises:
             ValueError : If a candidate pass has non-positive kz, where the phase-CRLB height error is undefined.
@@ -337,8 +334,7 @@ class ResolutionAnalyzer:
             pixel_indices : Indices of shape (n_selected,) into the table's pixel axis.
 
         Returns:
-            Tuple of the coherence magnitudes and the height errors in metres, each of
-            shape (n_kz, n_selected).
+            Tuple of the coherence magnitudes and the height errors in metres, each of shape (n_kz, n_selected).
         """
         magnitudes = KzCoherenceModel(self.table).magnitudes(kz_values, pixel_indices)
 

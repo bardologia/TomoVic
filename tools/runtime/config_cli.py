@@ -517,8 +517,7 @@ class ConfigCli:
             annotation : Type annotation, possibly a union.
 
         Returns:
-            The concrete type for a two-member optional, the annotation itself
-            when it is not a union, or None for a wider union.
+            The concrete type for a two-member optional, the annotation itself when it is not a union, or None for a wider union.
         """
         if annotation is None:
             return None

@@ -67,8 +67,7 @@ class HostHistoryLog(BucketedTelemetryLog):
             now : Monotonic timestamp of this sample.
 
         Returns:
-            Tuple of (rx, tx) in MB/s; zeros on the first sample or when
-            /proc/net/dev cannot be read.
+            Tuple of (rx, tx) in MB/s; zeros on the first sample or when /proc/net/dev cannot be read.
         """
         rx, tx = 0, 0
         try:

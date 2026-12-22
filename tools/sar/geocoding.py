@@ -66,8 +66,7 @@ class Wgs84:
             z : ECEF z in metres, broadcastable against x.
 
         Returns:
-            Tuple of longitude in degrees, latitude in degrees, and ellipsoidal
-            height in metres.
+            Tuple of longitude in degrees, latitude in degrees, and ellipsoidal height in metres.
         """
         x = np.asarray(x, dtype=np.float64)
         y = np.asarray(y, dtype=np.float64)
@@ -338,8 +337,7 @@ class SceneGeocoder:
             height : Ellipsoidal heights in metres, broadcastable to shape (n,).
 
         Returns:
-            Tuple of longitude in degrees, latitude in degrees, and ECEF
-            positions in metres of shape (n, 3).
+            Tuple of longitude in degrees, latitude in degrees, and ECEF positions in metres of shape (n, 3).
         """
         ground        = self.origin_ecef[None, :] + np.outer(east, self.east_axis) + np.outer(north, self.north_axis)
         lon, lat, _   = Wgs84.ecef_to_geodetic(ground[:, 0], ground[:, 1], ground[:, 2])
