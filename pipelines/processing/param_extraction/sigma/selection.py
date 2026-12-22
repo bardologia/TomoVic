@@ -59,16 +59,7 @@ class BestKSelector:
 
         return mse_all
 
-    def select(
-        self,
-        gpu_results   : Dict[int, tuple],
-        mse_all       : np.ndarray,
-        scale_all     : np.ndarray,
-        lambda_k      : float,
-        n_params_out  : int,
-        census        : FitBoundCensus,
-        batch_tag     : str = "",
-    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, Dict[str, int]]:
+    def select(self, gpu_results: Dict[int, tuple], mse_all: np.ndarray, scale_all: np.ndarray, lambda_k: float, n_params_out: int, census: FitBoundCensus, batch_tag: str = "") -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, Dict[str, int]]:
         """Selects the best K per pixel, assembles its flattened parameters and counts the winners on a clamp bound.
 
         Args:

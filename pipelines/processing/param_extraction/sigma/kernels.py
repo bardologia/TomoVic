@@ -47,26 +47,7 @@ class SigmaScan:
         return mse
 
     @staticmethod
-    def adam_scan(
-        batched_vg  ,
-        batched_loss,
-        amps_init    : jnp.ndarray,
-        mus_init     : jnp.ndarray,
-        sigmas_init  : jnp.ndarray,
-        height_axis  : jnp.ndarray,
-        profiles     : jnp.ndarray,
-        amp_mask     : jnp.ndarray,
-        mu_mask      : jnp.ndarray,
-        sigma_mask   : jnp.ndarray,
-        mu_lower     : jnp.ndarray,
-        mu_upper     : jnp.ndarray,
-        sigma_lower  : jnp.ndarray,
-        sigma_upper  : jnp.ndarray,
-        n_steps      : int,
-        lr           : float,
-        b1           : float,
-        b2           : float,
-    ) -> tuple:
+    def adam_scan(batched_vg, batched_loss, amps_init: jnp.ndarray, mus_init: jnp.ndarray, sigmas_init: jnp.ndarray, height_axis: jnp.ndarray, profiles: jnp.ndarray, amp_mask: jnp.ndarray, mu_mask: jnp.ndarray, sigma_mask: jnp.ndarray, mu_lower: jnp.ndarray, mu_upper: jnp.ndarray, sigma_lower: jnp.ndarray, sigma_upper: jnp.ndarray, n_steps: int, lr: float, b1: float, b2: float) -> tuple:
         """Runs masked projected Adam on a batch of mixtures for `n_steps`.
 
         Amplitudes are kept non-negative and means and sigmas are clipped to
@@ -175,33 +156,11 @@ class SigmaAdamKernel:
     def _build(batched_vg, batched_loss):
         """Returns the jitted Adam scan closed over the vmapped loss functions."""
         @partial(jax.jit, static_argnames=("n_steps", "lr", "b1", "b2"))
-        def _run(
-            amps_init   : jnp.ndarray,
-            mus_init    : jnp.ndarray,
-            sigmas_init : jnp.ndarray,
-            height_axis : jnp.ndarray,
-            profiles    : jnp.ndarray,
-            amp_mask    : jnp.ndarray,
-            mu_mask     : jnp.ndarray,
-            sigma_mask  : jnp.ndarray,
-            mu_lower    : jnp.ndarray,
-            mu_upper    : jnp.ndarray,
-            sigma_lower : jnp.ndarray,
-            sigma_upper : jnp.ndarray,
-            n_steps     : int   = 2000,
-            lr          : float = 1e-2,
-            b1          : float = 0.9,
-            b2          : float = 0.999,
-        ) -> tuple:
+        def _run(amps_init: jnp.ndarray, mus_init: jnp.ndarray, sigmas_init: jnp.ndarray, height_axis: jnp.ndarray, profiles: jnp.ndarray, amp_mask: jnp.ndarray, mu_mask: jnp.ndarray, sigma_mask: jnp.ndarray, mu_lower: jnp.ndarray, mu_upper: jnp.ndarray, sigma_lower: jnp.ndarray, sigma_upper: jnp.ndarray, n_steps: int = 2000, lr: float = 1e-2, b1: float = 0.9, b2: float = 0.999) -> tuple:
             return SigmaScan.adam_scan(batched_vg, batched_loss, amps_init, mus_init, sigmas_init, height_axis, profiles, amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper, n_steps, lr, b1, b2)
         return _run
 
-    def fit(
-        self,
-        amps_init, mus_init, sigmas_init, height_axis, profiles,
-        amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper,
-        n_steps=2000, lr=1e-2, b1=0.9, b2=0.999,
-    ):
+    def fit(self, amps_init, mus_init, sigmas_init, height_axis, profiles, amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper, n_steps=2000, lr=1e-2, b1=0.9, b2=0.999):
         """Fits a batch of mixtures on one device and returns the loss trajectory with them.
 
         Args:
@@ -234,12 +193,7 @@ class SigmaAdamKernel:
             n_steps, lr, b1, b2,
         )
 
-    def __call__(
-        self,
-        amps_init, mus_init, sigmas_init, height_axis, profiles,
-        amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper,
-        n_steps=2000, lr=1e-2, b1=0.9, b2=0.999,
-    ):
+    def __call__(self, amps_init, mus_init, sigmas_init, height_axis, profiles, amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper, n_steps=2000, lr=1e-2, b1=0.9, b2=0.999):
         """Fits a batch of mixtures on one device.
 
         Args:
@@ -293,24 +247,7 @@ class PmapSigmaAdamKernel:
     @staticmethod
     def _build(batched_vg, batched_loss, devices):
         """Returns the pmapped Adam scan bound to the given devices."""
-        def _run_on_device(
-            amps_init   : jnp.ndarray,
-            mus_init    : jnp.ndarray,
-            sigmas_init : jnp.ndarray,
-            height_axis : jnp.ndarray,
-            profiles    : jnp.ndarray,
-            amp_mask    : jnp.ndarray,
-            mu_mask     : jnp.ndarray,
-            sigma_mask  : jnp.ndarray,
-            mu_lower    : jnp.ndarray,
-            mu_upper    : jnp.ndarray,
-            sigma_lower : jnp.ndarray,
-            sigma_upper : jnp.ndarray,
-            n_steps     : int   = 2000,
-            lr          : float = 1e-2,
-            b1          : float = 0.9,
-            b2          : float = 0.999,
-        ) -> tuple:
+        def _run_on_device(amps_init: jnp.ndarray, mus_init: jnp.ndarray, sigmas_init: jnp.ndarray, height_axis: jnp.ndarray, profiles: jnp.ndarray, amp_mask: jnp.ndarray, mu_mask: jnp.ndarray, sigma_mask: jnp.ndarray, mu_lower: jnp.ndarray, mu_upper: jnp.ndarray, sigma_lower: jnp.ndarray, sigma_upper: jnp.ndarray, n_steps: int = 2000, lr: float = 1e-2, b1: float = 0.9, b2: float = 0.999) -> tuple:
             return SigmaScan.adam_scan(batched_vg, batched_loss, amps_init, mus_init, sigmas_init, height_axis, profiles, amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper, n_steps, lr, b1, b2)
 
         return jax.pmap(
@@ -320,12 +257,7 @@ class PmapSigmaAdamKernel:
             devices                    = devices,
         )
 
-    def fit(
-        self,
-        amps_init, mus_init, sigmas_init, height_axis, profiles,
-        amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper,
-        n_steps=2000, lr=1e-2, b1=0.9, b2=0.999,
-    ):
+    def fit(self, amps_init, mus_init, sigmas_init, height_axis, profiles, amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper, n_steps=2000, lr=1e-2, b1=0.9, b2=0.999):
         """Pads, shards and fits a batch of mixtures across all devices and returns the loss trajectory with them.
 
         Args:
@@ -394,12 +326,7 @@ class PmapSigmaAdamKernel:
 
         return out_a, out_u, out_s, out_e, out_l, out_k
 
-    def __call__(
-        self,
-        amps_init, mus_init, sigmas_init, height_axis, profiles,
-        amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper,
-        n_steps=2000, lr=1e-2, b1=0.9, b2=0.999,
-    ):
+    def __call__(self, amps_init, mus_init, sigmas_init, height_axis, profiles, amp_mask, mu_mask, sigma_mask, mu_lower, mu_upper, sigma_lower, sigma_upper, n_steps=2000, lr=1e-2, b1=0.9, b2=0.999):
         """Pads, shards and fits a batch of mixtures across all devices.
 
         Args:

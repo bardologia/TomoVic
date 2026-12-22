@@ -294,13 +294,7 @@ class TomogramProcessor:
 
         return subsections
 
-    def _dispatch_workers(
-        self,
-        subsections         : list[Tuple[int, int, int, int]],
-        stack_identifier    : str,
-        tomogram_config     : TomogramConfig,
-        temporary_directory : Path,
-    ) -> None:
+    def _dispatch_workers(self, subsections: list[Tuple[int, int, int, int]], stack_identifier: str, tomogram_config: TomogramConfig, temporary_directory: Path) -> None:
         """Runs one PyRat beamforming job per subsection across a process pool.
 
         Args:

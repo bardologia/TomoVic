@@ -239,14 +239,7 @@ class StackPlotter(PlotBase):
 
         return self._save(fig, out_path)
 
-    def run(
-        self,
-        primary_path        : Path,
-        secondaries_path    : Path,
-        interferograms_path : Path,
-        dem_path            : Path,
-        pass_labels         : Optional[List[str]] = None,
-    ) -> Dict[str, Path]:
+    def run(self, primary_path: Path, secondaries_path: Path, interferograms_path: Path, dem_path: Path, pass_labels: Optional[List[str]] = None) -> Dict[str, Path]:
         """Renders every overview figure for the stack, streaming the arrays from disk.
 
         Args:

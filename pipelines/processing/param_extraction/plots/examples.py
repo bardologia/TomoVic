@@ -188,17 +188,7 @@ class ExampleFitPlotter(PixelExampleBase):
         truncation_index : Elevation bin above which the profile was truncated by the fitter.
     """
 
-    def __init__(
-        self,
-        n_gaussians      : int,
-        logger           : Logger,
-        threshold_factor : float,
-        truncation_index : int,
-        n_fits_per_k     : int,
-        amp_threshold    : float,
-        fig_dpi          : int = 150,
-        save_dpi         : int = 300,
-    ) -> None:
+    def __init__(self, n_gaussians: int, logger: Logger, threshold_factor: float, truncation_index: int, n_fits_per_k: int, amp_threshold: float, fig_dpi: int = 150, save_dpi: int = 300) -> None:
         """Configures the example fit plotter to mirror the fitter's preprocessing.
 
         Args:
@@ -268,15 +258,7 @@ class ExampleFitPlotter(PixelExampleBase):
 
         return self._save(fig, k_dir / f"az{az}_rg{rg}_fit.png")
 
-    def _plot_example_fits(
-        self,
-        parameters_array : np.ndarray,
-        pixel_profiles   : Dict[Tuple[int, int], Tuple[np.ndarray, np.ndarray]],
-        height_axis      : np.ndarray,
-        pixels_by_k      : Dict[int, np.ndarray],
-        r2_map           : np.ndarray,
-        out_dir          : Path,
-    ) -> Dict[str, Path]:
+    def _plot_example_fits(self, parameters_array: np.ndarray, pixel_profiles: Dict[Tuple[int, int], Tuple[np.ndarray, np.ndarray]], height_axis: np.ndarray, pixels_by_k: Dict[int, np.ndarray], r2_map: np.ndarray, out_dir: Path) -> Dict[str, Path]:
         """Saves the fit and residual figures of every sampled pixel, grouped by order.
 
         Args:
@@ -318,15 +300,7 @@ class ExampleFitPlotter(PixelExampleBase):
 
         return saved
 
-    def run(
-        self,
-        parameters_array : np.ndarray,
-        best_k_map       : np.ndarray,
-        r2_map           : np.ndarray,
-        height_axis      : np.ndarray,
-        tomogram_path    : Path,
-        out_dir          : Path,
-    ) -> Dict[str, Path]:
+    def run(self, parameters_array: np.ndarray, best_k_map: np.ndarray, r2_map: np.ndarray, height_axis: np.ndarray, tomogram_path: Path, out_dir: Path) -> Dict[str, Path]:
         """Samples pixels per model order and renders their fit and residual figures.
 
         Args:
@@ -394,14 +368,7 @@ class InjectedExamplePlotter(PixelExampleBase):
 
         return self._save(fig, k_dir / f"az{az}_rg{rg}_mixture.png")
 
-    def _plot_example_mixtures(
-        self,
-        parameters_array : np.ndarray,
-        raw_profiles     : Dict[Tuple[int, int], np.ndarray],
-        height_axis      : np.ndarray,
-        pixels_by_k      : Dict[int, np.ndarray],
-        out_dir          : Path,
-    ) -> Dict[str, Path]:
+    def _plot_example_mixtures(self, parameters_array: np.ndarray, raw_profiles: Dict[Tuple[int, int], np.ndarray], height_axis: np.ndarray, pixels_by_k: Dict[int, np.ndarray], out_dir: Path) -> Dict[str, Path]:
         """Saves the mixture and residual figures of every sampled pixel, grouped by active-slot count.
 
         Args:
@@ -439,14 +406,7 @@ class InjectedExamplePlotter(PixelExampleBase):
 
         return saved
 
-    def run(
-        self,
-        parameters_array : np.ndarray,
-        activity_map     : np.ndarray,
-        height_axis      : np.ndarray,
-        tomogram_path    : Path,
-        out_dir          : Path,
-    ) -> Dict[str, Path]:
+    def run(self, parameters_array: np.ndarray, activity_map: np.ndarray, height_axis: np.ndarray, tomogram_path: Path, out_dir: Path) -> Dict[str, Path]:
         """Samples pixels per active-slot count and renders their mixture and residual figures.
 
         Args:

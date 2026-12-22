@@ -76,16 +76,7 @@ class SpatialMapPlotter(PlotBase):
             path           = out_path,
         )
 
-    def plot_spatial_maps(
-        self,
-        maps_dict  : Dict[str, np.ndarray],
-        keys       : List[str],
-        map_titles : List[str],
-        group_name : str,
-        col_label  : str,
-        out_dir    : Path,
-        cmap       : str = "plasma",
-    ) -> Dict[str, Path]:
+    def plot_spatial_maps(self, maps_dict: Dict[str, np.ndarray], keys: List[str], map_titles: List[str], group_name: str, col_label: str, out_dir: Path, cmap: str = "plasma") -> Dict[str, Path]:
         """Saves one continuous colour map per requested key, sharing a colourbar label.
 
         Args:

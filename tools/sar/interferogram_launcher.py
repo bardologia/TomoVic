@@ -25,16 +25,7 @@ class InterferogramLauncher(PyRatStageLauncher):
     LOG_NAME = "interferograms"
 
     @staticmethod
-    def build_spec(
-        config              : "ProcessingConfig",
-        primary_path        : Path,
-        secondaries_path    : Path,
-        interferograms_path : Path,
-        baselines_path      : Path,
-        profiles_path       : Path,
-        parameters_path     : Path,
-        result_path         : Path,
-    ) -> dict:
+    def build_spec(config: "ProcessingConfig", primary_path: Path, secondaries_path: Path, interferograms_path: Path, baselines_path: Path, profiles_path: Path, parameters_path: Path, result_path: Path) -> dict:
         """Builds the JSON-serialisable job specification for the entry script.
 
         Args:

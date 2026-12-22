@@ -41,18 +41,7 @@ class FittingResultPlotter(PlotBase):
         example_fit_plotter  : Plotter for the per-pixel example fits.
     """
 
-    def __init__(
-        self,
-        output_directory : Path,
-        n_gaussians      : int,
-        logger           : Logger,
-        threshold_factor : float,
-        truncation_index : int,
-        amp_threshold    : float,
-        fig_dpi          : int = 150,
-        save_dpi         : int = 300,
-        n_fits_per_k     : int = 5,
-    ) -> None:
+    def __init__(self, output_directory: Path, n_gaussians: int, logger: Logger, threshold_factor: float, truncation_index: int, amp_threshold: float, fig_dpi: int = 150, save_dpi: int = 300, n_fits_per_k: int = 5) -> None:
         """Builds the four sub-plotters that make up the report.
 
         Args:

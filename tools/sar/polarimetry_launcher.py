@@ -20,18 +20,7 @@ class PolarimetricLauncher(PyRatStageLauncher):
     LOG_NAME = "polarimetric_primary"
 
     @staticmethod
-    def build_spec(
-        tomogram_config  : dict,
-        stack_identifier : str,
-        crop             : tuple,
-        pyrat_directory  : Path,
-        pyrat_threads    : int,
-        window           : tuple,
-        primary_path     : Path,
-        artifact_path    : Path,
-        sidecar_path     : Path,
-        result_path      : Path,
-    ) -> dict:
+    def build_spec(tomogram_config: dict, stack_identifier: str, crop: tuple, pyrat_directory: Path, pyrat_threads: int, window: tuple, primary_path: Path, artifact_path: Path, sidecar_path: Path, result_path: Path) -> dict:
         """Builds the JSON-serialisable job specification for the entry script.
 
         Args:

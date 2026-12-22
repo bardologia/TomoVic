@@ -283,27 +283,7 @@ class SigmaFittingExtractor:
     RAM_WARN_FRACTION    = 0.8
     MIN_ACTIVE_FRACTION  = 0.5
 
-    def __init__(
-        self,
-        logger              : Logger,
-        modes               : list,
-        lambda_values       : list,
-        k_max               : int                 = 5,
-        threshold_factor    : float               = 0.25,
-        truncation_index    : int                 = 170,
-        prominence_frac     : float               = 0.05,
-        sigma_init_divisor  : float               = 1.0,
-        activity_threshold  : float               = 1e-3,
-        range_batch_size    : int                 = 256,
-        adam_steps          : int                 = 2000,
-        adam_lr             : float               = 1e-2,
-        adam_b1             : float               = 0.9,
-        adam_b2             : float               = 0.999,
-        gpu_pixel_batch_size: int                 = 8192,
-        init_workers        : Optional[int]       = None,
-        peak_initialiser    : Optional[PeakInitialiser] = None,
-        kernel_backend      : Optional[tuple]     = None,
-    ) -> None:
+    def __init__(self, logger: Logger, modes: list, lambda_values: list, k_max: int = 5, threshold_factor: float = 0.25, truncation_index: int = 170, prominence_frac: float = 0.05, sigma_init_divisor: float = 1.0, activity_threshold: float = 1e-3, range_batch_size: int = 256, adam_steps: int = 2000, adam_lr: float = 1e-2, adam_b1: float = 0.9, adam_b2: float = 0.999, gpu_pixel_batch_size: int = 8192, init_workers: Optional[int] = None, peak_initialiser: Optional[PeakInitialiser] = None, kernel_backend: Optional[tuple] = None) -> None:
         """Configures the fitting grid, peak initialiser and JAX kernel backend.
 
         Args:
@@ -395,11 +375,7 @@ class SigmaFittingExtractor:
         if self._peak_initialiser.n_workers > available_cpus:
             self.logger.warning(f"The peak initialiser runs {self._peak_initialiser.n_workers} worker processes but only {available_cpus} CPUs are available to this process ({os.cpu_count()} on the host); the workers share those cores and Phase 1 slows down, so set parameter_workers to at most {available_cpus}")
 
-    def _prepare_data(
-        self,
-        tomogram_path : Path,
-        height_range  : Tuple[float, float],
-    ) -> tuple:
+    def _prepare_data(self, tomogram_path: Path, height_range: Tuple[float, float]) -> tuple:
         """Memory-maps the tomogram and derives the height axis and fit bounds.
 
         Args:
@@ -458,15 +434,7 @@ class SigmaFittingExtractor:
             n_params_out,
         )
 
-    def _warmup_kernel(
-        self,
-        height_ax_j   : jnp.ndarray,
-        H             : int,
-        sigma_lower_j : jnp.ndarray,
-        sigma_upper_j : jnp.ndarray,
-        mu_lower_j    : jnp.ndarray,
-        mu_upper_j    : jnp.ndarray,
-    ) -> None:
+    def _warmup_kernel(self, height_ax_j: jnp.ndarray, H: int, sigma_lower_j: jnp.ndarray, sigma_upper_j: jnp.ndarray, mu_lower_j: jnp.ndarray, mu_upper_j: jnp.ndarray) -> None:
         """Triggers JAX compilation of the fitting kernel on dummy inputs.
 
         Args:
@@ -535,14 +503,7 @@ class SigmaFittingExtractor:
 
         self.logger.warning(f"Estimated host-RAM footprint {maps_gb + batch_gb:.1f} GB exceeds {self.RAM_WARN_FRACTION:.0%} of the {available_gb:.1f} GB available; a range_batch_size of at most {fitting_batch} fits that budget, or the run may be OOM-killed with no error in its logs")
 
-    def _load_batch(
-        self,
-        tomogram_mmap : np.ndarray,
-        r_start       : int,
-        R             : int,
-        Az            : int,
-        H             : int,
-    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, int]:
+    def _load_batch(self, tomogram_mmap: np.ndarray, r_start: int, R: int, Az: int, H: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, int]:
         """Loads one range batch and returns raw, peak-normalised profiles.
 
         Args:
@@ -582,23 +543,7 @@ class SigmaFittingExtractor:
             return np.ascontiguousarray(arr, dtype=np.float32)
         return np.concatenate([arr.astype(np.float32, copy=False), np.zeros((pad, arr.shape[1]), dtype=np.float32)], axis=0)
 
-    def _fit_all_K(
-        self,
-        inits         : dict,
-        prof_norm_all : np.ndarray,
-        scale_all     : np.ndarray,
-        height_ax_j   : jnp.ndarray,
-        sigma_lower_j : jnp.ndarray,
-        sigma_upper_j : jnp.ndarray,
-        mu_lower_j    : jnp.ndarray,
-        mu_upper_j    : jnp.ndarray,
-        N_act         : int,
-        mode          : str,
-        batch_tag     : str,
-        fit_progress  : FitProgress,
-        n_chunks      : int,
-        convergence   : AdamConvergence,
-    ) -> dict:
+    def _fit_all_K(self, inits: dict, prof_norm_all: np.ndarray, scale_all: np.ndarray, height_ax_j: jnp.ndarray, sigma_lower_j: jnp.ndarray, sigma_upper_j: jnp.ndarray, mu_lower_j: jnp.ndarray, mu_upper_j: jnp.ndarray, N_act: int, mode: str, batch_tag: str, fit_progress: FitProgress, n_chunks: int, convergence: AdamConvergence) -> dict:
         """Fits every mixture order from 1 to k_max for one batch and mode.
 
         Args:
@@ -709,15 +654,7 @@ class SigmaFittingExtractor:
 
         return np.array(out_l, dtype=np.float64), AdamConvergence.still_improving(np.array(out_k[:n_chunk], dtype=np.float32), final_mse[i_start:i_end])
 
-    def _init_batch(
-        self,
-        profiles_flat : np.ndarray,
-        profiles_norm : np.ndarray,
-        active        : np.ndarray,
-        safe_scale    : np.ndarray,
-        height_axis   : np.ndarray,
-        batch_tag     : str,
-    ) -> Optional[tuple]:
+    def _init_batch(self, profiles_flat: np.ndarray, profiles_norm: np.ndarray, active: np.ndarray, safe_scale: np.ndarray, height_axis: np.ndarray, batch_tag: str) -> Optional[tuple]:
         """Runs CPU peak initialisation for the active pixels of one batch.
 
         Args:
@@ -758,21 +695,7 @@ class SigmaFittingExtractor:
 
         return inits, prof_norm_all, scale_all, active_idx, N_act
 
-    def _score_and_store(
-        self,
-        mode          : str,
-        gpu_results   : dict,
-        scale_all     : np.ndarray,
-        active_idx    : np.ndarray,
-        n_total       : int,
-        n_params_out  : int,
-        outputs       : Dict[tuple, dict],
-        r_start       : int,
-        r_end         : int,
-        Az            : int,
-        batch_tag     : str,
-        census        : FitBoundCensus,
-    ) -> None:
+    def _score_and_store(self, mode: str, gpu_results: dict, scale_all: np.ndarray, active_idx: np.ndarray, n_total: int, n_params_out: int, outputs: Dict[tuple, dict], r_start: int, r_end: int, Az: int, batch_tag: str, census: FitBoundCensus) -> None:
         """Selects the best K per pixel, writes the batch into the maps and adds its clamp-bound counts.
 
         Args:
@@ -837,23 +760,7 @@ class SigmaFittingExtractor:
             pending[0].result()
             pending = [future for future in futures if not future.done()]
 
-    def _run_fitting(
-        self,
-        tomogram_mmap : np.ndarray,
-        height_axis   : np.ndarray,
-        height_ax_j   : jnp.ndarray,
-        sigma_lower_j : jnp.ndarray,
-        sigma_upper_j : jnp.ndarray,
-        mu_lower_j    : jnp.ndarray,
-        mu_upper_j    : jnp.ndarray,
-        Az            : int,
-        R             : int,
-        H             : int,
-        n_params_out  : int,
-        outputs       : Dict[tuple, dict],
-        census        : FitBoundCensus,
-        convergence   : AdamConvergence,
-    ) -> int:
+    def _run_fitting(self, tomogram_mmap: np.ndarray, height_axis: np.ndarray, height_ax_j: jnp.ndarray, sigma_lower_j: jnp.ndarray, sigma_upper_j: jnp.ndarray, mu_lower_j: jnp.ndarray, mu_upper_j: jnp.ndarray, Az: int, R: int, H: int, n_params_out: int, outputs: Dict[tuple, dict], census: FitBoundCensus, convergence: AdamConvergence) -> int:
         """Streams range batches through load, init, fit and scoring stages.
 
         Loading runs one batch ahead on its own thread and scoring runs in the
@@ -955,11 +862,7 @@ class SigmaFittingExtractor:
 
         return total_attempted
 
-    def run(
-        self,
-        tomogram_path : Path,
-        height_range  : Tuple[float, float],
-    ) -> Dict[tuple, Tuple[np.ndarray, Dict[str, np.ndarray]]]:
+    def run(self, tomogram_path: Path, height_range: Tuple[float, float]) -> Dict[tuple, Tuple[np.ndarray, Dict[str, np.ndarray]]]:
         """Fits the whole tomogram and returns one parameter map per permutation.
 
         Args:

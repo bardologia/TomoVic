@@ -312,15 +312,7 @@ class MetricsBarPlotter(PlotBase):
 
         return {"snr_vs_k_ambiguity": self._save(fig, out_dir / "snr_vs_k_ambiguity.png")}
 
-    def plot_snr_vs_fit_quality(
-        self,
-        snr_db_map     : np.ndarray,
-        r2_map         : np.ndarray,
-        best_k_map     : Optional[np.ndarray],
-        rel_margin_map : Optional[np.ndarray],
-        snr_summary    : dict,
-        out_dir        : Path,
-    ) -> Dict[str, Path]:
+    def plot_snr_vs_fit_quality(self, snr_db_map: np.ndarray, r2_map: np.ndarray, best_k_map: Optional[np.ndarray], rel_margin_map: Optional[np.ndarray], snr_summary: dict, out_dir: Path) -> Dict[str, Path]:
         """Saves every figure relating profile contrast to fit quality and ambiguity.
 
         Args:

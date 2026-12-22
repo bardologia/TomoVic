@@ -343,27 +343,7 @@ class PlotBase:
             raise ValueError("_normalize_01 received a constant or degenerate field; refusing to flatten it silently to a single colour")
         return ((arr - lo) / (hi - lo)).astype(np.float32)
 
-    def _imshow_figure(
-        self,
-        data           : np.ndarray,
-        *,
-        x_label        : str,
-        y_label        : str,
-        title          : str,
-        cmap,
-        vmin           : float | None        = None,
-        vmax           : float | None        = None,
-        extent         : list | None         = None,
-        origin         : str                 = "upper",
-        colorbar_label : str                 = "",
-        interpolation  : str | None          = "nearest",
-        aspect         : str                 = "auto",
-        figsize        : Tuple[float, float] = (6.2, 4.4),
-        discrete       : bool                = False,
-        levels         : List[int] | None    = None,
-        text_overlay   : str | None          = None,
-        path           : Path | None         = None,
-    ):
+    def _imshow_figure(self, data: np.ndarray, *, x_label: str, y_label: str, title: str, cmap, vmin: float | None = None, vmax: float | None = None, extent: list | None = None, origin: str = "upper", colorbar_label: str = "", interpolation: str | None = "nearest", aspect: str = "auto", figsize: Tuple[float, float] = (6.2, 4.4), discrete: bool = False, levels: List[int] | None = None, text_overlay: str | None = None, path: Path | None = None):
         """Renders one labelled image panel with a colorbar.
 
         Args:
@@ -533,19 +513,7 @@ class PlotBase:
             ax.scatter(i + 1, q50, color="white", s=22, zorder=5, edgecolors=color, linewidths=1.2)
 
     @staticmethod
-    def _render_panels(
-        fig,
-        axes,
-        panels         : List[Tuple[np.ndarray, str, str, float, float]],
-        *,
-        x_label        : str,
-        extent         : list,
-        origin         : str,
-        interpolation  : str | None = None,
-        title_size     : int | None = None,
-        label_size     : int | None = None,
-        colorbar_label = None,
-    ) -> None:
+    def _render_panels(fig, axes, panels: List[Tuple[np.ndarray, str, str, float, float]], *, x_label: str, extent: list, origin: str, interpolation: str | None = None, title_size: int | None = None, label_size: int | None = None, colorbar_label = None) -> None:
         """Draws one image per axes from a list of panel specifications.
 
         Args:
@@ -572,15 +540,7 @@ class PlotBase:
                 cbar.set_label(colorbar_label(cm_used))
 
     @staticmethod
-    def _triple_panel(
-        fig,
-        axes,
-        panels    : List[Tuple[np.ndarray, str, str, float, float]],
-        x_label   : str,
-        int_label : str,
-        extent    : list,
-        origin    : str,
-    ) -> None:
+    def _triple_panel(fig, axes, panels: List[Tuple[np.ndarray, str, str, float, float]], x_label: str, int_label: str, extent: list, origin: str) -> None:
         """Draws a reference, prediction and error triple sharing one axis label.
 
         Panels whose colormap matches the first panel's are labelled with

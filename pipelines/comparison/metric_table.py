@@ -51,14 +51,7 @@ class MetricTableRenderer:
         return best
 
     @staticmethod
-    def render(
-        rows           : list,
-        leading        : list[tuple[str, Callable]],
-        metric_columns : list[tuple[str, str]],
-        orientation    : dict,
-        group_of       : Callable[[object], Hashable] | None = None,
-        precision      : int = 4,
-    ) -> list[str]:
+    def render(rows: list, leading: list[tuple[str, Callable]], metric_columns: list[tuple[str, str]], orientation: dict, group_of: Callable[[object], Hashable] | None = None, precision: int = 4) -> list[str]:
         """Renders the table, bolding the best cell per metric within each group.
 
         Args:

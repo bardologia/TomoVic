@@ -391,13 +391,7 @@ class InterferogramProcessor:
 
         return primary, secondaries, interferograms
 
-    def run(
-        self,
-        crop_tuple           : Tuple[int, int, int, int],
-        primary_path         : Path,
-        secondaries_path     : Path,
-        interferograms_path  : Path,
-    ) -> Tuple[Tuple[int, ...], Tuple[int, ...], Tuple[int, ...]]:
+    def run(self, crop_tuple: Tuple[int, int, int, int], primary_path: Path, secondaries_path: Path, interferograms_path: Path) -> Tuple[Tuple[int, ...], Tuple[int, ...], Tuple[int, ...]]:
         """Builds the stack and saves the three arrays as .npy files.
 
         Args:

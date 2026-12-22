@@ -32,27 +32,7 @@ class ParameterExtractor:
         activity_threshold : Profile peak above which a pixel is fitted; the same value is recorded as the slot activity threshold of the run.
     """
 
-    def __init__(
-        self,
-        logger               : Logger,
-        modes                : list,
-        lambda_values        : list,
-        k_max                : int         = 5,
-        threshold_factor     : float       = 0.25,
-        truncation_index     : int         = 170,
-        prominence_frac      : float       = 0.05,
-        sigma_init_divisor   : float       = 1.0,
-        activity_threshold   : float       = 1e-3,
-        range_batch_size     : int         = 256,
-        adam_steps           : int         = 800,
-        adam_lr              : float       = 1e-2,
-        adam_b1              : float       = 0.9,
-        adam_b2              : float       = 0.999,
-        gpu_pixel_batch_size : int         = 8192,
-        init_workers         : int | None  = None,
-        peak_initialiser     : object | None = None,
-        kernel_backend       : tuple | None  = None,
-    ) -> None:
+    def __init__(self, logger: Logger, modes: list, lambda_values: list, k_max: int = 5, threshold_factor: float = 0.25, truncation_index: int = 170, prominence_frac: float = 0.05, sigma_init_divisor: float = 1.0, activity_threshold: float = 1e-3, range_batch_size: int = 256, adam_steps: int = 800, adam_lr: float = 1e-2, adam_b1: float = 0.9, adam_b2: float = 0.999, gpu_pixel_batch_size: int = 8192, init_workers: int | None = None, peak_initialiser: object | None = None, kernel_backend: tuple | None = None) -> None:
         """Builds the GPU fitting backend for a set of fit modes and lambda values.
 
         Args:
